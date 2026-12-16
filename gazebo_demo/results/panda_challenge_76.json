@@ -1,0 +1,181 @@
+{
+  "mission": "challenge",
+  "seed": 76,
+  "shuffle_labels": true,
+  "batches": [
+    [
+      {
+        "id": "item_01_h3_n",
+        "kind": "H3",
+        "label": "N",
+        "batch": 1
+      },
+      {
+        "id": "item_02_b1_h",
+        "kind": "B1",
+        "label": "H",
+        "batch": 1
+      },
+      {
+        "id": "item_03_c1_n",
+        "kind": "C1",
+        "label": "N",
+        "batch": 1
+      },
+      {
+        "id": "item_04_b4_n",
+        "kind": "B4",
+        "label": "N",
+        "batch": 1
+      },
+      {
+        "id": "item_05_h3_f",
+        "kind": "H3",
+        "label": "F",
+        "batch": 1
+      },
+      {
+        "id": "item_06_b3_n",
+        "kind": "B3",
+        "label": "N",
+        "batch": 1
+      }
+    ],
+    [
+      {
+        "id": "item_07_b2_h",
+        "kind": "B2",
+        "label": "H",
+        "batch": 2
+      },
+      {
+        "id": "item_08_h2_h",
+        "kind": "H2",
+        "label": "H",
+        "batch": 2
+      },
+      {
+        "id": "item_09_c3_n",
+        "kind": "C3",
+        "label": "N",
+        "batch": 2
+      },
+      {
+        "id": "item_10_c2_f",
+        "kind": "C2",
+        "label": "F",
+        "batch": 2
+      },
+      {
+        "id": "item_11_b6_f",
+        "kind": "B6",
+        "label": "F",
+        "batch": 2
+      },
+      {
+        "id": "item_12_b4_h",
+        "kind": "B4",
+        "label": "H",
+        "batch": 2
+      }
+    ],
+    [
+      {
+        "id": "item_13_b3_n",
+        "kind": "B3",
+        "label": "N",
+        "batch": 3
+      },
+      {
+        "id": "item_14_b2_n",
+        "kind": "B2",
+        "label": "N",
+        "batch": 3
+      },
+      {
+        "id": "item_15_h1_n",
+        "kind": "H1",
+        "label": "N",
+        "batch": 3
+      },
+      {
+        "id": "item_16_c4_n",
+        "kind": "C4",
+        "label": "N",
+        "batch": 3
+      }
+    ],
+    [
+      {
+        "id": "item_17_b1_n",
+        "kind": "B1",
+        "label": "N",
+        "batch": 4
+      },
+      {
+        "id": "item_18_c1_f",
+        "kind": "C1",
+        "label": "F",
+        "batch": 4
+      },
+      {
+        "id": "item_19_b5_n",
+        "kind": "B5",
+        "label": "N",
+        "batch": 4
+      },
+      {
+        "id": "item_20_c4_h",
+        "kind": "C4",
+        "label": "H",
+        "batch": 4
+      },
+      {
+        "id": "item_21_h1_n",
+        "kind": "H1",
+        "label": "N",
+        "batch": 4
+      },
+      {
+        "id": "item_22_c3_f",
+        "kind": "C3",
+        "label": "F",
+        "batch": 4
+      }
+    ]
+  ],
+  "placements": [],
+  "buffer_transfers": [],
+  "unplaced": [
+    {
+      "id": "item_19_b5_n",
+      "kind": "B5",
+      "label": "N",
+      "batch": 4
+    }
+  ],
+  "supplied": 22,
+  "planned": 21,
+  "executed_transfers": 0,
+  "transfer_limit": null,
+  "execution_error": "item_02_b1_h: no collision-free tool yaw for pick at (0.450, -0.422) and place at (0.165, 0.192)",
+  "settled_before_slide": 0,
+  "stable_after_slide": 0,
+  "tray_travel_mm": 0.0,
+  "packed_volume_pct": 0.0,
+  "batch_replay_sim_seconds": [
+    33.4
+  ],
+  "before_slide": {},
+  "after_slide": {},
+  "measured_rule_violations_before_slide": {},
+  "measured_rule_violations_after_slide": {},
+  "success": false,
+  "robot": "Panda",
+  "planner": "MoveIt 2",
+  "executed_ros_trajectories": 0,
+  "moveit_trajectories": [],
+  "gazebo_flange_errors": [],
+  "gazebo_suction_grasps": [],
+  "tool_tip_offset_m": 0.145
+}

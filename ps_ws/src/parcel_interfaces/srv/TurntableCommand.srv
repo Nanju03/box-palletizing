@@ -1,0 +1,16 @@
+# Query STATUS first. Use the returned session and next_id for one HOME or INDEX.
+# HOME needs arm_clear. INDEX needs arm_clear and parcel_placed.
+string command
+string session
+uint32 request_id
+bool arm_clear
+bool parcel_placed
+---
+bool success
+string message
+string session
+string mode
+string state
+int8 station
+uint32 index_seq
+uint32 next_id

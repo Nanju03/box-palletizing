@@ -1,0 +1,274 @@
+#!/usr/bin/env python3
+"""ROS 2 Humble bridge for the RexBOT inspection bench's ASCII USB protocol."""
+
+import time
+import uuid
+from dataclasses import dataclass
+
+import rclpy
+import serial
+from parcel_interfaces.srv import TurntableCommand
+from rclpy.callback_groups import ReentrantCallbackGroup
+from rclpy.clock import Clock, ClockType
+from rclpy.node import Node
+from rclpy.task import Future
+
+
+MAX_ID = 2**32 - 1
+STATES = {
+    'UNHOMED', 'READY', 'SENSOR_WARMUP', 'HOMING', 'INDEXING',
+    'SPINNING', 'AUTO_WAIT', 'FAULT',
+}
+
+
+@dataclass
+class Status:
+    mode: str
+    state: str
+    station: int
+    sequence: int
+    repeat: bool
+    detected: bool
+    fault: str
+    last_id: int
+
+    @classmethod
+    def parse(cls, fields):
+        if len(fields) == 8:
+            mode, last_id = 'BENCH', 0
+        elif len(fields) == 10 and fields[8] == 'ROBOT':
+            mode, last_id = 'ROBOT', int(fields[9])
+        else:
+            raise ValueError('unknown STATUS format')
+        state, station, sequence = fields[1], int(fields[2]), int(fields[3])
+        if (state not in STATES or station not in (-1, 0, 1, 2) or
+                not 0 <= sequence <= MAX_ID or not 0 <= last_id <= MAX_ID or
+                any(v not in ('0', '1') for v in fields[4:7])):
+            raise ValueError('invalid STATUS fields')
+        return cls(mode, state, station, sequence, fields[4] == '1',
+                   fields[5:7] == ['0', '1'], fields[7], last_id)
+
+
+@dataclass
+class Motion:
+    command: str
+    number: int
+    station: int
+    sequence: int
+    future: Future
+    deadline: float
+    done: bool = False
+
+
+class Turntable(Node):
+    def __init__(self):
+        super().__init__('turntable_serial')
+        self.path = self.declare_parameter('port', '').value
+        if not self.path:
+            raise ValueError('Set the port parameter to the inspection bench USB serial path')
+        self.timeout = float(self.declare_parameter('motion_timeout', 35.0).value)
+        if not 0.5 <= self.timeout <= 180.0:
+            raise ValueError('motion_timeout must be between 0.5 and 180 seconds')
+        self.port = None
+        self.buffer = bytearray()
+        self.retry_at = 0.0
+        self.probe_at = 0.0
+        self.motion = None
+        self.stop_waiter = None
+        self.stop_deadline = 0.0
+        self.reset_session('startup')
+        group = ReentrantCallbackGroup()
+        self.create_service(TurntableCommand, '/turntable/command', self.command,
+                            callback_group=group)
+        self.create_timer(0.02, self.tick, clock=Clock(clock_type=ClockType.STEADY_TIME))
+        self.get_logger().info(f'Opening {self.path} at 115200 8N1; waiting for STATUS')
+
+    def reset_session(self, reason):
+        self.session = uuid.uuid4().hex
+        self.status = None
+        self.seen = 0.0
+        self.last_id = 0
+        self.homed = False
+        self.complete(False, reason)
+        self.finish_stop(False, reason)
+        self.cached = None
+
+    def complete(self, ok, message):
+        motion, self.motion = self.motion, None
+        if motion is None:
+            return
+        self.homed = ok
+        result = self.response(ok, message)
+        self.cached = (motion.number, motion.command, result)
+        motion.future.set_result(result)
+
+    def finish_stop(self, ok, message):
+        future, self.stop_waiter = self.stop_waiter, None
+        if future is not None:
+            future.set_result(self.response(ok, message))
+
+    def response(self, ok, message):
+        status = self.status
+        return TurntableCommand.Response(
+            success=ok, message=message, session=self.session,
+            mode=status.mode if status else '', state=status.state if status else 'UNKNOWN',
+            station=status.station if status else -1, index_seq=status.sequence if status else 0,
+            next_id=self.last_id + 1 if self.last_id < MAX_ID else 0)
+
+    def send(self, line):
+        self.port.write((line + '\n').encode('ascii'))
+
+    def disconnected(self, reason):
+        if self.port is not None:
+            self.port.close()
+            self.port = None
+        self.buffer.clear()
+        self.reset_session(reason)
+        self.retry_at = time.monotonic() + 2.0
+        self.get_logger().warning(reason, throttle_duration_sec=5.0)
+
+    def tick(self):
+        now = time.monotonic()
+        try:
+            if self.port is None:
+                if now < self.retry_at:
+                    return
+                self.port = serial.Serial(self.path, 115200, timeout=0, write_timeout=0.25,
+                                          exclusive=True)
+                self.probe_at = 0.0
+            self.buffer.extend(self.port.read(min(self.port.in_waiting, 2048)))
+            while b'\n' in self.buffer:
+                line, _, self.buffer = self.buffer.partition(b'\n')
+                self.receive(line.rstrip(b'\r').decode('ascii').split(','), now)
+            if len(self.buffer) > 256:
+                raise ValueError('oversized serial frame')
+            if self.motion and now >= self.motion.deadline:
+                self.complete(False, 'Motion timed out; inspect STATUS and re-home')
+            if self.stop_waiter is not None and now >= self.stop_deadline:
+                self.finish_stop(False, 'STOP response timed out; inspect board')
+            if now >= self.probe_at:
+                self.send('STATUS')
+                self.probe_at = now + 0.4
+        except (OSError, ValueError, serial.SerialException) as error:
+            self.disconnected(f'Serial link reset: {error}')
+
+    def receive(self, fields, now):
+        kind = fields[0]
+        if kind == 'BOOT':
+            self.reset_session('Board rebooted; check physical plate 2 and re-home')
+            self.probe_at = 0.0
+            return
+        if kind == 'STATUS':
+            status = Status.parse(fields)
+            if self.status and (status.mode != self.status.mode or
+                    status.mode == 'ROBOT' and status.last_id < self.status.last_id):
+                self.reset_session('Board session changed; re-home')
+            self.status, self.seen = status, now
+            if status.mode == 'ROBOT':
+                self.last_id = max(self.last_id, status.last_id)
+            if status.state in ('FAULT', 'UNHOMED') or status.repeat:
+                self.homed = False
+            if self.motion and self.motion.done:
+                m = self.motion
+                good = (status.state == 'READY' and status.detected and status.fault == '-' and
+                        not status.repeat and (status.station, status.sequence) ==
+                        (m.station, m.sequence) and
+                        (status.mode == 'BENCH' or status.last_id == m.number))
+                self.complete(good, 'DONE and sensor position verified' if good
+                              else 'DONE and STATUS disagree; inspect and re-home')
+            return
+        if kind == 'STOPPED' and len(fields) == 4 and fields[1:3] == ['REHOME', '-1']:
+            self.complete(False, 'Motion stopped; re-home')
+            self.homed = False
+            self.status = None
+            self.cached = None
+            self.probe_at = 0.0
+            self.finish_stop(True, 'STOPPED; re-home before INDEX')
+            return
+        m = self.motion
+        if m is None or kind not in ('ACK', 'DONE', 'ERR', 'FAULT'):
+            return
+        fields = fields[1:]
+        if self.status and self.status.mode == 'ROBOT':
+            if not fields or fields[0] != str(m.number):
+                return
+            fields = fields[1:]
+        if kind in ('ERR', 'FAULT') and fields:
+            self.complete(False, ','.join([kind, *fields]))
+            self.probe_at = 0.0
+        elif kind == 'DONE' and len(fields) == 3 and fields[0] == m.command:
+            if (int(fields[1]), int(fields[2])) != (m.station, m.sequence):
+                self.complete(False, 'Unexpected DONE position; inspect and re-home')
+            else:
+                m.done = True
+                self.probe_at = 0.0
+
+    async def command(self, req, _response):
+        verb = req.command.strip().upper()
+        now = time.monotonic()
+        fresh = self.status is not None and now - self.seen < 1.5
+        if verb == 'STATUS':
+            return self.response(fresh, 'STATUS' if fresh else 'Waiting for fresh STATUS')
+        if self.port is None:
+            return self.response(False, 'Serial port unavailable')
+        if verb not in ('HOME', 'INDEX', 'STOP'):
+            return self.response(False, 'Expected STATUS, HOME, INDEX or STOP')
+        if self.stop_waiter is not None:
+            return self.response(False, 'STOP pending')
+        if verb == 'STOP':
+            future = self.stop_waiter = Future()
+            self.stop_deadline = now + 2.0
+            self.complete(False, 'STOP requested; re-home')
+            self.homed = False
+            self.cached = None
+            wire = 'STOP'
+        else:
+            if not fresh or req.session != self.session:
+                return self.response(False, 'Read STATUS for the current session')
+            if self.motion is not None:
+                return self.response(False, 'Motion pending')
+            if self.cached and (req.request_id, verb) == self.cached[:2]:
+                return self.cached[2]
+            if not req.request_id or req.request_id != self.last_id + 1:
+                return self.response(False, 'Use next_id from STATUS')
+            if not req.arm_clear or (verb == 'INDEX' and not req.parcel_placed):
+                return self.response(False, 'Confirm arm clearance and, for INDEX, parcel release')
+            status = self.status
+            if status.repeat or status.state not in ('READY', 'UNHOMED', 'FAULT'):
+                return self.response(False, 'Board is busy')
+            station, sequence = 0, 0
+            if verb == 'INDEX':
+                if (not self.homed or status.state != 'READY' or status.station < 0 or
+                        not status.detected or status.fault != '-'):
+                    return self.response(False, 'Confirmed HOME and stable CH1 required')
+                station, sequence = (status.station + 1) % 3, (status.sequence + 1) & MAX_ID
+            self.last_id = req.request_id
+            future = Future()
+            self.motion = Motion(verb, req.request_id, station, sequence, future, now + self.timeout)
+            wire = f'{verb},{req.request_id}' if status.mode == 'ROBOT' else verb
+        try:
+            self.send(wire)
+        except (OSError, serial.SerialException) as error:
+            self.disconnected(f'Write failed: {error}')
+        return await future
+
+    def destroy_node(self):
+        if self.port is not None:
+            self.port.close()
+        return super().destroy_node()
+
+
+def main():
+    rclpy.init()
+    node = Turntable()
+    try:
+        rclpy.spin(node)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        node.destroy_node()
+        rclpy.try_shutdown()
+
+
+if __name__ == '__main__':
+    main()

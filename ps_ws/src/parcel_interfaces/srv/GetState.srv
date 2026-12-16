@@ -1,0 +1,13 @@
+# Use the all-zero UUID to ask for the latest device state regardless of run.
+unique_identifier_msgs/UUID run_id
+---
+uint8 TARGET_NERO=1
+uint8 TARGET_MIO=2
+uint8 TARGET_CELL=3
+
+bool found
+uint8 target
+parcel_interfaces/DeviceState device_state
+parcel_interfaces/CellState cell_state
+uint64 occupancy_revision
+parcel_interfaces/Fault fault

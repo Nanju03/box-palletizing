@@ -1,0 +1,78 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+    Property Tree Widget:
+      Expanded:
+        - /Palletizing Cell1
+      Splitter Ratio: 0.56
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Alpha: 0.27
+      Cell Size: 0.1
+      Class: rviz_default_plugins/Grid
+      Color: 133; 146; 155
+      Enabled: true
+      Line Style:
+        Line Width: 0.006
+        Value: Lines
+      Name: Floor Grid
+      Plane: XY
+      Plane Cell Count: 24
+      Reference Frame: world
+      Value: true
+    - Alpha: 1
+      Class: rviz_default_plugins/RobotModel
+      Collision Enabled: false
+      Description Source: Topic
+      Description Topic:
+        Depth: 1
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /palletizing_preview/robot_description
+      Enabled: true
+      Name: Palletizing Cell
+      TF Prefix: ""
+      Value: true
+      Visual Enabled: true
+    - Class: rviz_default_plugins/MarkerArray
+      Enabled: true
+      Name: Parcels and operation
+      Topic:
+        Depth: 1
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /palletizing_preview/demo_markers
+      Value: true
+  Enabled: true
+  Global Options:
+    Background Color: 39; 47; 55
+    Fixed Frame: world
+    Frame Rate: 30
+  Name: root
+  Tools:
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/Select
+    - Class: rviz_default_plugins/FocusCamera
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 2.55
+      Focal Point:
+        X: 0
+        Y: -0.07
+        Z: 0.81
+      Name: Current View
+      Near Clip Distance: 0.01
+      Pitch: 1.03
+      Target Frame: world
+      Yaw: 5.16
+    Saved: ~
+Window Geometry:
+  Height: 800
+  Width: 1210
+  X: 28
+  Y: 52

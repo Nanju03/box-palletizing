@@ -1,0 +1,185 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <world name="palletizing">
+    <gravity>0 0 -9.81</gravity>
+    <physics name="packing_ode" type="ode">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+      <real_time_update_rate>1000</real_time_update_rate>
+      <ode>
+        <solver><type>quick</type><iters>100</iters><sor>1.0</sor></solver>
+        <constraints>
+          <cfm>0.000001</cfm><erp>0.2</erp>
+          <contact_max_correcting_vel>0.10</contact_max_correcting_vel>
+          <contact_surface_layer>0.0001</contact_surface_layer>
+        </constraints>
+      </ode>
+    </physics>
+    <plugin name="packing_ros_state" filename="libgazebo_ros_state.so">
+      <ros><namespace>/gazebo</namespace></ros>
+      <update_rate>50</update_rate>
+    </plugin>
+    <scene>
+      <ambient>0.55 0.57 0.61 1</ambient>
+      <background>0.76 0.81 0.86 1</background>
+      <shadows>true</shadows>
+    </scene>
+    <light name="overhead_light" type="directional">
+      <pose>0 0 4 0 0 0</pose>
+      <cast_shadows>true</cast_shadows>
+      <diffuse>0.92 0.91 0.87 1</diffuse>
+      <specular>0.20 0.20 0.20 1</specular>
+      <direction>-0.45 0.22 -0.9</direction>
+    </light>
+    <gui>
+      <camera name="packing_view">
+        <pose>1.04 -1.38 1.27 0 0.65 2.22</pose>
+      </camera>
+    </gui>
+
+    <model name="ground">
+      <static>true</static>
+      <pose>0 0 -0.035 0 0 0</pose>
+      <link name="ground">
+        <collision name="ground">
+          <geometry><plane><normal>0 0 1</normal><size>100 100</size></plane></geometry>
+        </collision>
+        <visual name="ground">
+          <geometry><plane><normal>0 0 1</normal><size>100 100</size></plane></geometry>
+          <material><ambient>0.34 0.39 0.44 1</ambient><diffuse>0.47 0.52 0.57 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Identical 35 mm top height for the two supply surfaces. -->
+    <model name="staging">
+      <static>true</static>
+      <pose>-0.30 0 0.005 0 0 0</pose>
+      <link name="surface">
+        <collision name="surface">
+          <geometry><box><size>0.500 0.350 0.060</size></box></geometry>
+          <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface>
+        </collision>
+        <visual name="surface">
+          <geometry><box><size>0.500 0.350 0.060</size></box></geometry>
+          <material><ambient>0.21 0.29 0.37 1</ambient><diffuse>0.35 0.47 0.58 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="buffer">
+      <static>true</static>
+      <pose>-0.30 -0.42 0.005 0 0 0</pose>
+      <link name="surface">
+        <collision name="surface">
+          <geometry><box><size>0.250 0.250 0.060</size></box></geometry>
+          <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface>
+        </collision>
+        <visual name="surface">
+          <geometry><box><size>0.250 0.250 0.060</size></box></geometry>
+          <material><ambient>0.28 0.24 0.39 1</ambient><diffuse>0.45 0.37 0.57 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Kinematic tray drive; parcel bodies remain dynamic during the slide. -->
+    <model name="tray">
+      <pose>0.40 0 0 0 0 0</pose>
+      <link name="tray">
+        <gravity>false</gravity>
+        <kinematic>true</kinematic>
+        <inertial>
+          <mass>10.0</mass>
+          <inertia><ixx>0.19</ixx><iyy>0.27</iyy><izz>0.35</izz></inertia>
+        </inertial>
+        <!-- Interior is x=±0.200, y=±0.150. Bottom and rim are z=0.035 and z=0.185. -->
+        <collision name="bottom">
+          <pose>0 0 0.0225 0 0 0</pose>
+          <geometry><box><size>0.424 0.324 0.025</size></box></geometry>
+          <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface>
+        </collision>
+        <visual name="bottom">
+          <pose>0 0 0.0225 0 0 0</pose>
+          <geometry><box><size>0.424 0.324 0.025</size></box></geometry>
+          <material><ambient>0.13 0.28 0.27 1</ambient><diffuse>0.22 0.42 0.40 1</diffuse></material>
+        </visual>
+        <collision name="east_wall">
+          <pose>0.206 0 0.110 0 0 0</pose>
+          <geometry><box><size>0.012 0.324 0.150</size></box></geometry>
+        </collision>
+        <visual name="east_wall">
+          <pose>0.206 0 0.110 0 0 0</pose>
+          <geometry><box><size>0.012 0.324 0.150</size></box></geometry>
+          <transparency>0.55</transparency>
+          <material><ambient>0.18 0.46 0.43 1</ambient><diffuse>0.29 0.64 0.59 1</diffuse></material>
+        </visual>
+        <collision name="west_wall">
+          <pose>-0.206 0 0.110 0 0 0</pose>
+          <geometry><box><size>0.012 0.324 0.150</size></box></geometry>
+        </collision>
+        <visual name="west_wall">
+          <pose>-0.206 0 0.110 0 0 0</pose>
+          <geometry><box><size>0.012 0.324 0.150</size></box></geometry>
+          <transparency>0.55</transparency>
+          <material><ambient>0.18 0.46 0.43 1</ambient><diffuse>0.29 0.64 0.59 1</diffuse></material>
+        </visual>
+        <collision name="north_wall">
+          <pose>0 0.156 0.110 0 0 0</pose>
+          <geometry><box><size>0.400 0.012 0.150</size></box></geometry>
+        </collision>
+        <visual name="north_wall">
+          <pose>0 0.156 0.110 0 0 0</pose>
+          <geometry><box><size>0.400 0.012 0.150</size></box></geometry>
+          <transparency>0.55</transparency>
+          <material><ambient>0.18 0.46 0.43 1</ambient><diffuse>0.29 0.64 0.59 1</diffuse></material>
+        </visual>
+        <collision name="south_wall">
+          <pose>0 -0.156 0.110 0 0 0</pose>
+          <geometry><box><size>0.400 0.012 0.150</size></box></geometry>
+        </collision>
+        <visual name="south_wall">
+          <pose>0 -0.156 0.110 0 0 0</pose>
+          <geometry><box><size>0.400 0.012 0.150</size></box></geometry>
+          <transparency>0.55</transparency>
+          <material><ambient>0.18 0.46 0.43 1</ambient><diffuse>0.29 0.64 0.59 1</diffuse></material>
+        </visual>
+      </link>
+      <plugin name="tray_slide" filename="libgazebo_ros_planar_move.so">
+        <ros><namespace>/tray</namespace></ros>
+        <update_rate>200</update_rate>
+        <publish_rate>50</publish_rate>
+        <publish_odom>true</publish_odom>
+        <publish_odom_tf>false</publish_odom_tf>
+        <odometry_frame>world</odometry_frame>
+        <robot_base_frame>tray</robot_base_frame>
+      </plugin>
+    </model>
+
+    <!-- This contact-free marker depicts the prescribed transport path. -->
+    <model name="virtual_tool">
+      <static>true</static>
+      <pose>0.02 0 0.39 0 0 0</pose>
+      <link name="marker">
+        <visual name="palm">
+          <pose>0 0 0.067 0 0 0</pose>
+          <geometry><box><size>0.116 0.042 0.022</size></box></geometry>
+          <material><ambient>0.90 0.44 0.09 1</ambient><diffuse>0.98 0.59 0.16 1</diffuse></material>
+        </visual>
+        <visual name="wrist">
+          <pose>0 0 0.097 0 0 0</pose>
+          <geometry><cylinder><radius>0.022</radius><length>0.039</length></cylinder></geometry>
+          <material><ambient>0.24 0.27 0.30 1</ambient><diffuse>0.36 0.40 0.44 1</diffuse></material>
+        </visual>
+        <visual name="left_finger">
+          <pose>-0.050 0 0.030 0 0 0</pose>
+          <geometry><box><size>0.014 0.033 0.056</size></box></geometry>
+          <material><ambient>0.15 0.18 0.21 1</ambient><diffuse>0.28 0.31 0.34 1</diffuse></material>
+        </visual>
+        <visual name="right_finger">
+          <pose>0.050 0 0.030 0 0 0</pose>
+          <geometry><box><size>0.014 0.033 0.056</size></box></geometry>
+          <material><ambient>0.15 0.18 0.21 1</ambient><diffuse>0.28 0.31 0.34 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>

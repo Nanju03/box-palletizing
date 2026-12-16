@@ -1,0 +1,85 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Floor
+      Enabled: true
+      Alpha: 0.22
+      Cell Size: 0.1
+      Color: 136; 151; 161
+      Plane Cell Count: 24
+      Reference Frame: world
+    - Class: rviz_default_plugins/RobotModel
+      Name: Photo cell
+      Enabled: true
+      Visual Enabled: true
+      Collision Enabled: false
+      Description Source: Topic
+      Description Topic:
+        Value: /palletizing_preview/robot_description
+        Depth: 1
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+    - Class: rviz_default_plugins/Axes
+      Name: Panda table corner
+      Enabled: true
+      Reference Frame: panda_table_corner
+      Length: 0.12
+      Radius: 0.005
+    - Class: rviz_default_plugins/Axes
+      Name: Inspection base corner
+      Enabled: true
+      Reference Frame: inspection_base_corner
+      Length: 0.075
+      Radius: 0.004
+    - Class: rviz_default_plugins/Axes
+      Name: Inspection station
+      Enabled: true
+      Reference Frame: station_scan
+      Length: 0.045
+      Radius: 0.003
+    - Class: rviz_default_plugins/TF
+      Name: TF tree
+      Enabled: false
+  Enabled: true
+  Global Options:
+    Background Color: 44; 53; 62
+    Fixed Frame: panda_table_corner
+    Frame Rate: 30
+  Tools:
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/Select
+    - Class: rviz_default_plugins/FocusCamera
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 2.95
+      Focal Point:
+        X: -0.6
+        Y: -0.525
+        Z: 0.085
+      Near Clip Distance: 0.01
+      Pitch: 0.47
+      Target Frame: panda_table_corner
+      Yaw: 4.34
+    Saved:
+      - Class: rviz_default_plugins/Orbit
+        Name: Inspection table
+        Distance: 0.80
+        Focal Point:
+          X: 0
+          Y: 0
+          Z: 0.075
+        Near Clip Distance: 0.005
+        Pitch: 0.71
+        Target Frame: turntable_base
+        Yaw: 5.55
+Window Geometry:
+  Height: 885
+  Width: 1320
+  X: 100
+  Y: 75

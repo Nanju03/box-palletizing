@@ -1,0 +1,423 @@
+#!/usr/bin/env python3
+"""Serve the NERO integration contract with simulated motion and observations."""
+
+from dataclasses import dataclass
+from uuid import uuid4
+
+import rclpy
+from rclpy.action import ActionServer, CancelResponse, GoalResponse
+from rclpy.action.server import ServerGoalHandle
+from rclpy.clock import Clock, ClockType
+from rclpy.executors import ExternalShutdownException
+from rclpy.node import Node
+from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy
+from rclpy.serialization import serialize_message
+from rclpy.task import Future
+from unique_identifier_msgs.msg import UUID
+
+from parcel_interfaces.action import FeedParcel
+from parcel_interfaces.msg import (
+    BottomScan, DeviceState, Fault, FeedResult, MotionPermit, Observation, SlotRef,
+)
+from parcel_interfaces.srv import GetOperation, GetState
+
+
+NAMESPACE = "/parcel/v1/nero"
+ZERO_UUID = bytes(16)
+MAX_OPERATIONS = 256
+MAX_FUTURE_CLOCK_SKEW_NS = 1_000_000_000
+FEED_ZONES = MotionPermit.ZONE_INPUT | MotionPermit.ZONE_SUPPLY
+SCENARIOS = ("normal", "no_supply", "unobservable", "not_clear", "pause_retry")
+FEED_PHASES = (
+    FeedParcel.Feedback.PHASE_PICKED,
+    FeedParcel.Feedback.PHASE_TRANSIT_SCAN,
+    FeedParcel.Feedback.PHASE_BOTTOM_READ,
+    FeedParcel.Feedback.PHASE_PLACED,
+    FeedParcel.Feedback.PHASE_ARM_CLEAR,
+)
+
+
+@dataclass
+class Operation:
+    run_id: bytes
+    signature: bytes
+    result: FeedParcel.Result | None = None
+
+
+@dataclass
+class Execution:
+    goal_handle: ServerGoalHandle
+    completion: Future
+    result: FeedParcel.Result
+    phase_index: int = 0
+
+
+def make_uuid():
+    return UUID(uuid=list(uuid4().bytes))
+
+
+def make_fault(code, detail, recovery=Fault.RECOVERY_NONE, physical_state_known=True):
+    return Fault(
+        code=code, detail=detail, recovery_action=recovery,
+        physical_state_known=physical_state_known,
+    )
+
+
+def timestamp_ns(stamp):
+    return stamp.sec * 1_000_000_000 + stamp.nanosec
+
+
+def permit_current(goal, now_ns):
+    issued = goal.key.issued_at
+    expires = goal.permit.expires_at
+    issued_ns = timestamp_ns(issued)
+    expiry_ns = timestamp_ns(expires)
+    return (
+        issued.nanosec < 1_000_000_000 and expires.nanosec < 1_000_000_000
+        and 0 < issued_ns <= now_ns + MAX_FUTURE_CLOCK_SKEW_NS
+        and expiry_ns > max(now_ns, issued_ns)
+    )
+
+
+class NeroFeed(Node):
+    """One mock arm with an in-memory work ledger and a retained device session."""
+
+    def __init__(self):
+        super().__init__("nero_feed")
+        self.declare_parameter("scenario", "normal")
+        self.scenario = self.get_parameter("scenario").value
+        if self.scenario not in SCENARIOS:
+            raise ValueError(f"scenario must be one of {', '.join(SCENARIOS)}")
+        self.session_id = make_uuid()
+        self.state_seq = 0
+        self.object_count = 0
+        self.window_seq = 0
+        self.phases = FEED_PHASES
+        if self.scenario == "pause_retry":
+            # A second window in the same zone follows an unusable in-transit window.
+            self.phases = (
+                FEED_PHASES[:2] + (FeedParcel.Feedback.PHASE_TRANSIT_SCAN,) + FEED_PHASES[2:]
+            )
+        self.operations: dict[bytes, Operation] = {}
+        self.used_permits: set[bytes] = set()
+        self.last_station: dict[bytes, tuple[SlotRef, bool]] = {}
+        self.latest_run = ZERO_UUID
+        self.active_request = ZERO_UUID
+        self.execution: Execution | None = None
+        self.latched_fault: Fault | None = None
+
+        status_qos = QoSProfile(
+            depth=1, reliability=ReliabilityPolicy.RELIABLE, durability=DurabilityPolicy.VOLATILE,
+        )
+        self.status_publisher = self.create_publisher(DeviceState, f"{NAMESPACE}/status", status_qos)
+        self.create_service(GetState, f"{NAMESPACE}/get_state", self.get_state)
+        self.create_service(GetOperation, f"{NAMESPACE}/get_operation", self.get_operation)
+        self.action_server = ActionServer(
+            self, FeedParcel, f"{NAMESPACE}/feed", self.execute,
+            goal_callback=self.accept_goal, cancel_callback=self.accept_cancel,
+        )
+
+        steady_clock = Clock(clock_type=ClockType.STEADY_TIME)
+        self.create_timer(0.2, self.publish_state, clock=steady_clock)
+        self.phase_timer = self.create_timer(0.04, self.advance, clock=steady_clock)
+        self.phase_timer.cancel()
+        self.get_logger().info(f"MOCK NERO ready, scenario={self.scenario}")
+
+    def snapshot(self):
+        motion_state = DeviceState.MOTION_IDLE
+        if self.latched_fault:
+            motion_state = DeviceState.MOTION_FAULT
+        elif self.active_request != ZERO_UUID:
+            motion_state = DeviceState.MOTION_EXECUTING
+        self.state_seq += 1
+        return DeviceState(
+            producer_session_id=self.session_id,
+            state_seq=self.state_seq,
+            stamp=self.get_clock().now().to_msg(),
+            active_request_id=UUID(uuid=list(self.active_request)),
+            motion_state=motion_state,
+            zone_clear=motion_state == DeviceState.MOTION_IDLE,
+            device_ready=self.latched_fault is None,
+            camera_ready=True,
+            fault=self.latched_fault or Fault(physical_state_known=True),
+        )
+
+    def publish_state(self):
+        self.status_publisher.publish(self.snapshot())
+
+    def get_state(self, request, reply):
+        reply.target = GetState.Response.TARGET_NERO
+        requested_run = bytes(request.run_id.uuid)
+        reply.found = (
+            self.latest_run == ZERO_UUID or requested_run in (ZERO_UUID, self.latest_run)
+        )
+        if reply.found:
+            reply.device_state = self.snapshot()
+        else:
+            reply.fault = make_fault(
+                Fault.CODE_STALE_STATE, "Requested run is not current", Fault.RECOVERY_QUERY,
+            )
+        return reply
+
+    def get_operation(self, request, reply):
+        reply.producer_session_id = self.session_id
+        request_id = bytes(request.request_id.uuid)
+        run_id = bytes(request.run_id.uuid)
+        if ZERO_UUID in (request_id, run_id) or bytes(request.job_id.uuid) != ZERO_UUID:
+            reply.fault = make_fault(
+                Fault.CODE_BAD_REQUEST, "Feed lookup requires run_id and request_id only",
+            )
+            return reply
+        operation = self.operations.get(request_id)
+        if operation is None or operation.run_id != run_id:
+            reply.fault = make_fault(
+                Fault.CODE_STALE_STATE, "Feed request is unknown in this session",
+                Fault.RECOVERY_QUERY,
+            )
+            return reply
+        reply.found = True
+        reply.operation = GetOperation.Response.OPERATION_FEED
+        reply.active = operation.result is None
+        if operation.result is not None:
+            result = operation.result
+            reply.has_result = True
+            reply.outcome = result.outcome
+            reply.feed_result = FeedResult(
+                object_id=result.object_id, slot=result.slot, has_bottom=result.has_bottom,
+                bottom=result.bottom, bottom_scan=result.bottom_scan,
+                placed=result.placed, arm_clear=result.arm_clear,
+                outcome=result.outcome, fault=result.fault,
+            )
+            reply.fault = result.fault
+        return reply
+
+    def reject(self, code, detail):
+        self.get_logger().warning(f"Feed goal rejected, fault={code}: {detail}")
+        return GoalResponse.REJECT
+
+    def accept_goal(self, goal):
+        run_id = bytes(goal.key.run_id.uuid)
+        request_id = bytes(goal.key.request_id.uuid)
+        session_id = bytes(goal.key.producer_session_id.uuid)
+        permit_id = bytes(goal.permit.permit_id.uuid)
+        if goal.key.schema_version != 1 or ZERO_UUID in (request_id, run_id, session_id, permit_id):
+            return self.reject(Fault.CODE_BAD_REQUEST, "Invalid schema version or required UUID")
+
+        signature = serialize_message(goal)
+        previous = self.operations.get(request_id)
+        if previous is not None:
+            if previous.signature != signature:
+                return self.reject(Fault.CODE_REQUEST_CONFLICT, "Request ID already has a different goal")
+            if previous.result is None:
+                return self.reject(Fault.CODE_REQUEST_CONFLICT, "Request already active; query its state")
+            return GoalResponse.ACCEPT
+        if self.active_request != ZERO_UUID:
+            return self.reject(Fault.CODE_REQUEST_CONFLICT, "Another feed is active")
+        if self.latched_fault is not None:
+            return self.reject(Fault.CODE_DEVICE_FAULT, "Mock arm requires reconciliation")
+        if permit_id in self.used_permits:
+            return self.reject(Fault.CODE_REQUEST_CONFLICT, "Permit ID already consumed")
+        if len(self.operations) >= MAX_OPERATIONS:
+            return self.reject(Fault.CODE_DEVICE_FAULT, "Mock ledger full; reconcile and start a new session")
+
+        slot = goal.slot
+        if (
+            not slot.board_boot_id.strip() or slot.station_id != SlotRef.STATION_INPUT
+            or not 1 <= slot.slot_id <= 3 or goal.supply_region_id != "supply"
+        ):
+            return self.reject(Fault.CODE_BAD_REQUEST, "Expected a physical INPUT tray and supply region")
+        permit = goal.permit
+        if (
+            permit.key != goal.key or not permit.has_slot or permit.slot != slot
+            or permit.recipient != MotionPermit.RECIPIENT_NERO
+            or permit.operation != MotionPermit.OPERATION_FEED or permit.zone_mask != FEED_ZONES
+            or permit.has_occupancy_revision
+            or not permit_current(goal, self.get_clock().now().nanoseconds)
+        ):
+            return self.reject(Fault.CODE_PERMIT_DENIED, "Invalid, expired or mismatched FEED permit")
+
+        station = self.last_station.get(run_id)
+        if station is not None:
+            previous_slot, placed = station
+            if (
+                slot.board_boot_id != previous_slot.board_boot_id
+                or slot.index_seq < previous_slot.index_seq
+                or (slot.index_seq == previous_slot.index_seq and (slot != previous_slot or placed))
+            ):
+                return self.reject(Fault.CODE_STALE_STATE, "INPUT tray is stale, inconsistent or occupied")
+
+        self.operations[request_id] = Operation(run_id, signature)
+        self.used_permits.add(permit_id)
+        self.active_request = request_id
+        self.latest_run = run_id
+        self.publish_state()
+        return GoalResponse.ACCEPT
+
+    def accept_cancel(self, goal_handle):
+        request_id = bytes(goal_handle.request.key.request_id.uuid)
+        return CancelResponse.ACCEPT if request_id == self.active_request else CancelResponse.REJECT
+
+    async def execute(self, goal_handle):
+        goal = goal_handle.request
+        request_id = bytes(goal.key.request_id.uuid)
+        cached = self.operations[request_id].result
+        if cached is not None:
+            if cached.outcome in (FeedParcel.Result.OUTCOME_PLACED, FeedParcel.Result.OUTCOME_NO_SUPPLY):
+                goal_handle.succeed()
+            else:
+                goal_handle.abort()
+            return cached
+
+        # The default single-threaded executor serializes all ledger and phase callbacks.
+        completion = Future(executor=self.executor)
+        self.execution = Execution(
+            goal_handle, completion,
+            FeedParcel.Result(slot=goal.slot, arm_clear=True, fault=Fault(physical_state_known=True)),
+        )
+        self.phase_timer.reset()
+        return await completion
+
+    def open_scan(self, result, stamp):
+        first_window = result.bottom_scan.window_seq
+        if first_window:
+            self.get_logger().info(
+                f"Mock transfer scan window {first_window} had no usable frames; retrying at a pause",
+            )
+        self.window_seq += 1
+        result.bottom_scan = BottomScan(
+            mode=BottomScan.MODE_PAUSE_RETRY if first_window else BottomScan.MODE_IN_TRANSIT,
+            scan_zone_id="bottom_transit",
+            window_seq=self.window_seq,
+            opened_at=stamp,
+        )
+
+    def read_bottom(self, result, capture_stamp):
+        scan = result.bottom_scan
+        scan.captured_frames = 3
+        unobservable = self.scenario == "unobservable"
+        stale = timestamp_ns(capture_stamp) < timestamp_ns(scan.opened_at)
+        scan.closed_at = max(
+            self.get_clock().now().to_msg(), capture_stamp, scan.opened_at, key=timestamp_ns,
+        )
+        if stale:
+            scan.rejected_flags = BottomScan.FLAG_STALE_FRAME | BottomScan.FLAG_NO_VALID_FRAME
+        elif unobservable:
+            scan.rejected_flags = BottomScan.FLAG_BLUR | BottomScan.FLAG_NO_VALID_FRAME
+        else:
+            scan.usable_frames = scan.captured_frames
+
+        observed = scan.usable_frames > 0
+        result.has_bottom = True
+        result.bottom = Observation(
+            object_id=result.object_id, view=Observation.VIEW_BOTTOM, view_seq=scan.window_seq,
+            capture_id=make_uuid(), stamp=scan.closed_at if stale else capture_stamp,
+            camera_id="mock_nero_bottom", calibration_revision="mock_v1",
+            status=Observation.STATUS_NO_LABEL if observed else Observation.STATUS_UNOBSERVABLE,
+            confidence=1.0 if observed else 0.0,
+        )
+        if not observed:
+            result.fault = make_fault(
+                Fault.CODE_OBSERVATION_MISMATCH, "Mock transfer scan has no usable bottom frame",
+                Fault.RECOVERY_REOBSERVE,
+            )
+
+    def advance(self):
+        execution = self.execution
+        result = execution.result
+        goal_handle = execution.goal_handle
+        if goal_handle.is_cancel_requested:
+            result.outcome = FeedParcel.Result.OUTCOME_CANCELED
+            if execution.phase_index:
+                result.fault = make_fault(
+                    Fault.CODE_DEVICE_FAULT, "Canceled before mock retreat completed",
+                    Fault.RECOVERY_STOP_AND_RECONCILE, physical_state_known=False,
+                )
+            self.finish(execution)
+            return
+
+        if execution.phase_index == 0:
+            if not permit_current(goal_handle.request, self.get_clock().now().nanoseconds):
+                result.outcome = FeedParcel.Result.OUTCOME_FAILED
+                result.fault = make_fault(Fault.CODE_PERMIT_DENIED, "Permit expired before feed began")
+                self.finish(execution)
+                return
+            if self.scenario == "no_supply":
+                result.outcome = FeedParcel.Result.OUTCOME_NO_SUPPLY
+                self.finish(execution)
+                return
+
+        phase = self.phases[execution.phase_index]
+        execution.phase_index += 1
+        stamp = self.get_clock().now().to_msg()
+        if phase == FeedParcel.Feedback.PHASE_PICKED:
+            self.object_count += 1
+            result.object_id = f"P{self.object_count:03d}"
+            result.arm_clear = False
+        elif phase == FeedParcel.Feedback.PHASE_TRANSIT_SCAN:
+            self.open_scan(result, stamp)
+        elif phase == FeedParcel.Feedback.PHASE_BOTTOM_READ:
+            self.read_bottom(result, stamp)
+        elif phase == FeedParcel.Feedback.PHASE_PLACED:
+            result.placed = True
+        elif phase == FeedParcel.Feedback.PHASE_ARM_CLEAR:
+            result.arm_clear = True
+
+        goal_handle.publish_feedback(FeedParcel.Feedback(
+            object_id=result.object_id, phase=phase, window_seq=result.bottom_scan.window_seq,
+            stamp=stamp,
+        ))
+        if phase == FeedParcel.Feedback.PHASE_PLACED and self.scenario == "not_clear":
+            result.outcome = FeedParcel.Result.OUTCOME_FAILED
+            result.fault = make_fault(
+                Fault.CODE_DEVICE_FAULT, "Mock tray placement completed but arm did not clear",
+                Fault.RECOVERY_STOP_AND_RECONCILE,
+            )
+            self.finish(execution)
+        elif phase == FeedParcel.Feedback.PHASE_ARM_CLEAR:
+            result.outcome = FeedParcel.Result.OUTCOME_PLACED
+            self.finish(execution)
+
+    def finish(self, execution):
+        self.phase_timer.cancel()
+        result = execution.result
+        goal_handle = execution.goal_handle
+        scan = result.bottom_scan
+        if scan.window_seq and timestamp_ns(scan.closed_at) == 0:
+            scan.closed_at = max(
+                self.get_clock().now().to_msg(), scan.opened_at, key=timestamp_ns,
+            )
+            scan.rejected_flags |= BottomScan.FLAG_NO_VALID_FRAME
+        operation = self.operations[self.active_request]
+        operation.result = result
+        self.last_station[operation.run_id] = (result.slot, result.placed)
+        if not result.arm_clear:
+            self.latched_fault = result.fault
+        self.active_request = ZERO_UUID
+        self.execution = None
+        self.publish_state()
+        if result.outcome == FeedParcel.Result.OUTCOME_CANCELED:
+            goal_handle.canceled()
+        elif result.outcome in (FeedParcel.Result.OUTCOME_PLACED, FeedParcel.Result.OUTCOME_NO_SUPPLY):
+            goal_handle.succeed()
+        else:
+            goal_handle.abort()
+        execution.completion.set_result(result)
+
+
+def main(args=None):
+    rclpy.init(args=args)
+    node = None
+    try:
+        node = NeroFeed()
+        rclpy.spin(node)
+    except (ExternalShutdownException, KeyboardInterrupt):
+        pass
+    finally:
+        if node is not None:
+            node.action_server.destroy()
+            node.destroy_node()
+        rclpy.try_shutdown()
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

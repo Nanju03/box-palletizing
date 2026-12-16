@@ -1,0 +1,58 @@
+{
+  "local_date": "2026-12-16",
+  "environment": "2 ROS 2 Humble containers, isolated Docker bridge",
+  "hardware": false,
+  "command": "IMAGE=cobot-humble:local bash pc_link/test_lan.sh",
+  "forward": {
+    "attempts": 1,
+    "batch": "test-4",
+    "count": 4,
+    "kind": "replay",
+    "peer": "172.19.0.3",
+    "revision": 1,
+    "sha256": "46bcebbac18d0317d5ee12b3701de361299375ae82f92be9eba95f3b88bc60e6",
+    "status": "stored"
+  },
+  "after_restart": {
+    "attempts": 1,
+    "batch": "test-4",
+    "count": 4,
+    "kind": "replay",
+    "peer": "172.19.0.3",
+    "revision": 1,
+    "sha256": "46bcebbac18d0317d5ee12b3701de361299375ae82f92be9eba95f3b88bc60e6",
+    "status": "duplicate"
+  },
+  "conflict": "FAIL: no commit confirmation: conflict",
+  "offline": "FAIL: no matching receipt for offline/1 (delivery unknown)",
+  "reverse": {
+    "attempts": 1,
+    "batch": "test-4",
+    "count": 1,
+    "kind": "manual",
+    "peer": "172.19.0.2",
+    "revision": 1,
+    "sha256": "f02517f0d074c3694490e1432314655c3bdda4774c0bafe1bbec7c862153721a",
+    "status": "stored"
+  },
+  "simulated_locked_stream": {
+    "attempts": 1,
+    "batch": "locked",
+    "count": 4,
+    "kind": "grid",
+    "peer": "172.19.0.3",
+    "revision": 1797341808065910155,
+    "sha256": "a7096b31d4c211c95c52d438bf7419fe472036bb9c0fdff9cd642f5f6b1ec4e4",
+    "status": "stored"
+  },
+  "supply": {
+    "integrity_check": "ok",
+    "deliveries": 1,
+    "objects": 1
+  },
+  "inspection": {
+    "integrity_check": "ok",
+    "deliveries": 2,
+    "objects": 8
+  }
+}

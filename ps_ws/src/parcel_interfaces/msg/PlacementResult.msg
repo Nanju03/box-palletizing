@@ -1,0 +1,21 @@
+uint8 OUTCOME_UNKNOWN=0
+uint8 OUTCOME_PLACE_VERIFIED=1
+uint8 OUTCOME_VERIFICATION_PENDING=2
+uint8 OUTCOME_FAILED=3
+uint8 OUTCOME_CANCELED=4
+uint8 OUTCOME_UNCERTAIN=5
+
+unique_identifier_msgs/UUID job_id
+unique_identifier_msgs/UUID reservation_id
+string<=32 destination_id
+bool has_pose
+parcel_interfaces/PoseEvidence pose
+bool has_top_z
+float64 top_z_m
+string<=32 top_frame_id
+uint64 occupancy_revision
+bool pick_confirmed
+bool released
+bool panda_clear
+uint8 outcome
+parcel_interfaces/Fault fault

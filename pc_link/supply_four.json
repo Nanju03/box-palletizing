@@ -1,0 +1,109 @@
+{
+  "stamp_ns": 1797341808065910156,
+  "depth_stamp_ns": 1797341808065910156,
+  "outside": 0,
+  "zones": [
+    {
+      "zone": 1,
+      "status": "matched",
+      "items": [
+        {
+          "family": "B",
+          "pose": "upright_cuboid",
+          "model": "B1",
+          "dims_mm": [
+            41.6,
+            43.7,
+            69.0
+          ],
+          "method": "mat_reference",
+          "xy_mm": [
+            154.2,
+            -294.8
+          ],
+          "axis_base": [
+            0.0357133,
+            -0.9993621
+          ],
+          "object_id": "OBJ_001"
+        }
+      ]
+    },
+    {
+      "zone": 2,
+      "status": "matched",
+      "items": [
+        {
+          "family": "B",
+          "pose": "upright_cuboid",
+          "model": "B3",
+          "dims_mm": [
+            54.1,
+            58.0,
+            72.4
+          ],
+          "method": "mat_reference",
+          "xy_mm": [
+            153.9,
+            -434.1
+          ],
+          "axis_base": [
+            -0.4818913,
+            -0.876231
+          ],
+          "object_id": "OBJ_002"
+        }
+      ]
+    },
+    {
+      "zone": 3,
+      "status": "matched",
+      "items": [
+        {
+          "family": "H",
+          "pose": "lying_hexagonal_prism",
+          "model": "H1",
+          "dims_mm": [
+            52.7,
+            68.5
+          ],
+          "method": "mat_reference",
+          "xy_mm": [
+            2.5,
+            -320.3
+          ],
+          "axis_base": [
+            0.9999364,
+            -0.0112785
+          ],
+          "object_id": "OBJ_004"
+        }
+      ]
+    },
+    {
+      "zone": 4,
+      "status": "matched",
+      "items": [
+        {
+          "family": "C",
+          "pose": null,
+          "model": "C4",
+          "dims_mm": [
+            79.7,
+            45.5
+          ],
+          "method": "local_depth",
+          "xy_mm": [
+            3.9,
+            -458.0
+          ],
+          "axis_base": [
+            -0.0476829,
+            -0.9988625
+          ],
+          "object_id": "OBJ_003"
+        }
+      ]
+    }
+  ]
+}

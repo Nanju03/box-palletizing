@@ -1,0 +1,5 @@
+# Preserve STL data from CAD tools and keep binary diffs out of code review.
+*.[sS][tT][lL] binary
+*.zip binary
+*.pdf binary
+*.png binary

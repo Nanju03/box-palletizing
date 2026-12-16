@@ -1,0 +1,104 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+  - Class: rviz_common/Views
+    Name: Views
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Floor
+      Enabled: true
+      Alpha: 0.18
+      Cell Size: 0.1
+      Color: 136; 153; 166
+      Plane Cell Count: 24
+      Reference Frame: world
+    - Class: rviz_default_plugins/RobotModel
+      Name: G2 calibration assembly
+      Enabled: true
+      Visual Enabled: true
+      Collision Enabled: false
+      Description Source: Topic
+      Description Topic:
+        Value: /g2_checkerboard_preview/robot_description
+        Depth: 1
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+    - Class: rviz_default_plugins/Axes
+      Name: Checkerboard axes
+      Enabled: false
+      Length: 0.07
+      Radius: 0.0025
+      Reference Frame: g2_checkerboard_target
+  Enabled: true
+  Global Options:
+    Background Color: 42; 51; 60
+    Fixed Frame: panda_table_corner
+    Frame Rate: 30
+  Tools:
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/FocusCamera
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 0.51
+      Focal Point:
+        X: 0
+        Y: 0
+        Z: -0.050
+      Near Clip Distance: 0.005
+      Pitch: -0.30
+      Target Frame: g2_checkerboard_target
+      Yaw: 3.78
+    Saved:
+      - Class: rviz_default_plugins/Orbit
+        Name: Whole cell
+        Distance: 2.55
+        Focal Point:
+          X: -0.62
+          Y: -0.52
+          Z: 0.21
+        Near Clip Distance: 0.01
+        Pitch: 0.65
+        Target Frame: panda_table_corner
+        Yaw: 4.34
+      - Class: rviz_default_plugins/Orbit
+        Name: Checkerboard face
+        Distance: 0.54
+        Focal Point:
+          X: 0
+          Y: 0
+          Z: -0.005
+        Near Clip Distance: 0.005
+        Pitch: 1.05
+        Target Frame: g2_checkerboard_target
+        Yaw: 0.85
+      - Class: rviz_default_plugins/Orbit
+        Name: G2 bridge side
+        Distance: 0.51
+        Focal Point:
+          X: 0
+          Y: 0
+          Z: -0.050
+        Near Clip Distance: 0.005
+        Pitch: -0.30
+        Target Frame: g2_checkerboard_target
+        Yaw: 3.78
+      - Class: rviz_default_plugins/Orbit
+        Name: NERO wrist and G2
+        Distance: 0.32
+        Focal Point:
+          X: 0
+          Y: 0
+          Z: 0.005
+        Near Clip Distance: 0.005
+        Pitch: 0.08
+        Target Frame: nero_flange_link
+        Yaw: 0.10
+Window Geometry:
+  Height: 900
+  Width: 1360
+  X: 60
+  Y: 45

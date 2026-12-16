@@ -1,0 +1,415 @@
+#!/usr/bin/env python3
+"""Run one parcel through local mock devices using the ROS 2 v1 work interface."""
+
+import os
+from time import monotonic
+from uuid import uuid4
+
+import rclpy
+from action_msgs.msg import GoalStatus
+from parcel_interfaces.action import FeedParcel, PickPlace
+from parcel_interfaces.msg import (
+    BottomScan,
+    CellState,
+    DestinationState,
+    DeviceState,
+    Fault,
+    MotionPermit,
+    Observation,
+    OccupancySnapshot,
+    ParcelInfo,
+    PoseEvidence,
+    RequestKey,
+    SlotRef,
+    SlotState,
+)
+from parcel_interfaces.srv import GetOperation, GetState
+from rclpy.action import ActionClient
+from rclpy.duration import Duration
+from rclpy.node import Node
+from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy
+from rclpy.serialization import serialize_message
+from rclpy.time import Time
+from unique_identifier_msgs.msg import UUID
+
+
+NS = '/parcel/v1'
+TIMEOUT = 8.0
+MOCK_CALIBRATION = 'mock-r1'
+START_INDEX = 7
+LABELS = {ParcelInfo.LABEL_N: 'N', ParcelInfo.LABEL_H: 'H', ParcelInfo.LABEL_F: 'F'}
+FEED_PHASES = {
+    FeedParcel.Feedback.PHASE_PICKED: 'PICKED',
+    FeedParcel.Feedback.PHASE_TRANSIT_SCAN: 'TRANSIT_SCAN',
+    FeedParcel.Feedback.PHASE_BOTTOM_READ: 'BOTTOM_READ',
+    FeedParcel.Feedback.PHASE_PLACED: 'PLACED',
+    FeedParcel.Feedback.PHASE_ARM_CLEAR: 'ARM_CLEAR',
+}
+PLACE_PHASES = {
+    PickPlace.Feedback.PHASE_TARGET_RESERVED: 'TARGET_RESERVED',
+    PickPlace.Feedback.PHASE_PICK_CONFIRMED: 'PICK_CONFIRMED',
+    PickPlace.Feedback.PHASE_PLACE_RELEASED: 'PLACE_RELEASED',
+    PickPlace.Feedback.PHASE_PANDA_CLEAR: 'PANDA_CLEAR',
+}
+
+
+class WorkflowHold(RuntimeError):
+    """The next stage lacks the evidence needed to run."""
+
+
+def new_id():
+    return UUID(uuid=list(uuid4().bytes))
+
+
+def require(condition, reason):
+    if not condition:
+        raise WorkflowHold(reason)
+
+
+class CellCoordinator(Node):
+    def __init__(self):
+        super().__init__('cell_coordinator')
+        self.run_id = new_id()
+        self.session_id = new_id()
+        self.state_seq = 0
+        self.active_request = UUID()
+        self.slot = SlotState(
+            slot=SlotRef(
+                board_boot_id='mock-board-1',
+                index_seq=START_INDEX,
+                slot_id=1,
+                station_id=SlotRef.STATION_INPUT,
+            ),
+            occupancy=SlotState.OCCUPANCY_EMPTY,
+        )
+        snapshot_qos = QoSProfile(
+            depth=1,
+            reliability=ReliabilityPolicy.RELIABLE,
+            durability=DurabilityPolicy.TRANSIENT_LOCAL,
+        )
+        self.publisher = self.create_publisher(CellState, f'{NS}/cell/state', snapshot_qos)
+        self.occupancy = None
+        self.create_subscription(
+            OccupancySnapshot, f'{NS}/mio/occupancy', self._receive_occupancy, snapshot_qos,
+        )
+        self.feed = ActionClient(self, FeedParcel, f'{NS}/nero/feed')
+        self.place = ActionClient(self, PickPlace, f'{NS}/mio/pick_place')
+        self.state_clients = {
+            peer: self.create_client(GetState, f'{NS}/{peer}/get_state') for peer in ('nero', 'mio')
+        }
+        self.operation_clients = {
+            peer: self.create_client(GetOperation, f'{NS}/{peer}/get_operation')
+            for peer in ('nero', 'mio')
+        }
+
+    def _receive_occupancy(self, message):
+        self.occupancy = message
+
+    def publish_state(self, stage, mode=CellState.MODE_RUNNING, reason=''):
+        self.state_seq += 1
+        self.publisher.publish(
+            CellState(
+                run_id=self.run_id,
+                producer_session_id=self.session_id,
+                state_seq=self.state_seq,
+                stamp=self.get_clock().now().to_msg(),
+                mode=mode,
+                slots=[self.slot],
+                active_request_id=self.active_request,
+                stage=stage,
+                hold_reason=reason[:160],
+            )
+        )
+
+    def permit(self, recipient, operation, zones, revision=None):
+        now = self.get_clock().now()
+        key = RequestKey(
+            schema_version=1,
+            run_id=self.run_id,
+            request_id=new_id(),
+            producer_session_id=self.session_id,
+            issued_at=now.to_msg(),
+        )
+        return MotionPermit(
+            permit_id=new_id(),
+            key=key,
+            recipient=recipient,
+            operation=operation,
+            zone_mask=zones,
+            has_slot=True,
+            slot=self.slot.slot,
+            has_occupancy_revision=revision is not None,
+            expected_occupancy_revision=0 if revision is None else revision,
+            expires_at=(now + Duration(seconds=10)).to_msg(),
+        )
+
+    def _result(self, future, label):
+        rclpy.spin_until_future_complete(self, future, timeout_sec=TIMEOUT)
+        require(future.done(), f'{label}: timed out; query this request before retrying')
+        require(future.exception() is None, f'{label}: {future.exception()}')
+        require(future.result() is not None, f'{label}: empty response')
+        return future.result()
+
+    def _service(self, client, request, label):
+        require(client.wait_for_service(timeout_sec=TIMEOUT), f'{label}: service unavailable')
+        return self._result(client.call_async(request), label)
+
+    def ready(self, peer):
+        reply = self._service(self.state_clients[peer], GetState.Request(), f'{peer}/get_state')
+        expected = GetState.Response.TARGET_NERO if peer == 'nero' else GetState.Response.TARGET_MIO
+        state = reply.device_state
+        age = self.get_clock().now() - Time.from_msg(state.stamp)
+        require(
+            reply.found and reply.target == expected
+            and state.motion_state == DeviceState.MOTION_IDLE
+            and state.zone_clear and state.device_ready and state.camera_ready
+            and state.fault.code == Fault.CODE_NONE
+            and any(state.producer_session_id.uuid)
+            and 0 <= age.nanoseconds <= 2_000_000_000,
+            f'{peer}: a fresh idle, ready and clear state is required',
+        )
+        return reply
+
+    def action(self, client, goal, phase_names, stage, label):
+        require(client.wait_for_server(timeout_sec=TIMEOUT), f'{label}: action server unavailable')
+        self.active_request = goal.key.request_id
+        self.publish_state(stage)
+
+        def feedback(event):
+            phase = event.feedback.phase
+            phase_name = phase_names.get(phase, phase)
+            if isinstance(event.feedback, FeedParcel.Feedback) and event.feedback.window_seq:
+                phase_name = f'{phase_name} (bottom window {event.feedback.window_seq})'
+            self.get_logger().info(f'MOCK {label}: {phase_name}')
+
+        handle = self._result(client.send_goal_async(goal, feedback_callback=feedback), label)
+        require(handle.accepted, f'{label}: goal was rejected')
+        wrapped = self._result(handle.get_result_async(), f'{label}/result')
+        return wrapped.status, wrapped.result
+
+    def verify_operation(self, peer, key, result, target_session, job_id=None):
+        request = GetOperation.Request(run_id=key.run_id, request_id=key.request_id)
+        if job_id is not None:
+            request.job_id = job_id
+        recorded = self._service(
+            self.operation_clients[peer], request, f'{peer}/get_operation',
+        )
+        feed = peer == 'nero'
+        op = (
+            GetOperation.Response.OPERATION_FEED if feed
+            else GetOperation.Response.OPERATION_PICK_PLACE
+        )
+        payload = recorded.feed_result if feed else recorded.placement_result
+        require(
+            recorded.found and not recorded.active and recorded.has_result
+            and recorded.operation == op and recorded.producer_session_id == target_session
+            and recorded.outcome == result.outcome
+            and serialize_message(payload) == serialize_message(result),
+            f'{peer}: action result and terminal journal differ',
+        )
+        self.get_logger().info(f'MOCK {peer}: GetOperation matched terminal action result')
+        self.active_request = UUID()
+
+    def index(self, station, expected_next_index):
+        self.ready('nero')
+        self.ready('mio')
+        require(self.slot.occupancy == SlotState.OCCUPANCY_OCCUPIED, 'no parcel for mock index')
+        self.publish_state(CellState.STAGE_INDEX)
+        before = self.slot.slot
+        require(expected_next_index == before.index_seq + 1, 'unexpected mock board index')
+        self.get_logger().info(f'MOCK INDEX_NEXT: ACK, index still {before.index_seq}')
+        # The deterministic stand-in returns a distinct sensor DONE after ACK.
+        self.slot.slot = SlotRef(
+            board_boot_id=before.board_boot_id,
+            index_seq=expected_next_index,
+            slot_id=before.slot_id,
+            station_id=station,
+        )
+        self.publish_state(CellState.STAGE_INDEX)
+        self.get_logger().info(
+            f'MOCK INDEX_NEXT: sensor DONE {self.slot.slot.index_seq} for {self.slot.object_id}',
+        )
+
+    def inspect(self, bottom, scan):
+        self.publish_state(CellState.STAGE_INSPECT)
+        require(self.slot.slot.station_id == SlotRef.STATION_SCAN, 'parcel is not in the scan station')
+        require(
+            bottom.view == Observation.VIEW_BOTTOM and any(bottom.capture_id.uuid)
+            and bottom.object_id == self.slot.object_id
+            and bottom.camera_id and bottom.calibration_revision
+            and bottom.status in (Observation.STATUS_LABEL, Observation.STATUS_NO_LABEL),
+            'bottom observation unavailable or linked to a different parcel',
+        )
+        require(
+            scan.mode in (BottomScan.MODE_IN_TRANSIT, BottomScan.MODE_PAUSE_RETRY)
+            and scan.scan_zone_id and scan.window_seq > 0
+            and bottom.view_seq == scan.window_seq
+            and 0 < scan.usable_frames <= scan.captured_frames,
+            'bottom scan window missing or has no usable frames',
+        )
+        # NERO expresses both the window and selected capture in its ROS clock.
+        opened = Time.from_msg(scan.opened_at).nanoseconds
+        closed = Time.from_msg(scan.closed_at).nanoseconds
+        capture = Time.from_msg(bottom.stamp).nanoseconds
+        require(0 < opened <= capture <= closed, 'bottom capture is outside its scan window')
+        require(
+            bottom.status == Observation.STATUS_LABEL
+            or bottom.label_candidate == ParcelInfo.LABEL_UNKNOWN,
+            'a NO_LABEL observation cannot carry a label candidate',
+        )
+        mode = 'in-transit' if scan.mode == BottomScan.MODE_IN_TRANSIT else 'pause-retry'
+        self.get_logger().info(
+            f'MOCK bottom scan: {mode}, window {scan.window_seq}, '
+            f'{scan.usable_frames}/{scan.captured_frames} usable frames for {self.slot.object_id}',
+        )
+        # The known top label is a test fixture. No camera is used.
+        label = ParcelInfo.LABEL_H
+        if bottom.status == Observation.STATUS_LABEL:
+            require(bottom.label_candidate == label, 'bottom label disagrees with mock top label')
+        self.get_logger().info(
+            f'MOCK SPIN_SLOT: step-estimated angle; top/side fixture classified '
+            f'{self.slot.object_id} as {LABELS[label]}',
+        )
+        return ParcelInfo(
+            object_id=self.slot.object_id,
+            shape_id='B1',
+            label=label,
+            size_m=[0.08, 0.05, 0.10],
+            decision_status=ParcelInfo.DECISION_CONFIRMED,
+            observation_ids=[bottom.capture_id, new_id(), new_id()],
+        )
+
+    def handoff(self):
+        self.publish_state(CellState.STAGE_HANDOFF)
+        pose = PoseEvidence(
+            capture_id=new_id(),
+            calibration_revision=MOCK_CALIBRATION,
+            valid=True,
+            quality=1.0,
+        )
+        pose.pose.header.frame_id = 'station_handoff'
+        pose.pose.header.stamp = self.get_clock().now().to_msg()
+        pose.pose.pose.position.z = 0.001
+        pose.pose.pose.orientation.w = 1.0
+        self.get_logger().info(f'MOCK handoff pose: {self.slot.object_id}, station_handoff')
+        return pose
+
+    def confirm_occupancy(self, result, session_id):
+        deadline = monotonic() + TIMEOUT
+        while rclpy.ok():
+            snapshot = self.occupancy
+            if snapshot is not None and snapshot.occupancy_revision >= result.occupancy_revision:
+                require(
+                    snapshot.producer_session_id == session_id
+                    and snapshot.occupancy_revision == result.occupancy_revision
+                    and any(
+                        entry.state == DestinationState.STATE_VERIFIED
+                        and entry.destination_id == result.destination_id
+                        and entry.object_id == self.slot.object_id
+                        for entry in snapshot.entries
+                    ),
+                    'MIO occupancy snapshot disagrees with verified placement',
+                )
+                return
+            remaining = deadline - monotonic()
+            require(remaining > 0, 'matching MIO occupancy snapshot did not arrive')
+            rclpy.spin_once(self, timeout_sec=min(remaining, 0.2))
+        raise WorkflowHold('ROS shut down during occupancy check')
+
+    def run(self):
+        self.get_logger().info('MOCK P001 sequence starting: laptop-only DDS domain 48')
+        self.ready('mio')
+        nero = self.ready('nero').device_state
+        permit = self.permit(
+            MotionPermit.RECIPIENT_NERO, MotionPermit.OPERATION_FEED,
+            MotionPermit.ZONE_INPUT | MotionPermit.ZONE_SUPPLY,
+        )
+        self.slot.occupancy = SlotState.OCCUPANCY_UNKNOWN
+        goal = FeedParcel.Goal(key=permit.key, slot=permit.slot, permit=permit, supply_region_id='supply')
+        status, result = self.action(self.feed, goal, FEED_PHASES, CellState.STAGE_FEED, 'nero/feed')
+        self.verify_operation('nero', goal.key, result, nero.producer_session_id)
+        require(
+            status == GoalStatus.STATUS_SUCCEEDED,
+            result.fault.detail or f'NERO action ended with status {status}',
+        )
+        if result.outcome == FeedParcel.Result.OUTCOME_NO_SUPPLY:
+            require(not result.placed and result.arm_clear, 'empty supply is not confirmed')
+            self.slot.occupancy = SlotState.OCCUPANCY_EMPTY
+            self.publish_state(CellState.STAGE_IDLE, CellState.MODE_STOPPED)
+            self.get_logger().info('MOCK WAIT_SUPPLY: no parcel; no rotation or PickPlace')
+            return
+        require(
+            result.outcome == FeedParcel.Result.OUTCOME_PLACED and result.object_id
+            and result.slot == self.slot.slot and result.placed and result.arm_clear and result.has_bottom,
+            'NERO placement/retreat/bottom observation incomplete',
+        )
+        self.slot.object_id = result.object_id
+        self.slot.occupancy = SlotState.OCCUPANCY_OCCUPIED
+        self.index(SlotRef.STATION_SCAN, START_INDEX + 1)
+        parcel = self.inspect(result.bottom, result.bottom_scan)
+        self.index(SlotRef.STATION_HANDOFF, START_INDEX + 2)
+        self.ready('nero')
+        mio = self.ready('mio')
+        pose = self.handoff()
+        parcel.observation_ids = [*parcel.observation_ids, pose.capture_id]
+        permit = self.permit(
+            MotionPermit.RECIPIENT_MIO, MotionPermit.OPERATION_PICK_PLACE,
+            MotionPermit.ZONE_HANDOFF | MotionPermit.ZONE_PALLET, mio.occupancy_revision,
+        )
+        goal = PickPlace.Goal(
+            key=permit.key,
+            job_id=new_id(),
+            parcel=parcel,
+            slot=permit.slot,
+            handoff_pose=pose,
+            allowed_destinations=PickPlace.Goal.DESTINATION_PALLET,
+            permit=permit,
+        )
+        self.slot.occupancy = SlotState.OCCUPANCY_UNKNOWN
+        status, placed = self.action(self.place, goal, PLACE_PHASES, CellState.STAGE_PLACE, 'mio/pick_place')
+        self.verify_operation('mio', goal.key, placed, mio.device_state.producer_session_id, goal.job_id)
+        require(
+            status == GoalStatus.STATUS_SUCCEEDED
+            and placed.outcome == PickPlace.Result.OUTCOME_PLACE_VERIFIED
+            and placed.job_id == goal.job_id and placed.pick_confirmed
+            and placed.released and placed.panda_clear and placed.has_pose and placed.has_top_z
+            and placed.occupancy_revision > mio.occupancy_revision,
+            placed.fault.detail or 'MIO placement is not verified',
+        )
+        self.confirm_occupancy(placed, mio.device_state.producer_session_id)
+        self.ready('mio')
+        # The laptop overhead camera is represented by a separate deterministic EMPTY fixture.
+        self.get_logger().info(f'MOCK overhead handoff observation: EMPTY at index {self.slot.slot.index_seq}')
+        self.slot.object_id = ''
+        self.slot.occupancy = SlotState.OCCUPANCY_EMPTY
+        self.publish_state(CellState.STAGE_IDLE, CellState.MODE_STOPPED)
+        self.get_logger().info(
+            f'MOCK PASS: {parcel.object_id} → {placed.destination_id}, '
+            f'occupancy revision {placed.occupancy_revision}',
+        )
+
+
+def main(args=None):
+    distro = os.getenv('ROS_DISTRO')
+    localhost = (
+        distro == 'humble' and os.getenv('ROS_LOCALHOST_ONLY') == '1'
+        or distro == 'jazzy' and os.getenv('ROS_AUTOMATIC_DISCOVERY_RANGE') == 'LOCALHOST'
+    )
+    if os.getenv('ROS_DOMAIN_ID') != '48' or not localhost:
+        raise SystemExit('Start cell_coordinator via ros2 launch parcel_interfaces mock_cell.launch.py (localhost domain 48)')
+    rclpy.init(args=args)
+    node = CellCoordinator()
+    try:
+        node.run()
+    except WorkflowHold as exc:
+        node.publish_state(CellState.STAGE_HOLD, CellState.MODE_RECONCILING, str(exc))
+        node.get_logger().error(f'MOCK HOLD: {exc}')
+        return 1
+    finally:
+        node.destroy_node()
+        rclpy.try_shutdown()
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

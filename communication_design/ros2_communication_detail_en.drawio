@@ -1,0 +1,149 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" compressed="false">
+  <diagram id="page-1" name="Cell integration · detailed sheet">
+    <mxGraphModel dx="1170" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2240" pageHeight="1712" math="0" shadow="0" background="#F4F7FB">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" parent="1" value="" style="rounded=0;arcSize=10;whiteSpace=wrap;html=1;fillColor=#12233A;strokeColor=none;fontColor=#172943;fontSize=15;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="0" y="0" width="2240" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="3" parent="1" value="&lt;b&gt;Parcel palletizing cell · detailed ROS 2 communications&lt;/b&gt;" style="rounded=0;arcSize=10;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#FFFFFF;fontSize=32;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=0;" vertex="1">
+          <mxGeometry x="38" y="17" width="2164" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="4" parent="1" value="Single sheet  |  IPs, transports, nodes, types, data direction and recovery  |  Design · 2026-12-05" style="rounded=0;arcSize=10;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#DFEAF7;fontSize=16;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=0;" vertex="1">
+          <mxGeometry x="38" y="65" width="2164" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="5" parent="1" value="" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D2DDE8;fontColor=#172943;fontSize=15;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="32" y="132" width="704" height="231" as="geometry" />
+        </mxCell>
+        <mxCell id="6" parent="1" value="&lt;b&gt;NERO workstation&lt;/b&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#D9F1ED;strokeColor=none;fontColor=#006B66;fontSize=18;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="33" y="133" width="702" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="7" parent="1" value="&lt;b style=&quot;font-size:16px;color:#006B66&quot;&gt;Work NIC 203.0.113.21/24 · proposed / verify physical NIC and OS&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#49627A&quot;&gt;Upward camera on the transfer path → bottom reading on NERO PC&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D2DDE8;fontColor=#172943;fontSize=14;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="47" y="196" width="674" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="8" parent="1" value="&lt;b style=&quot;font-size:16px;color:#006B66&quot;&gt;nero_feed → nero_driver → candidate SocketCAN can0 → NERO arm&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#49627A&quot;&gt;No arm IP with direct CAN · verify address if an Ethernet controller is fitted&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#EDFAF7;strokeColor=#D2DDE8;fontColor=#172943;fontSize=14;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="47" y="287" width="674" height="63" as="geometry" />
+        </mxCell>
+        <mxCell id="9" parent="1" value="" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D2DDE8;fontColor=#172943;fontSize=15;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="768" y="132" width="704" height="231" as="geometry" />
+        </mxCell>
+        <mxCell id="10" parent="1" value="&lt;b&gt;Main laptop&lt;/b&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#E3EEFC;strokeColor=none;fontColor=#225AA2;fontSize=18;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="769" y="133" width="702" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="11" parent="1" value="&lt;b style=&quot;font-size:16px;color:#225AA2&quot;&gt;enp0s31f6 203.0.113.20/24 · proposed / stored old address 198.51.100.200/24&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#49627A&quot;&gt;Side RGB USB + overhead RGB-D USB → inspection and handoff vision&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D2DDE8;fontColor=#172943;fontSize=14;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="783" y="196" width="674" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="12" parent="1" value="&lt;b style=&quot;font-size:16px;color:#225AA2&quot;&gt;cell_coordinator / label_fuser → turntable_bridge → MKS BASE&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#49627A&quot;&gt;MKS BASE USB serial · no IP · two sensors and four motor axes&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#EDF4FE;strokeColor=#D2DDE8;fontColor=#172943;fontSize=14;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="783" y="287" width="674" height="63" as="geometry" />
+        </mxCell>
+        <mxCell id="13" parent="1" value="" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D2DDE8;fontColor=#172943;fontSize=15;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="1504" y="132" width="704" height="231" as="geometry" />
+        </mxCell>
+        <mxCell id="14" parent="1" value="&lt;b&gt;MIO industrial PC&lt;/b&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#ECE5FA;strokeColor=none;fontColor=#59418C;fontSize=18;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="1505" y="133" width="702" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="15" parent="1" value="&lt;b style=&quot;font-size:16px;color:#59418C&quot;&gt;eno1 203.0.113.1/24 · proposed / link was DOWN in the prior audit&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#49627A&quot;&gt;Pallet overhead RGB-D USB → pallet_top_cam → placement_vision&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D2DDE8;fontColor=#172943;fontSize=14;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="1519" y="196" width="674" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="16" parent="1" value="&lt;b style=&quot;font-size:16px;color:#59418C&quot;&gt;Jazzy container → Unix socket → Humble MoveIt and ros2_control&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#49627A&quot;&gt;Direct FCI · MIO enp1s0 192.0.2.1/24 ↔ Panda Control 192.0.2.2/24 · prior audit&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#F4EEFC;strokeColor=#D2DDE8;fontColor=#172943;fontSize=14;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="1519" y="287" width="674" height="63" as="geometry" />
+        </mxCell>
+        <mxCell id="17" parent="1" value="&lt;b style=&quot;font-size:16px;color:#FFFFFF&quot;&gt;Work switch 203.0.113.0/24 (proposed) · ROS 2 Jazzy / Fast DDS / RTPS over UDP / CDR · ROS_DOMAIN_ID=42 (proposed)&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#D9E7F7&quot;&gt;Bind to the work NIC only · no gateway or DNS · consume raw video and robot-control traffic locally&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#12233A;strokeColor=#12233A;fontColor=#172943;fontSize=14;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=center;spacing=13;" vertex="1">
+          <mxGeometry x="32" y="399" width="2176" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="18" parent="1" value="" style="html=1;strokeColor=#006B66;strokeWidth=2;startArrow=block;startFill=1;endArrow=block;endFill=1;exitX=.5;exitY=1;entryX=0.163;entryY=0;" edge="1" source="8" target="17">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="19" parent="1" value="" style="html=1;strokeColor=#225AA2;strokeWidth=2;startArrow=block;startFill=1;endArrow=block;endFill=1;exitX=.5;exitY=1;entryX=0.5;entryY=0;" edge="1" source="12" target="17">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="20" parent="1" value="" style="html=1;strokeColor=#59418C;strokeWidth=2;startArrow=block;startFill=1;endArrow=block;endFill=1;exitX=.5;exitY=1;entryX=0.837;entryY=0;" edge="1" source="16" target="17">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="21" parent="1" value="&lt;b&gt;Motion requests and outcomes&lt;/b&gt;" style="rounded=0;arcSize=10;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#172943;fontSize=20;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=0;" vertex="1">
+          <mxGeometry x="32" y="469" width="610" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="22" parent="1" value="G goal · F feedback · R result    /    Work namespace /parcel/v1    /    Proposed schema package parcel_interfaces" style="rounded=0;arcSize=10;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#49627A;fontSize=15;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=right;spacing=0;" vertex="1">
+          <mxGeometry x="650" y="469" width="1558" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="23" parent="1" value="&lt;b style=&quot;font-size:18px;color:#006B66&quot;&gt;Main → NERO · A /nero/feed · FeedParcel.action&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#49627A&quot;&gt;cell_coordinator → nero_feed · G RequestKey + MotionPermit + SlotRef&lt;br&gt;G object_id absent at dispatch. NERO assigns it after picking.&lt;br&gt;F PICKED → TRANSIT_SCAN → BOTTOM_READ → PLACED → ARM_CLEAR&lt;br&gt;R object_id, slot, Observation, BottomScan, placed, arm_clear, outcome, Fault&lt;br&gt;NO_SUPPLY has no ID. UNKNOWN holds new motion pending physical checks.&lt;br&gt;Bottom NO_LABEL is a valid view; UNOBSERVABLE means occluded or blurred.&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#EDFAF7;strokeColor=#D2DDE8;fontColor=#172943;fontSize=16;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="32" y="508" width="704" height="183" as="geometry" />
+        </mxCell>
+        <mxCell id="24" parent="1" value="&lt;b style=&quot;font-size:18px;color:#225AA2&quot;&gt;Main → turntable · A /local/turntable/move&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#49627A&quot;&gt;MoveTurntable.action · cell_coordinator → turntable_bridge&lt;br&gt;G RequestKey + MotionPermit + SlotRef + op + axis + target_angle_rad&lt;br&gt;F ACK and board progress · R DONE/FAULT, position, index and evidence&lt;br&gt;HOME / INDEX_NEXT / SPIN_SLOT are actions; STATUS is a read service.&lt;br&gt;T /local/turntable/status · S /local/turntable/get_state&lt;br&gt;TurntableStatus.msg / GetTurntableState.srv · sensors, recent_seq / recent_result&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#EDF4FE;strokeColor=#D2DDE8;fontColor=#172943;fontSize=16;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="768" y="508" width="704" height="183" as="geometry" />
+        </mxCell>
+        <mxCell id="25" parent="1" value="&lt;b style=&quot;font-size:18px;color:#59418C&quot;&gt;Main → MIO · A /mio/pick_place · PickPlace.action&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#49627A&quot;&gt;G RequestKey + MotionPermit + job_id + SlotRef + ParcelInfo + PoseEvidence&lt;br&gt;G allowed_destinations · PALLET=1, BUFFER=2, HOLD=4 (bit mask)&lt;br&gt;F TARGET_RESERVED → PICK_CONFIRMED → PLACE_RELEASED → PANDA_CLEAR&lt;br&gt;R reservation_id, destination_id, observed pose/height, outcome, revision, Fault&lt;br&gt;A /mio/relocate · RelocateParcel.action · relocate by buffer ID/occupancy revision&lt;br&gt;Commit occupancy on PLACE_VERIFIED. An unclear placement stays pending.&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#F4EEFC;strokeColor=#D2DDE8;fontColor=#172943;fontSize=16;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="1504" y="508" width="704" height="183" as="geometry" />
+        </mxCell>
+        <mxCell id="26" parent="1" value="&lt;b style=&quot;font-size:18px;color:#006B66&quot;&gt;NERO workstation · local interfaces&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#49627A&quot;&gt;T /local/bottom_cam/{image_raw,depth/image_raw,camera_info}&lt;br&gt;sensor_msgs/msg/Image, sensor_msgs/msg/CameraInfo → supply_vision&lt;br&gt;A /local/nero/observe_supply · ObserveSupply.action → grasp PoseEvidence&lt;br&gt;A /local/nero/observe_bottom · ObserveBottom.action → Observation + BottomScan&lt;br&gt;nero_feed → nero_driver · grasp, scan-window entry/exit, place and clear&lt;br&gt;BottomScan · mode, zone, window_seq, window timestamps, counts, failure flags&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D2DDE8;fontColor=#172943;fontSize=16;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="32" y="705" width="704" height="184" as="geometry" />
+        </mxCell>
+        <mxCell id="27" parent="1" value="&lt;b style=&quot;font-size:18px;color:#225AA2&quot;&gt;Main laptop · local interfaces&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#49627A&quot;&gt;T /local/station_side_cam/*, /local/carousel_top_cam/* · Image / CameraInfo&lt;br&gt;A /local/inspection/observe · ObserveParcel.action → label/shape observation&lt;br&gt;A /local/handoff/observe · ObserveHandoff.action → PRESENT/EMPTY/UNKNOWN + pose&lt;br&gt;S /local/inspection/fuse · FuseInspection.srv → N/H/F, RETRY or HOLD&lt;br&gt;T /cell/state CellState.msg · S /cell/get_state GetState.srv · S /cell/set_mode SetMode.srv&lt;br&gt;State and camera publishers carry no motion commands.&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D2DDE8;fontColor=#172943;fontSize=16;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="768" y="705" width="704" height="184" as="geometry" />
+        </mxCell>
+        <mxCell id="28" parent="1" value="&lt;b style=&quot;font-size:18px;color:#59418C&quot;&gt;MIO · private Humble interfaces&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#49627A&quot;&gt;gateway → panda_job_server → placement_planner / panda_motion / placement_vision&lt;br&gt;S /local/mio/reserve ReservePlace.srv · /local/mio/commit_place CommitPlace.srv&lt;br&gt;A /local/mio/execute ExecutePlacement.action → grasp, release, clear&lt;br&gt;A /local/mio/verify_place VerifyPlacement.action → fresh measurement, pose, top_z_m&lt;br&gt;T /local/pallet_top_cam/* · Image / CameraInfo · consumed on MIO&lt;br&gt;Use top height in pallet_stacking_surface to plan the next layer.&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D2DDE8;fontColor=#172943;fontSize=16;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="1504" y="705" width="704" height="184" as="geometry" />
+        </mxCell>
+        <mxCell id="29" parent="1" value="&lt;b&gt;Common payloads and recovery queries&lt;/b&gt;" style="rounded=0;arcSize=10;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#172943;fontSize=20;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=0;" vertex="1">
+          <mxGeometry x="32" y="901" width="610" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="30" parent="1" value="A Action · T Topic · S Service    /    All modules use matching v1 definitions    /    Contract for review" style="rounded=0;arcSize=10;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#49627A;fontSize=15;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=right;spacing=0;" vertex="1">
+          <mxGeometry x="650" y="901" width="1558" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="31" parent="1" value="&lt;b style=&quot;font-size:18px;color:#006B66&quot;&gt;Request identity and motion permit&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#49627A&quot;&gt;RequestKey.msg · schema_version:uint16 · run_id/request_id/producer_session_id:UUID&lt;br&gt;issued_at:Time · use run_id+request_id as the journal deduplication key&lt;br&gt;SlotRef.msg · board_boot_id:string · index_seq:uint64 · slot_id:uint8 · station_id:uint8&lt;br&gt;MotionPermit.msg · permit_id:UUID · key:RequestKey · recipient/operation:uint8 · zone_mask:uint16&lt;br&gt;has_slot:bool + slot:SlotRef · has_occupancy_revision:bool + expected_occupancy_revision:uint64&lt;br&gt;expires_at:Time · device checks target, zone, cycle and expiry before single use&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D2DDE8;fontColor=#172943;fontSize=16;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="32" y="937" width="704" height="195" as="geometry" />
+        </mxCell>
+        <mxCell id="32" parent="1" value="&lt;b style=&quot;font-size:18px;color:#225AA2&quot;&gt;Parcel, observations and pose evidence&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#49627A&quot;&gt;ParcelInfo.msg · object_id:string · shape_id:string · label:uint8 · size_m:float64[3]&lt;br&gt;Observation.msg · object_id · view/view_seq · capture_id:UUID · stamp:Time · camera_id&lt;br&gt;calibration_revision · status/label_candidate:uint8 · confidence:float32 · has_pose:bool&lt;br&gt;PoseEvidence.msg · PoseStamped pose + capture_id + calibration_revision + valid&lt;br&gt;Handoff pose station_handoff · bottom center of object · m / rad / quaternion xyzw&lt;br&gt;On MIO transform panda_link0 ← tabletop ← station_handoff · top in pallet_stacking_surface&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D2DDE8;fontColor=#172943;fontSize=16;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="768" y="937" width="704" height="195" as="geometry" />
+        </mxCell>
+        <mxCell id="33" parent="1" value="&lt;b style=&quot;font-size:18px;color:#59418C&quot;&gt;State topics and query services&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#49627A&quot;&gt;T /nero/status + /mio/status · DeviceState.msg → Main&lt;br&gt;producer_session_id, state_seq, active_request_id/job_id, motion_state, zone_clear, Fault&lt;br&gt;T /mio/occupancy · OccupancySnapshot.msg → Main · revision + DestinationState.msg[]&lt;br&gt;S /{nero,mio}/get_state · GetState.srv → DeviceState + latest revision&lt;br&gt;S /{nero,mio}/get_operation · GetOperation.srv · run_id + request_id/job_id&lt;br&gt;→ operation/outcome tags, latest stage, typed result, physical state and fault&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D2DDE8;fontColor=#172943;fontSize=16;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="1504" y="937" width="704" height="195" as="geometry" />
+        </mxCell>
+        <mxCell id="34" parent="1" value="&lt;b&gt;Device and transport formats&lt;/b&gt;" style="rounded=0;arcSize=10;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#172943;fontSize=20;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=0;" vertex="1">
+          <mxGeometry x="32" y="1145" width="610" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="35" parent="1" value="Actions use send_goal/get_result/cancel_goal services and feedback/status topics    /    Local controllers execute motion" style="rounded=0;arcSize=10;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#49627A;fontSize=15;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=right;spacing=0;" vertex="1">
+          <mxGeometry x="650" y="1145" width="1558" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="36" parent="1" value="&lt;b style=&quot;font-size:18px;color:#006B66&quot;&gt;DDS QoS and NERO device boundary&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#49627A&quot;&gt;Goal/cancel/query reliable/volatile · status reliable/volatile/KL1 · 5 Hz draft&lt;br&gt;Snapshots reliable/transient_local/KL1 · images best_effort/volatile/KL5 (local)&lt;br&gt;NERO PC → arm uses proposed can0 and vendor API. No ROS/DDS at the CAN endpoint.&lt;br&gt;Verify arm/gripper bitrate and driver on target hardware. Disable auto-enable.&lt;br&gt;On network/camera loss withhold new motion goals until the zone is verified.&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#EDFAF7;strokeColor=#D2DDE8;fontColor=#172943;fontSize=16;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="32" y="1180" width="704" height="197" as="geometry" />
+        </mxCell>
+        <mxCell id="37" parent="1" value="&lt;b style=&quot;font-size:17px;color:#225AA2&quot;&gt;MKS BASE · USB serial 115200 bit/s, 8N1&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#49627A&quot;&gt;ASCII CSV + LF · max 160 B · CRC-16/CCITT-FALSE over bytes before the asterisk&lt;br&gt;V1,&amp;lt;board&amp;gt;,&amp;lt;session&amp;gt;,&amp;lt;seq&amp;gt;,&amp;lt;verb&amp;gt;[,&amp;lt;key&amp;gt;=&amp;lt;value&amp;gt;]*HHHH&lt;br&gt;V1,B41,S07,17,INDEX_NEXT,expect_index=7*1403&lt;br&gt;V1,B41,S07,17,ACK*2399&lt;br&gt;V1,B41,S07,17,DONE,pos=2,index_seq=8,check=SENSOR*A98B&lt;br&gt;STATUS allows expected boot &amp;#x27;-&amp;#x27;. Reject motion on boot/session/index mismatch.&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#EDF4FE;strokeColor=#D2DDE8;fontColor=#172943;fontSize=15;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="768" y="1180" width="704" height="197" as="geometry" />
+        </mxCell>
+        <mxCell id="38" parent="1" value="&lt;b style=&quot;font-size:17px;color:#59418C&quot;&gt;MIO gateway and Panda FCI&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#49627A&quot;&gt;UDS /run/parcel/mio_gateway.sock · UTF-8 NDJSON · ≤4096 B/line&lt;br&gt;Jazzy SUBMIT/QUERY/CANCEL → Humble · return ACK/FEEDBACK/RESULT/STATE&lt;br&gt;wire: version, type, run_id, request_id, job_id, seq, payload&lt;br&gt;MoveGroup.action → FollowJointTrajectory.action → ros2_control/libfranka → FCI&lt;br&gt;Local candidate names /move_action, /panda_arm_controller/follow_joint_trajectory&lt;br&gt;FollowJointTrajectory.Goal.trajectory · joint_names + positions[radian] + time_from_start&lt;br&gt;Candidate A /panda_gripper/grasp · franka_msgs/action/Grasp · width, speed, force, epsilon&lt;br&gt;Candidate A /panda_gripper/move · franka_msgs/action/Move · width, speed&lt;br&gt;The robot IP receives libfranka FCI · ROS actions stay on MIO · verify live names&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#F4EEFC;strokeColor=#D2DDE8;fontColor=#172943;fontSize=15;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="1504" y="1180" width="704" height="197" as="geometry" />
+        </mxCell>
+        <mxCell id="39" parent="1" value="&lt;b&gt;P001 example path and recovery gates&lt;/b&gt;" style="rounded=0;arcSize=10;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#172943;fontSize=20;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=0;" vertex="1">
+          <mxGeometry x="32" y="1390" width="610" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="40" parent="1" value="Journal the object reference point, timestamps and calibration revision under the same run" style="rounded=0;arcSize=10;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#49627A;fontSize=15;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=right;spacing=0;" vertex="1">
+          <mxGeometry x="650" y="1390" width="1558" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="41" parent="1" value="&lt;b style=&quot;font-size:16px;color:#006B66&quot;&gt;① NERO feed&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#49627A&quot;&gt;B41 index 7 · slot 1 · NERO assigns P001&lt;br&gt;Read underside in transit and return placement / clear evidence&lt;br&gt;Example R object_id=P001, placed=true, arm_clear=true&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#EDFAF7;strokeColor=#D2DDE8;fontColor=#172943;fontSize=14;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="32" y="1429" width="704" height="93" as="geometry" />
+        </mxCell>
+        <mxCell id="42" parent="1" value="&lt;b style=&quot;font-size:16px;color:#225AA2&quot;&gt;② Main inspection/handoff&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#49627A&quot;&gt;120° sensor-confirmed 7→8 · blend top/side and bottom&lt;br&gt;Next sensor-confirmed 8→9 · send fresh handoff pose and N/H/F&lt;br&gt;Example G label=2(H), size_m=[.08,.05,.10], pose.xyz=[0,0,.001]&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#EDF4FE;strokeColor=#D2DDE8;fontColor=#172943;fontSize=14;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="768" y="1429" width="704" height="93" as="geometry" />
+        </mxCell>
+        <mxCell id="43" parent="1" value="&lt;b style=&quot;font-size:16px;color:#59418C&quot;&gt;③ MIO reserve, execute and verify&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#49627A&quot;&gt;J001 · reservation R001 · Panda release → clear → fresh frame&lt;br&gt;Return result and occupancy revision after verifying pose and top height&lt;br&gt;Example R PLACE_VERIFIED, destination_id=PALLET-03, top_z_m=.10, revision=12&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#F4EEFC;strokeColor=#D2DDE8;fontColor=#172943;fontSize=14;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="1504" y="1429" width="704" height="93" as="geometry" />
+        </mxCell>
+        <mxCell id="44" parent="1" value="" style="html=1;strokeColor=#225AA2;strokeWidth=2;startArrow=none;endArrow=block;endFill=1;exitX=1;exitY=.5;entryX=0;entryY=.5;" edge="1" source="41" target="42">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="45" parent="1" value="" style="html=1;strokeColor=#225AA2;strokeWidth=2;startArrow=none;endArrow=block;endFill=1;exitX=1;exitY=.5;entryX=0;entryY=.5;" edge="1" source="42" target="43">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="46" parent="1" value="&lt;b style=&quot;font-size:17px;color:#865314&quot;&gt;Workflow gates and reconnection&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#49627A&quot;&gt;One active permit · INDEX requires arm clear, small trays stopped, handoff empty and cycle complete · HOME starts in a verified empty cell · FEED/PICK check zone and fresh pose&lt;br&gt;On lost response query STATUS/GetOperation · same ID never re-actuates · reject stale session/index/calibration · keep an uncertain reservation&lt;br&gt;Cancellation acceptance and physical stop/clear are separate · operator confirms unexpected object position before resuming · E-stop is device level&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFF8EB;strokeColor=#D2DDE8;fontColor=#172943;fontSize=15;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="32" y="1544" width="2176" height="109" as="geometry" />
+        </mxCell>
+        <mxCell id="47" parent="1" value="Evidence · FCI addresses and prior state read. Verify work IPs, ROS controller endpoints, NERO connections and camera coverage before deployment." style="rounded=0;arcSize=10;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#49627A;fontSize=15;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=0;" vertex="1">
+          <mxGeometry x="32" y="1664" width="2176" height="28" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

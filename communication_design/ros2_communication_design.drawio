@@ -1,0 +1,416 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" compressed="false">
+  <diagram id="page-1" name="01 · 장비와 통신망">
+    <mxGraphModel dx="1170" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1420" pageHeight="930" math="0" shadow="0" background="#F4F7FB">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" parent="1" value="" style="rounded=0;arcSize=10;whiteSpace=wrap;html=1;fillColor=#12233A;strokeColor=none;fontColor=#172943;fontSize=15;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="0" y="0" width="1420" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="3" parent="1" value="&lt;b&gt;ROS 2 업무망과 장치 연결&lt;/b&gt;" style="rounded=0;arcSize=10;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#FFFFFF;fontSize=32;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=0;" vertex="1">
+          <mxGeometry x="38" y="17" width="1344" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="4" parent="1" value="NERO 공급 PC · 공정 노트북 · 산업용 PC MIO  |  카메라별 분산 판독" style="rounded=0;arcSize=10;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#DFEAF7;fontSize=16;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=0;" vertex="1">
+          <mxGeometry x="38" y="65" width="1344" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="5" parent="1" value="" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D2DDE8;fontColor=#172943;fontSize=15;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="34" y="150" width="386" height="456" as="geometry" />
+        </mxCell>
+        <mxCell id="6" parent="1" value="&lt;b&gt;NERO 담당 PC&lt;/b&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#D9F1ED;strokeColor=none;fontColor=#006B66;fontSize=18;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="35" y="151" width="384" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="7" parent="1" value="" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D2DDE8;fontColor=#172943;fontSize=15;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="446" y="150" width="528" height="456" as="geometry" />
+        </mxCell>
+        <mxCell id="8" parent="1" value="&lt;b&gt;메인 노트북 · ROS 2 Jazzy&lt;/b&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#E3EEFC;strokeColor=none;fontColor=#225AA2;fontSize=18;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="447" y="151" width="526" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="9" parent="1" value="" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D2DDE8;fontColor=#172943;fontSize=15;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="1000" y="150" width="386" height="456" as="geometry" />
+        </mxCell>
+        <mxCell id="10" parent="1" value="&lt;b&gt;산업용 PC MIO · Humble + Jazzy&lt;/b&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#ECE5FA;strokeColor=none;fontColor=#59418C;fontSize=18;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="1001" y="151" width="384" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="11" parent="1" value="&lt;b style=&quot;font-size:16px;color:#006B66&quot;&gt;이송로 상향 카메라&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#49627A&quot;&gt;USB → bottom_cam → supply_vision&lt;br&gt;NERO PC가 이송 중 아랫면 라벨 판독&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D2DDE8;fontColor=#172943;fontSize=14;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="52" y="225" width="350" height="93" as="geometry" />
+        </mxCell>
+        <mxCell id="12" parent="1" value="&lt;b style=&quot;font-size:16px;color:#006B66&quot;&gt;NERO·그리퍼&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#49627A&quot;&gt;nero_driver · 기존 장치 연결&lt;br&gt;파지 → 상향 카메라 통과 → 투입 → 퇴피&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D2DDE8;fontColor=#172943;fontSize=14;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="52" y="336" width="350" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="13" parent="1" value="&lt;b style=&quot;font-size:16px;color:#006B66&quot;&gt;nero_feed · ROS 2 업무 연결&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#49627A&quot;&gt;물체 ID 발급, 받침에 놓기·퇴피&lt;br&gt;FeedParcel 요청과 바닥 판독·상태&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#EDFAF7;strokeColor=#D2DDE8;fontColor=#172943;fontSize=14;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="52" y="471" width="350" height="106" as="geometry" />
+        </mxCell>
+        <mxCell id="14" parent="1" value="&lt;b style=&quot;font-size:16px;color:#225AA2&quot;&gt;검사대 측면 카메라&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#49627A&quot;&gt;USB → station_side_cam&lt;br&gt;측면 라벨&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D2DDE8;fontColor=#172943;fontSize=14;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="464" y="225" width="238" height="97" as="geometry" />
+        </mxCell>
+        <mxCell id="15" parent="1" value="&lt;b style=&quot;font-size:16px;color:#225AA2&quot;&gt;원판 상부 카메라&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#49627A&quot;&gt;USB → carousel_top_cam&lt;br&gt;윗면·인계 자세·비움&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D2DDE8;fontColor=#172943;fontSize=14;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="718" y="225" width="238" height="97" as="geometry" />
+        </mxCell>
+        <mxCell id="16" parent="1" value="&lt;b style=&quot;font-size:16px;color:#225AA2&quot;&gt;inspection_vision · handoff_vision · label_fuser&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#49627A&quot;&gt;두 카메라 관측과 NERO 바닥 결과를 모아 같은 ID로 판정&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D2DDE8;fontColor=#172943;fontSize=14;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="464" y="339" width="492" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="17" parent="1" value="&lt;b style=&quot;font-size:16px;color:#225AA2&quot;&gt;cell_coordinator · 공정과 받침 장부&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#49627A&quot;&gt;공급·검사·회전·인계 허가, 받침 위치와 작업 상태&lt;br&gt;NERO·MIO에 일을 요청하고 종료 증거를 대조&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#EDF4FE;strokeColor=#D2DDE8;fontColor=#172943;fontSize=14;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="464" y="471" width="492" height="106" as="geometry" />
+        </mxCell>
+        <mxCell id="18" parent="1" value="&lt;b style=&quot;font-size:16px;color:#59418C&quot;&gt;팔레트 상부 카메라 1대&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#49627A&quot;&gt;USB → pallet_top_cam → placement_vision&lt;br&gt;팔레트·버퍼의 위치·높이 판정&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D2DDE8;fontColor=#172943;fontSize=14;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="1018" y="225" width="350" height="93" as="geometry" />
+        </mxCell>
+        <mxCell id="19" parent="1" value="&lt;b style=&quot;font-size:16px;color:#59418C&quot;&gt;Humble · Panda 제어 영역&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#49627A&quot;&gt;panda_job_server / MoveIt / FCI&lt;br&gt;자리 예약·점유와 놓기 관측 관리&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D2DDE8;fontColor=#172943;fontSize=14;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="1018" y="336" width="350" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="20" parent="1" value="&lt;b style=&quot;font-size:16px;color:#59418C&quot;&gt;mio_work_gateway · Jazzy&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#49627A&quot;&gt;업무망 ↔ 같은 MIO의 Humble 게이트웨이&lt;br&gt;로컬 Unix 소켓으로 작업·상태만 변환&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#F4EEFC;strokeColor=#D2DDE8;fontColor=#172943;fontSize=14;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="1018" y="471" width="350" height="106" as="geometry" />
+        </mxCell>
+        <mxCell id="21" parent="1" value="&lt;b style=&quot;font-size:16px;color:#FFFFFF&quot;&gt;업무 유선 스위치 · ROS 2 Jazzy / Fast DDS&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#DCE8F7&quot;&gt;Action: 공급·픽앤플레이스      Topic: 현황·점유      Service: 재연결 상태 조회&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#12233A;strokeColor=#12233A;fontColor=#172943;fontSize=14;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=center;spacing=13;" vertex="1">
+          <mxGeometry x="34" y="648" width="1352" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="22" parent="1" value="" style="html=1;strokeColor=#225AA2;strokeWidth=2;startArrow=block;startFill=1;endArrow=block;endFill=1;exitX=.5;exitY=1;entryX=.142;entryY=0;" edge="1" source="13" target="21">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="23" parent="1" value="" style="html=1;strokeColor=#225AA2;strokeWidth=2;startArrow=block;startFill=1;endArrow=block;endFill=1;exitX=.5;exitY=1;entryX=.50;entryY=0;" edge="1" source="17" target="21">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="24" parent="1" value="" style="html=1;strokeColor=#225AA2;strokeWidth=2;startArrow=block;startFill=1;endArrow=block;endFill=1;exitX=.5;exitY=1;entryX=.857;entryY=0;" edge="1" source="20" target="21">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="25" parent="1" value="&lt;b style=&quot;font-size:16px;color:#865314&quot;&gt;노트북 ↔ MKS BASE 회전대&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#49627A&quot;&gt;turntable_bridge ↔ USB 시리얼 115200 bit/s, 8N1&lt;br&gt;HOME / INDEX_NEXT / SPIN_SLOT / STATUS ↔ ACK / DONE / FAULT&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFF8EB;strokeColor=#D2DDE8;fontColor=#172943;fontSize=14;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="34" y="772" width="662" height="99" as="geometry" />
+        </mxCell>
+        <mxCell id="26" parent="1" value="&lt;b style=&quot;font-size:16px;color:#59418C&quot;&gt;MIO ↔ Panda Control&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#49627A&quot;&gt;Humble / libfranka ↔ FCI 전용 직결 LAN · 별도 NIC&lt;br&gt;MIO 192.0.2.1/24  ↔  Panda 192.0.2.2/24 · 기존 연결 계획&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#F4EEFC;strokeColor=#D2DDE8;fontColor=#172943;fontSize=14;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="720" y="772" width="666" height="99" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page-2" name="02 · 노드별 데이터">
+    <mxGraphModel dx="1170" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1420" pageHeight="1060" math="0" shadow="0" background="#F4F7FB">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" parent="1" value="" style="rounded=0;arcSize=10;whiteSpace=wrap;html=1;fillColor=#12233A;strokeColor=none;fontColor=#172943;fontSize=15;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="0" y="0" width="1420" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="3" parent="1" value="&lt;b&gt;노드 사이로 보내는 데이터&lt;/b&gt;" style="rounded=0;arcSize=10;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#FFFFFF;fontSize=32;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=0;" vertex="1">
+          <mxGeometry x="38" y="17" width="1344" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="4" parent="1" value="A 액션 · 진행과 종료가 있는 작업   /   T 토픽 · 데이터와 상태 발행   /   S 서비스 · 짧은 조회" style="rounded=0;arcSize=10;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#DFEAF7;fontSize=16;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=0;" vertex="1">
+          <mxGeometry x="38" y="65" width="1344" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="5" parent="1" value="" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D2DDE8;fontColor=#172943;fontSize=15;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="34" y="146" width="448" height="410" as="geometry" />
+        </mxCell>
+        <mxCell id="6" parent="1" value="&lt;b&gt;NERO PC&lt;/b&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#D9F1ED;strokeColor=none;fontColor=#006B66;fontSize=18;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="35" y="147" width="446" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="7" parent="1" value="" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D2DDE8;fontColor=#172943;fontSize=15;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="486" y="146" width="448" height="410" as="geometry" />
+        </mxCell>
+        <mxCell id="8" parent="1" value="&lt;b&gt;메인 노트북&lt;/b&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#E3EEFC;strokeColor=none;fontColor=#225AA2;fontSize=18;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="487" y="147" width="446" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="9" parent="1" value="" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D2DDE8;fontColor=#172943;fontSize=15;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="938" y="146" width="448" height="410" as="geometry" />
+        </mxCell>
+        <mxCell id="10" parent="1" value="&lt;b&gt;산업용 PC MIO&lt;/b&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#ECE5FA;strokeColor=none;fontColor=#59418C;fontSize=18;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="939" y="147" width="446" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="11" parent="1" value="&lt;b style=&quot;font-size:16px;color:#006B66&quot;&gt;bottom_cam&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#49627A&quot;&gt;T RGB·깊이·CameraInfo&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D2DDE8;fontColor=#172943;fontSize=14;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="52" y="218" width="412" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="12" parent="1" value="&lt;b style=&quot;font-size:16px;color:#006B66&quot;&gt;supply_vision&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#49627A&quot;&gt;A 집기 후보·바닥 관측 → nero_feed&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D2DDE8;fontColor=#172943;fontSize=14;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="52" y="326" width="412" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="13" parent="1" value="" style="html=1;strokeColor=#006B66;strokeWidth=2;startArrow=none;endArrow=block;endFill=1;exitX=.5;exitY=1;entryX=.5;entryY=0;" edge="1" source="11" target="12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="14" parent="1" value="&lt;b style=&quot;font-size:16px;color:#006B66&quot;&gt;nero_feed / nero_driver&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#49627A&quot;&gt;ID → 파지 → 이송 중 촬영 → 투입 → 퇴피&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D2DDE8;fontColor=#172943;fontSize=14;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="52" y="434" width="412" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="15" parent="1" value="" style="html=1;strokeColor=#006B66;strokeWidth=2;startArrow=none;endArrow=block;endFill=1;exitX=.5;exitY=1;entryX=.5;entryY=0;" edge="1" source="12" target="14">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="16" parent="1" value="&lt;b style=&quot;font-size:16px;color:#225AA2&quot;&gt;station_side_cam + carousel_top_cam&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#49627A&quot;&gt;T 측면 RGB / 상부 RGB-D·CameraInfo&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D2DDE8;fontColor=#172943;fontSize=14;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="504" y="218" width="412" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="17" parent="1" value="&lt;b style=&quot;font-size:16px;color:#225AA2&quot;&gt;inspection_vision + handoff_vision&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#49627A&quot;&gt;A 위·옆 라벨, 인계 자세·비움 → 메인&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D2DDE8;fontColor=#172943;fontSize=14;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="504" y="326" width="412" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="18" parent="1" value="" style="html=1;strokeColor=#225AA2;strokeWidth=2;startArrow=none;endArrow=block;endFill=1;exitX=.5;exitY=1;entryX=.5;entryY=0;" edge="1" source="16" target="17">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="19" parent="1" value="&lt;b style=&quot;font-size:16px;color:#225AA2&quot;&gt;cell_coordinator + label_fuser&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#49627A&quot;&gt;S 바닥·위·옆 관측 합의 → N/H/F·보류&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D2DDE8;fontColor=#172943;fontSize=14;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="504" y="434" width="412" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="20" parent="1" value="" style="html=1;strokeColor=#225AA2;strokeWidth=2;startArrow=none;endArrow=block;endFill=1;exitX=.5;exitY=1;entryX=.5;entryY=0;" edge="1" source="17" target="19">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="21" parent="1" value="&lt;b style=&quot;font-size:16px;color:#59418C&quot;&gt;pallet_top_cam&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#49627A&quot;&gt;T RGB·깊이·CameraInfo&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D2DDE8;fontColor=#172943;fontSize=14;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="956" y="218" width="412" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="22" parent="1" value="&lt;b style=&quot;font-size:16px;color:#59418C&quot;&gt;placement_vision&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#49627A&quot;&gt;A 놓기 확인 → 실제 자세·높이·가시성&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D2DDE8;fontColor=#172943;fontSize=14;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="956" y="326" width="412" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="23" parent="1" value="" style="html=1;strokeColor=#59418C;strokeWidth=2;startArrow=none;endArrow=block;endFill=1;exitX=.5;exitY=1;entryX=.5;entryY=0;" edge="1" source="21" target="22">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="24" parent="1" value="&lt;b style=&quot;font-size:16px;color:#59418C&quot;&gt;panda_job_server / placement_planner&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#49627A&quot;&gt;S 자리 예약·점유 확정  /  A Panda 이송&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D2DDE8;fontColor=#172943;fontSize=14;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="956" y="434" width="412" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="25" parent="1" value="" style="html=1;strokeColor=#59418C;strokeWidth=2;startArrow=none;endArrow=block;endFill=1;exitX=.5;exitY=1;entryX=.5;entryY=0;" edge="1" source="22" target="24">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="26" parent="1" value="&lt;b&gt;업무망 · 공통 접두어 /parcel/v1&lt;/b&gt;" style="rounded=0;arcSize=10;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#225AA2;fontSize=20;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=0;" vertex="1">
+          <mxGeometry x="34" y="572" width="1335" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="27" parent="1" value="&lt;b style=&quot;font-size:16px;color:#006B66&quot;&gt;A  /nero/feed     ·     메인 → NERO&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#49627A&quot;&gt;요청 · run_id, request_id, permit_id, 부팅 ID·회차·빈 받침&lt;br&gt;진행 · 파지 / 바닥 판독 / 투입 / 퇴피&lt;br&gt;결과 · object_id, BottomScan·바닥 관측, 투입·퇴피&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#EDFAF7;strokeColor=#D2DDE8;fontColor=#172943;fontSize=14;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="34" y="617" width="664" height="129" as="geometry" />
+        </mxCell>
+        <mxCell id="28" parent="1" value="&lt;b style=&quot;font-size:16px;color:#59418C&quot;&gt;A  /mio/pick_place     ·     메인 → MIO&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#49627A&quot;&gt;요청 · job_id, object_id, 인계 자세, 형상·라벨·치수&lt;br&gt;진행 · 자리 예약 / 파지 / 놓기 / 퇴피&lt;br&gt;결과 · 예약 ID, 실제 자세·높이, 확인 상태, 점유 버전&lt;br&gt;A /mio/relocate · 버퍼 물체를 새 목적지로 재배치&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#F4EEFC;strokeColor=#D2DDE8;fontColor=#172943;fontSize=14;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="720" y="617" width="666" height="129" as="geometry" />
+        </mxCell>
+        <mxCell id="29" parent="1" value="&lt;b style=&quot;font-size:16px;color:#225AA2&quot;&gt;T  /nero/status · /mio/status · /mio/occupancy&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#49627A&quot;&gt;장비 → 메인 · 준비·퇴피·오류·최근 작업&lt;br&gt;MIO → 메인 · 점유 상태와 occupancy_revision&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D2DDE8;fontColor=#172943;fontSize=14;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="34" y="766" width="664" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="30" parent="1" value="&lt;b style=&quot;font-size:16px;color:#225AA2&quot;&gt;S  /nero/get_operation · /mio/get_operation&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#49627A&quot;&gt;메인 → 장비 · run_id + request_id 또는 job_id로 대조&lt;br&gt;응답 · 진행 중, 종료 결과, 미확인 상태와 현재 세션&lt;br&gt;S /nero/get_state · /mio/get_state · 최신 상태 조회&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D2DDE8;fontColor=#172943;fontSize=14;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="720" y="766" width="666" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="31" parent="1" value="&lt;b style=&quot;font-size:16px;color:#225AA2&quot;&gt;검토할 공통 데이터&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#49627A&quot;&gt;보드 boot_id·index_seq·물리 slot_id로 회차를 맞춘다. 영상은 capture_id·시각·좌표계·보정 버전을 포함한다.&lt;br&gt;인계 자세는 station_handoff의 물체 밑면 중심이며 위치 m, 각도 rad, 자세는 quaternion xyzw로 보낸다.&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#EDF4FE;strokeColor=#D2DDE8;fontColor=#172943;fontSize=14;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="34" y="892" width="1352" height="98" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page-3" name="03 · 물체 1개 순서">
+    <mxGraphModel dx="1170" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1420" pageHeight="1230" math="0" shadow="0" background="#F4F7FB">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" parent="1" value="" style="rounded=0;arcSize=10;whiteSpace=wrap;html=1;fillColor=#12233A;strokeColor=none;fontColor=#172943;fontSize=15;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="0" y="0" width="1420" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="3" parent="1" value="&lt;b&gt;P001 · 공급에서 적재 확인까지&lt;/b&gt;" style="rounded=0;arcSize=10;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#FFFFFF;fontSize=32;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=0;" vertex="1">
+          <mxGeometry x="38" y="17" width="1344" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="4" parent="1" value="아래로 시간이 흐른다. 실선 요청, 점선 보고. 보드와 검사·인계 관측은 메인 노트북에서 연결한다." style="rounded=0;arcSize=10;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#DFEAF7;fontSize=16;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=0;" vertex="1">
+          <mxGeometry x="38" y="65" width="1344" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="5" parent="1" value="&lt;b style=&quot;font-size:16px;color:#006B66&quot;&gt;NERO PC&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#49627A&quot;&gt;바닥 판독·투입&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#D9F1ED;strokeColor=#D2DDE8;fontColor=#172943;fontSize=14;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=center;spacing=13;" vertex="1">
+          <mxGeometry x="62" y="145" width="286" height="69" as="geometry" />
+        </mxCell>
+        <mxCell id="6" parent="1" value="" style="html=1;strokeColor=#A3B3C6;strokeWidth=2;startArrow=none;endArrow=none;dashed=1;dashPattern=6 4;" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="205" y="215" as="sourcePoint" />
+            <mxPoint x="205" y="1110" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="7" parent="1" value="&lt;b style=&quot;font-size:16px;color:#225AA2&quot;&gt;메인 노트북&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#49627A&quot;&gt;공정·받침 장부&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#E3EEFC;strokeColor=#D2DDE8;fontColor=#172943;fontSize=14;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=center;spacing=13;" vertex="1">
+          <mxGeometry x="402" y="145" width="286" height="69" as="geometry" />
+        </mxCell>
+        <mxCell id="8" parent="1" value="" style="html=1;strokeColor=#A3B3C6;strokeWidth=2;startArrow=none;endArrow=none;dashed=1;dashPattern=6 4;" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="545" y="215" as="sourcePoint" />
+            <mxPoint x="545" y="1110" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="9" parent="1" value="&lt;b style=&quot;font-size:16px;color:#865314&quot;&gt;MKS BASE&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#49627A&quot;&gt;원판·작은 받침&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#F9ECD4;strokeColor=#D2DDE8;fontColor=#172943;fontSize=14;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=center;spacing=13;" vertex="1">
+          <mxGeometry x="737" y="145" width="286" height="69" as="geometry" />
+        </mxCell>
+        <mxCell id="10" parent="1" value="" style="html=1;strokeColor=#A3B3C6;strokeWidth=2;startArrow=none;endArrow=none;dashed=1;dashPattern=6 4;" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="880" y="215" as="sourcePoint" />
+            <mxPoint x="880" y="1110" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="11" parent="1" value="&lt;b style=&quot;font-size:16px;color:#59418C&quot;&gt;산업용 PC MIO&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#49627A&quot;&gt;Panda·목적지 확인&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#ECE5FA;strokeColor=#D2DDE8;fontColor=#172943;fontSize=14;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=center;spacing=13;" vertex="1">
+          <mxGeometry x="1072" y="145" width="286" height="69" as="geometry" />
+        </mxCell>
+        <mxCell id="12" parent="1" value="" style="html=1;strokeColor=#A3B3C6;strokeWidth=2;startArrow=none;endArrow=none;dashed=1;dashPattern=6 4;" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1215" y="215" as="sourcePoint" />
+            <mxPoint x="1215" y="1110" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="13" parent="1" value="FeedParcel · 허가·빈 받침·회차" style="rounded=0;arcSize=10;whiteSpace=wrap;html=1;fillColor=#F4F7FB;strokeColor=none;fontColor=#006B66;fontSize=14;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=center;spacing=0;" vertex="1">
+          <mxGeometry x="215" y="230" width="320" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="14" parent="1" value="" style="html=1;strokeColor=#006B66;strokeWidth=2;startArrow=none;endArrow=block;endFill=1;" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="545" y="260" as="sourcePoint" />
+            <mxPoint x="205" y="260" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="15" parent="1" value="&lt;b style=&quot;font-size:15px;color:#006B66&quot;&gt;이송 중 아랫면 촬영&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#49627A&quot;&gt;P001 · 상향 카메라 → 투입·퇴피&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#EDFAF7;strokeColor=#D2DDE8;fontColor=#172943;fontSize=13;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="73" y="274" width="264" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="16" parent="1" value="P001 · BottomScan · 놓기·퇴피" style="rounded=0;arcSize=10;whiteSpace=wrap;html=1;fillColor=#F4F7FB;strokeColor=none;fontColor=#006B66;fontSize=14;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=center;spacing=0;" vertex="1">
+          <mxGeometry x="215" y="347" width="320" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="17" parent="1" value="" style="html=1;strokeColor=#006B66;strokeWidth=2;startArrow=none;endArrow=block;endFill=1;dashed=1;dashPattern=6 4;" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="205" y="377" as="sourcePoint" />
+            <mxPoint x="545" y="377" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="18" parent="1" value="INDEX_NEXT · 원판 이동 허가" style="rounded=0;arcSize=10;whiteSpace=wrap;html=1;fillColor=#F4F7FB;strokeColor=none;fontColor=#865314;fontSize=14;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=center;spacing=0;" vertex="1">
+          <mxGeometry x="555" y="428" width="315" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="19" parent="1" value="" style="html=1;strokeColor=#865314;strokeWidth=2;startArrow=none;endArrow=block;endFill=1;" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="545" y="458" as="sourcePoint" />
+            <mxPoint x="880" y="458" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="20" parent="1" value="센서 DONE · 회차와 위치 확정" style="rounded=0;arcSize=10;whiteSpace=wrap;html=1;fillColor=#F4F7FB;strokeColor=none;fontColor=#865314;fontSize=14;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=center;spacing=0;" vertex="1">
+          <mxGeometry x="555" y="483" width="315" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="21" parent="1" value="" style="html=1;strokeColor=#865314;strokeWidth=2;startArrow=none;endArrow=block;endFill=1;dashed=1;dashPattern=6 4;" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="880" y="513" as="sourcePoint" />
+            <mxPoint x="545" y="513" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="22" parent="1" value="SPIN_SLOT · 촬영각별 작은 받침 회전" style="rounded=0;arcSize=10;whiteSpace=wrap;html=1;fillColor=#F4F7FB;strokeColor=none;fontColor=#865314;fontSize=14;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=center;spacing=0;" vertex="1">
+          <mxGeometry x="555" y="546" width="315" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="23" parent="1" value="" style="html=1;strokeColor=#865314;strokeWidth=2;startArrow=none;endArrow=block;endFill=1;" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="545" y="576" as="sourcePoint" />
+            <mxPoint x="880" y="576" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="24" parent="1" value="촬영각 완료 · 센서 또는 스텝 추정" style="rounded=0;arcSize=10;whiteSpace=wrap;html=1;fillColor=#F4F7FB;strokeColor=none;fontColor=#865314;fontSize=14;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=center;spacing=0;" vertex="1">
+          <mxGeometry x="555" y="598" width="315" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="25" parent="1" value="" style="html=1;strokeColor=#865314;strokeWidth=2;startArrow=none;endArrow=block;endFill=1;dashed=1;dashPattern=6 4;" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="880" y="628" as="sourcePoint" />
+            <mxPoint x="545" y="628" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="26" parent="1" value="&lt;b style=&quot;font-size:15px;color:#225AA2&quot;&gt;메인 · 바닥·윗면·측면 판정 합의&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#49627A&quot;&gt;N/H/F 확정 · 불확실하면 재촬영 또는 보류&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#EDF4FE;strokeColor=#D2DDE8;fontColor=#172943;fontSize=13;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="350" y="653" width="390" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="27" parent="1" value="INDEX_NEXT · 검사 자리에서 인계로" style="rounded=0;arcSize=10;whiteSpace=wrap;html=1;fillColor=#F4F7FB;strokeColor=none;fontColor=#865314;fontSize=14;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=center;spacing=0;" vertex="1">
+          <mxGeometry x="555" y="746" width="315" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="28" parent="1" value="" style="html=1;strokeColor=#865314;strokeWidth=2;startArrow=none;endArrow=block;endFill=1;" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="545" y="776" as="sourcePoint" />
+            <mxPoint x="880" y="776" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="29" parent="1" value="센서 DONE · 인계 회차 확정" style="rounded=0;arcSize=10;whiteSpace=wrap;html=1;fillColor=#F4F7FB;strokeColor=none;fontColor=#865314;fontSize=14;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=center;spacing=0;" vertex="1">
+          <mxGeometry x="555" y="799" width="315" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="30" parent="1" value="" style="html=1;strokeColor=#865314;strokeWidth=2;startArrow=none;endArrow=block;endFill=1;dashed=1;dashPattern=6 4;" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="880" y="829" as="sourcePoint" />
+            <mxPoint x="545" y="829" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="31" parent="1" value="&lt;b style=&quot;font-size:15px;color:#225AA2&quot;&gt;메인 · 인계 자세 새로 촬영&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#49627A&quot;&gt;현재 물리 받침·회차와 자세 결합&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#EDF4FE;strokeColor=#D2DDE8;fontColor=#172943;fontSize=13;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="385" y="844" width="320" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="32" parent="1" value="PickPlace · P001 · J001 · 인계 자세와 목적지 제약" style="rounded=0;arcSize=10;whiteSpace=wrap;html=1;fillColor=#F4F7FB;strokeColor=none;fontColor=#59418C;fontSize=14;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=center;spacing=0;" vertex="1">
+          <mxGeometry x="555" y="927" width="650" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="33" parent="1" value="" style="html=1;strokeColor=#59418C;strokeWidth=2;startArrow=none;endArrow=block;endFill=1;" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="545" y="957" as="sourcePoint" />
+            <mxPoint x="1215" y="957" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="34" parent="1" value="&lt;b style=&quot;font-size:15px;color:#59418C&quot;&gt;MIO · 예약 → 파지 → 놓기 → 퇴피&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#49627A&quot;&gt;새 영상으로 놓인 위치·윗면 높이 확인&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#F4EEFC;strokeColor=#D2DDE8;fontColor=#172943;fontSize=13;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="1066" y="974" width="298" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="35" parent="1" value="PLACE_VERIFIED · 예약 ID · 실제 자세 · 점유 버전" style="rounded=0;arcSize=10;whiteSpace=wrap;html=1;fillColor=#F4F7FB;strokeColor=none;fontColor=#59418C;fontSize=14;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=center;spacing=0;" vertex="1">
+          <mxGeometry x="555" y="1056" width="650" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="36" parent="1" value="" style="html=1;strokeColor=#59418C;strokeWidth=2;startArrow=none;endArrow=block;endFill=1;dashed=1;dashPattern=6 4;" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1215" y="1086" as="sourcePoint" />
+            <mxPoint x="545" y="1086" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="37" parent="1" value="&lt;b style=&quot;font-size:16px;color:#FFFFFF&quot;&gt;다음 회전 허가&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#DCE8F7&quot;&gt;메인이 인계 받침의 비움, 양팔의 최신 퇴피, 해당 회차의 검사·투입 완료, 원판 정지를 확인한다.&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#12233A;strokeColor=#12233A;fontColor=#172943;fontSize=14;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="34" y="1133" width="1352" height="70" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page-4" name="04 · 복구와 배포">
+    <mxGraphModel dx="1170" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1420" pageHeight="970" math="0" shadow="0" background="#F4F7FB">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" parent="1" value="" style="rounded=0;arcSize=10;whiteSpace=wrap;html=1;fillColor=#12233A;strokeColor=none;fontColor=#172943;fontSize=15;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="0" y="0" width="1420" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="3" parent="1" value="&lt;b&gt;재연결 처리와 배포 순서&lt;/b&gt;" style="rounded=0;arcSize=10;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#FFFFFF;fontSize=32;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=0;" vertex="1">
+          <mxGeometry x="38" y="17" width="1344" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="4" parent="1" value="작업 번호, 실제 상태, 예약을 대조한 뒤 다음 동작을 허용한다." style="rounded=0;arcSize=10;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#DFEAF7;fontSize=16;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=0;" vertex="1">
+          <mxGeometry x="38" y="65" width="1344" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="5" parent="1" value="" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D2DDE8;fontColor=#172943;fontSize=15;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="34" y="146" width="755" height="559" as="geometry" />
+        </mxCell>
+        <mxCell id="6" parent="1" value="&lt;b&gt;응답이 끊기거나 실제 위치가 불명확할 때&lt;/b&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#F9ECD4;strokeColor=none;fontColor=#865314;fontSize=18;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="35" y="147" width="753" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="7" parent="1" value="&lt;b style=&quot;font-size:16px;color:#865314&quot;&gt;새 동작 허가 보류&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#49627A&quot;&gt;같은 작업이 늦게 완료될 수 있다. 양팔·원판 상태부터 확인한다.&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFF8EB;strokeColor=#D2DDE8;fontColor=#172943;fontSize=14;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=center;spacing=13;" vertex="1">
+          <mxGeometry x="92" y="218" width="639" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="8" parent="1" value="&lt;b style=&quot;font-size:16px;color:#172943&quot;&gt;실제 실행 상태를 조회&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#49627A&quot;&gt;보드 STATUS, ROS GetState·GetOperation, MIO 예약·점유 버전을 대조한다.&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D2DDE8;fontColor=#172943;fontSize=14;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=center;spacing=13;" vertex="1">
+          <mxGeometry x="92" y="327" width="639" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="9" parent="1" value="&lt;b style=&quot;font-size:16px;color:#172943&quot;&gt;같은 ID의 결과를 한 번만 반영&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#49627A&quot;&gt;이전 세션과 회차는 폐기한다. 현재 진행 중인 동작은 새로 보내지 않는다.&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D2DDE8;fontColor=#172943;fontSize=14;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=center;spacing=13;" vertex="1">
+          <mxGeometry x="92" y="436" width="639" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="10" parent="1" value="&lt;b style=&quot;font-size:16px;color:#225AA2&quot;&gt;미확정 점유는 예약 유지 · 실제 위치 확인 후 재개&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#49627A&quot;&gt;보드 재부팅이면 물리 받침 번호를 다시 맞춘다.&lt;br&gt;낙하·가림·퇴피 불명은 사람이 대조하고 재개를 승인한다.&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#EDF4FE;strokeColor=#D2DDE8;fontColor=#172943;fontSize=14;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=center;spacing=13;" vertex="1">
+          <mxGeometry x="92" y="545" width="639" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="11" parent="1" value="" style="html=1;strokeColor=#865314;strokeWidth=2;startArrow=none;endArrow=block;endFill=1;exitX=.5;exitY=1;entryX=.5;entryY=0;" edge="1" source="7" target="8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="12" parent="1" value="" style="html=1;strokeColor=#865314;strokeWidth=2;startArrow=none;endArrow=block;endFill=1;exitX=.5;exitY=1;entryX=.5;entryY=0;" edge="1" source="8" target="9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="13" parent="1" value="" style="html=1;strokeColor=#865314;strokeWidth=2;startArrow=none;endArrow=block;endFill=1;exitX=.5;exitY=1;entryX=.5;entryY=0;" edge="1" source="9" target="10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="14" parent="1" value="" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D2DDE8;fontColor=#172943;fontSize=15;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="813" y="146" width="573" height="559" as="geometry" />
+        </mxCell>
+        <mxCell id="15" parent="1" value="&lt;b&gt;팀 검토 이후 순서&lt;/b&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#E3EEFC;strokeColor=none;fontColor=#225AA2;fontSize=18;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="814" y="147" width="571" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="16" parent="1" value="&lt;b style=&quot;font-size:16px;color:#225AA2&quot;&gt;1. 인터페이스 확정&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#49627A&quot;&gt;카메라 시야·좌표·PC별 ROS 버전과 노드 계약&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D2DDE8;fontColor=#172943;fontSize=14;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="831" y="218" width="537" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="17" parent="1" value="&lt;b style=&quot;font-size:16px;color:#225AA2&quot;&gt;2. 가상 장비와 교차 PC 시험&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#49627A&quot;&gt;정상 P001 · 중복 · 단절 · 취소 · 시간 제한&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D2DDE8;fontColor=#172943;fontSize=14;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="831" y="314" width="537" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="18" parent="1" value="&lt;b style=&quot;font-size:16px;color:#225AA2&quot;&gt;3. 카메라·보드·게이트웨이 개별 확인&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#49627A&quot;&gt;USB STATUS · 보정 · MIO 로컬 소켓 왕복&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D2DDE8;fontColor=#172943;fontSize=14;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="831" y="410" width="537" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="19" parent="1" value="&lt;b style=&quot;font-size:16px;color:#225AA2&quot;&gt;4. 단일 물체 실물 연동&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#49627A&quot;&gt;파지·퇴피 · 예약·놓기 확인 · 인계 비움&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D2DDE8;fontColor=#172943;fontSize=14;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="831" y="506" width="537" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="20" parent="1" value="&lt;b style=&quot;font-size:16px;color:#225AA2&quot;&gt;5. 반복 운전과 지연 기록&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#49627A&quot;&gt;DDS 왕복 / 촬영→판정 / ACK→센서 DONE&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D2DDE8;fontColor=#172943;fontSize=14;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="831" y="602" width="537" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="21" parent="1" value="&lt;b style=&quot;font-size:16px;color:#225AA2&quot;&gt;권장 소프트웨어&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#49627A&quot;&gt;Fast DDS · 업무 통신  /  colcon + ROS launch · PC별 배포&lt;br&gt;rqt_graph · 연결 확인  /  rosbag2(MCAP) · 시험 기록&lt;br&gt;Foxglove · 상태와 지연 확인&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#EDF4FE;strokeColor=#D2DDE8;fontColor=#172943;fontSize=14;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="34" y="748" width="660" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="22" parent="1" value="&lt;b style=&quot;font-size:16px;color:#006B66&quot;&gt;지연을 줄이는 첫 설정&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#49627A&quot;&gt;원본은 담당 PC에서 처리하고 결과만 업무망으로 전달한다.&lt;br&gt;영상은 짧은 큐, 상태·결과는 신뢰성 설정을 맞춘다.&lt;br&gt;렌더링과 로그를 켠 부하 상태에서 왕복과 영상 지연을 잰다.&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#EDFAF7;strokeColor=#D2DDE8;fontColor=#172943;fontSize=14;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=13;" vertex="1">
+          <mxGeometry x="722" y="748" width="664" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="23" parent="1" value="ROS 취소는 작업 중단 요청이다. 물리 비상정지와 모터 차단은 장치의 안전 기능을 사용한다." style="rounded=0;arcSize=10;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#49627A;fontSize=15;fontFamily=Noto Sans CJK KR;verticalAlign=middle;align=left;spacing=0;" vertex="1">
+          <mxGeometry x="34" y="892" width="1352" height="30" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

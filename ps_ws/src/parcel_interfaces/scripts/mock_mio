@@ -1,0 +1,361 @@
+#!/usr/bin/env python3
+"""Single-position MIO double for laptop workflow tests."""
+
+import math
+from collections import OrderedDict
+from uuid import uuid4
+
+import rclpy
+from parcel_interfaces.action import PickPlace
+from parcel_interfaces.msg import (
+    DestinationState,
+    DeviceState,
+    Fault,
+    MotionPermit,
+    OccupancySnapshot,
+    ParcelInfo,
+    PoseEvidence,
+    SlotRef,
+)
+from parcel_interfaces.srv import GetOperation, GetState
+from rclpy.action import ActionServer, GoalResponse
+from rclpy.clock import Clock, ClockType
+from rclpy.executors import ExternalShutdownException
+from rclpy.node import Node
+from rclpy.qos import QoSDurabilityPolicy, QoSProfile, QoSReliabilityPolicy
+from rclpy.serialization import serialize_message
+from rclpy.task import Future
+from rclpy.time import Time
+from unique_identifier_msgs.msg import UUID
+
+
+PREFIX = '/parcel/v1/mio'
+PALLET_ID = 'PALLET-01'
+PALLET_FRAME = 'pallet_stacking_surface'
+HISTORY_LIMIT = 32
+FEEDBACK_INTERVAL_SEC = 0.075
+
+
+def new_id():
+    return UUID(uuid=list(uuid4().bytes))
+
+
+def has_id(value):
+    return any(value.uuid)
+
+
+def operation_key(goal):
+    return bytes(goal.key.run_id.uuid), bytes(goal.key.request_id.uuid)
+
+
+class MockMio(Node):
+    def __init__(self):
+        super().__init__('mock_mio')
+        self.declare_parameter('verification_pending', False)
+        self.session = new_id()
+        self.state_seq = 0
+        self.revision = 0
+        self.active = None
+        self.last_run = None
+        self.phase_clock = Clock(clock_type=ClockType.STEADY_TIME)
+        self.history = OrderedDict()
+        self.fault = Fault(physical_state_known=True)
+        self.destination = DestinationState(
+            destination_id=PALLET_ID, state=DestinationState.STATE_FREE
+        )
+
+        volatile = QoSProfile(
+            depth=1,
+            reliability=QoSReliabilityPolicy.RELIABLE,
+            durability=QoSDurabilityPolicy.VOLATILE,
+        )
+        retained = QoSProfile(
+            depth=1,
+            reliability=QoSReliabilityPolicy.RELIABLE,
+            durability=QoSDurabilityPolicy.TRANSIENT_LOCAL,
+        )
+        self.status = self.create_publisher(DeviceState, f'{PREFIX}/status', volatile)
+        self.occupancy = self.create_publisher(OccupancySnapshot, f'{PREFIX}/occupancy', retained)
+        self.create_service(GetState, f'{PREFIX}/get_state', self.get_state)
+        self.create_service(GetOperation, f'{PREFIX}/get_operation', self.get_operation)
+        self.pick_place = ActionServer(
+            self,
+            PickPlace,
+            f'{PREFIX}/pick_place',
+            self.execute,
+            goal_callback=self.admit,
+            handle_accepted_callback=self.schedule,
+        )
+        self.create_timer(0.2, self.publish_status)
+        self.publish_occupancy()
+        self.get_logger().info('MOCK MIO ready: pallet only, simulated observation')
+
+    def validation_error(self, goal):
+        key = goal.key
+        permit = goal.permit
+        if key.schema_version != 1 or not all(
+            map(has_id, (key.run_id, key.request_id, key.producer_session_id, goal.job_id))
+        ):
+            return 'Expected schema version 1 and nonzero run, request, producer and job IDs'
+        if (
+            goal.slot.station_id != SlotRef.STATION_HANDOFF
+            or not 1 <= goal.slot.slot_id <= 3
+            or not goal.slot.board_boot_id
+        ):
+            return 'Expected a known physical slot at handoff'
+        if (
+            not has_id(permit.permit_id)
+            or permit.key != key
+            or permit.recipient != MotionPermit.RECIPIENT_MIO
+            or permit.operation != MotionPermit.OPERATION_PICK_PLACE
+            or permit.zone_mask != (MotionPermit.ZONE_HANDOFF | MotionPermit.ZONE_PALLET)
+            or not permit.has_slot
+            or permit.slot != goal.slot
+            or permit.expires_at.sec < 0
+            or not 0 <= permit.expires_at.nanosec < 1_000_000_000
+        ):
+            return 'Expected a matching MIO handoff-to-pallet permit'
+        expires = Time.from_msg(permit.expires_at)
+        if expires.nanoseconds <= self.get_clock().now().nanoseconds:
+            return 'Permit expired'
+        if permit.has_occupancy_revision and permit.expected_occupancy_revision != self.revision:
+            return 'Unexpected occupancy revision'
+        if goal.allowed_destinations != PickPlace.Goal.DESTINATION_PALLET:
+            return 'This mock accepts the pallet destination only'
+        parcel = goal.parcel
+        if (
+            not parcel.object_id
+            or not parcel.shape_id
+            or parcel.label not in (ParcelInfo.LABEL_N, ParcelInfo.LABEL_H, ParcelInfo.LABEL_F)
+            or parcel.decision_status != ParcelInfo.DECISION_CONFIRMED
+            or not all(math.isfinite(size) and size > 0 for size in parcel.size_m)
+        ):
+            return 'Expected a confirmed object and positive dimensions'
+        evidence = goal.handoff_pose
+        xyz = evidence.pose.pose.position
+        q = evidence.pose.pose.orientation
+        if (
+            not evidence.valid
+            or evidence.pose.header.frame_id != 'station_handoff'
+            or not evidence.calibration_revision
+            or not math.isfinite(evidence.quality)
+            or not 0.0 <= evidence.quality <= 1.0
+            or not has_id(evidence.capture_id)
+            or evidence.capture_id not in parcel.observation_ids
+            or not all(map(math.isfinite, (xyz.x, xyz.y, xyz.z, q.x, q.y, q.z, q.w)))
+            or not math.isclose(math.hypot(q.x, q.y, q.z, q.w), 1.0, abs_tol=1e-3)
+        ):
+            return 'Expected valid station_handoff evidence linked to this parcel'
+        return None
+
+    def admit(self, goal):
+        prior = self.history.get(operation_key(goal))
+        if prior is not None:
+            matches = prior[0] == serialize_message(goal)
+            if not matches:
+                self.get_logger().warning('Conflicting replay of a completed MIO request')
+            return GoalResponse.ACCEPT if matches else GoalResponse.REJECT
+        error = self.validation_error(goal)
+        if error is None and (
+            self.active is not None or self.destination.state != DestinationState.STATE_FREE
+        ):
+            error = 'Mock pallet position is busy or already occupied'
+        if error is not None:
+            self.get_logger().warning(error)
+            return GoalResponse.REJECT
+        return GoalResponse.ACCEPT
+
+    def schedule(self, goal_handle):
+        goal = goal_handle.request
+        if operation_key(goal) not in self.history:
+            self.active = goal
+            self.last_run = goal.key.run_id
+            self.publish_status()
+        goal_handle.execute()
+
+    async def execute(self, goal_handle):
+        goal = goal_handle.request
+        key = operation_key(goal)
+        cached = self.history.get(key)
+        if cached is not None:
+            result = cached[1]
+        else:
+            error = self.validation_error(goal)
+            if error is None:
+                result = await self.observe_after_simulated_place(goal_handle)
+            else:
+                result = PickPlace.Result(
+                    job_id=goal.job_id,
+                    occupancy_revision=self.revision,
+                    outcome=PickPlace.Result.OUTCOME_FAILED,
+                    fault=Fault(
+                        code=Fault.CODE_PERMIT_DENIED,
+                        detail=error,
+                        physical_state_known=True,
+                    ),
+                )
+            self.history[key] = (serialize_message(goal), result)
+            if len(self.history) > HISTORY_LIMIT:
+                self.history.popitem(last=False)
+            self.active = None
+            self.publish_status()
+        if result.outcome == PickPlace.Result.OUTCOME_PLACE_VERIFIED:
+            goal_handle.succeed()
+        else:
+            goal_handle.abort()
+        return result
+
+    async def wait_for_feedback_delivery(self):
+        ready = Future()
+
+        def finish_delay():
+            timer.cancel()
+            ready.set_result(None)
+
+        timer = self.create_timer(FEEDBACK_INTERVAL_SEC, finish_delay, clock=self.phase_clock)
+        try:
+            await ready
+        finally:
+            self.destroy_timer(timer)
+
+    async def observe_after_simulated_place(self, goal_handle):
+        goal = goal_handle.request
+        result = PickPlace.Result(
+            job_id=goal.job_id,
+            reservation_id=new_id(),
+            destination_id=PALLET_ID,
+        )
+        for phase in (
+            PickPlace.Feedback.PHASE_TARGET_RESERVED,
+            PickPlace.Feedback.PHASE_PICK_CONFIRMED,
+            PickPlace.Feedback.PHASE_PLACE_RELEASED,
+            PickPlace.Feedback.PHASE_PANDA_CLEAR,
+        ):
+            goal_handle.publish_feedback(
+                PickPlace.Feedback(job_id=goal.job_id, reservation_id=result.reservation_id, phase=phase)
+            )
+            await self.wait_for_feedback_delivery()
+        result.pick_confirmed = True
+        result.released = True
+        result.panda_clear = True
+        self.destination.object_id = goal.parcel.object_id
+        self.revision += 1
+        result.occupancy_revision = self.revision
+
+        if self.get_parameter('verification_pending').value:
+            self.destination.state = DestinationState.STATE_UNCERTAIN
+            self.fault = Fault(
+                code=Fault.CODE_OBSERVATION_MISMATCH,
+                detail='Mock destination observation unavailable',
+                physical_state_known=False,
+                recovery_action=Fault.RECOVERY_REOBSERVE,
+            )
+            result.outcome = PickPlace.Result.OUTCOME_VERIFICATION_PENDING
+        else:
+            pose = PoseEvidence(
+                capture_id=new_id(), calibration_revision='mock_mio', valid=True, quality=1.0
+            )
+            pose.pose.header.frame_id = PALLET_FRAME
+            pose.pose.header.stamp = self.get_clock().now().to_msg()
+            pose.pose.pose.orientation.w = 1.0
+            result.has_pose = self.destination.has_pose = True
+            result.pose = self.destination.pose = pose
+            result.has_top_z = self.destination.has_top_z = True
+            result.top_z_m = self.destination.top_z_m = goal.parcel.size_m[2]
+            result.top_frame_id = self.destination.top_frame_id = PALLET_FRAME
+            self.destination.state = DestinationState.STATE_VERIFIED
+            result.outcome = PickPlace.Result.OUTCOME_PLACE_VERIFIED
+
+        result.fault = self.fault
+        self.publish_occupancy()
+        return result
+
+    def device_state(self):
+        active = self.active
+        return DeviceState(
+            producer_session_id=self.session,
+            state_seq=self.state_seq,
+            stamp=self.get_clock().now().to_msg(),
+            active_request_id=active.key.request_id if active else UUID(),
+            active_job_id=active.job_id if active else UUID(),
+            motion_state=DeviceState.MOTION_EXECUTING if active else DeviceState.MOTION_IDLE,
+            zone_clear=active is None,
+            device_ready=True,
+            camera_ready=True,
+            fault=self.fault,
+        )
+
+    def publish_status(self):
+        self.state_seq += 1
+        self.status.publish(self.device_state())
+
+    def publish_occupancy(self):
+        self.occupancy.publish(
+            OccupancySnapshot(
+                producer_session_id=self.session,
+                stamp=self.get_clock().now().to_msg(),
+                occupancy_revision=self.revision,
+                entries=[self.destination],
+            )
+        )
+
+    def get_state(self, request, response):
+        response.target = GetState.Response.TARGET_MIO
+        response.found = not has_id(request.run_id) or request.run_id == self.last_run
+        if response.found:
+            response.device_state = self.device_state()
+            response.occupancy_revision = self.revision
+            response.fault = self.fault
+        return response
+
+    def get_operation(self, request, response):
+        request_id = request.request_id
+        job_id = request.job_id
+        response.producer_session_id = self.session
+        if not has_id(request.run_id) or not (has_id(request_id) or has_id(job_id)):
+            response.fault = Fault(code=Fault.CODE_BAD_REQUEST, detail='Expected run and operation IDs')
+            return response
+        response.operation = GetOperation.Response.OPERATION_PICK_PLACE
+        if (
+            self.active is not None
+            and self.active.key.run_id == request.run_id
+            and (not has_id(request_id) or self.active.key.request_id == request_id)
+            and (not has_id(job_id) or self.active.job_id == job_id)
+        ):
+            response.found = response.active = True
+            return response
+        for (run_key, request_key), (_, result) in reversed(self.history.items()):
+            if (
+                run_key == bytes(request.run_id.uuid)
+                and (not has_id(request_id) or request_key == bytes(request_id.uuid))
+                and (not has_id(job_id) or result.job_id == job_id)
+            ):
+                response.found = response.has_result = True
+                response.outcome = result.outcome
+                response.fault = result.fault
+                for field in result.get_fields_and_field_types():
+                    setattr(response.placement_result, field, getattr(result, field))
+                break
+        return response
+
+    def destroy_node(self):
+        self.pick_place.destroy()
+        super().destroy_node()
+
+
+def main(args=None):
+    rclpy.init(args=args)
+    node = None
+    try:
+        node = MockMio()
+        rclpy.spin(node)
+    except (KeyboardInterrupt, ExternalShutdownException):
+        pass
+    finally:
+        if node is not None:
+            node.destroy_node()
+        rclpy.try_shutdown()
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

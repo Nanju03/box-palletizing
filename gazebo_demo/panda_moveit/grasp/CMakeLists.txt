@@ -1,0 +1,15 @@
+cmake_minimum_required(VERSION 3.10)
+project(pallet_grasp LANGUAGES CXX)
+
+find_package(ament_cmake REQUIRED)
+find_package(gazebo REQUIRED)
+find_package(gazebo_msgs REQUIRED)
+find_package(gazebo_ros REQUIRED)
+find_package(rclcpp REQUIRED)
+
+add_library(pallet_grasp SHARED pallet_grasp.cpp)
+target_compile_features(pallet_grasp PRIVATE cxx_std_17)
+target_compile_options(pallet_grasp PRIVATE -Wall -Wextra -Wpedantic)
+target_include_directories(pallet_grasp SYSTEM PRIVATE ${GAZEBO_INCLUDE_DIRS})
+target_link_libraries(pallet_grasp ${GAZEBO_LIBRARIES})
+ament_target_dependencies(pallet_grasp gazebo_msgs gazebo_ros rclcpp)

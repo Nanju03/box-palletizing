@@ -1,0 +1,1604 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="g2_checkerboard_preview">
+  <link name="world" />
+  <link name="cell_table">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file:///home/operator/courses/%ED%83%9D%EB%B0%B0%20%EC%A0%81%EC%A0%9C/stl/TalkFile_Vision_Guided_Collaborative_Robotic_System_Table.stl_8725.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="cell_table_color">
+        <color rgba="0.5 0.56 0.6 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file:///home/operator/courses/%ED%83%9D%EB%B0%B0%20%EC%A0%81%EC%A0%9C/stl/TalkFile_Vision_Guided_Collaborative_Robotic_System_Table.stl_8725.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="cell_table_joint" type="fixed">
+    <parent link="world" />
+    <child link="cell_table" />
+    <origin xyz="-0.570775529 -0.509131643 0.45" rpy="0 0 -1.57079633" />
+  </joint>
+  <link name="tabletop" />
+  <joint name="tabletop_joint" type="fixed">
+    <parent link="world" />
+    <child link="tabletop" />
+    <origin xyz="0 0 0.7" rpy="0 0 0" />
+  </joint>
+  <link name="panda_mount_plate">
+    <visual>
+      <origin xyz="0 0 0.008" rpy="0 0 0" />
+      <geometry>
+        <box size="0.26 0.21 0.016" />
+      </geometry>
+      <material name="panda_mount_plate_color">
+        <color rgba="0.46 0.48 0.5 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.008" rpy="0 0 0" />
+      <geometry>
+        <box size="0.26 0.21 0.016" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="panda_mount_plate_joint" type="fixed">
+    <parent link="tabletop" />
+    <child link="panda_mount_plate" />
+    <origin xyz="0.44 0.22 0" rpy="0 0 0" />
+  </joint>
+  <link name="nero_mount_plate">
+    <visual>
+      <origin xyz="-0.075 0.075 0.015" rpy="3.14159265 0 0" />
+      <geometry>
+        <mesh filename="file:///home/operator/courses/%ED%83%9D%EB%B0%B0%20%EC%A0%81%EC%A0%9C/stl/TalkFile_nero_arm_plate.STL_5335.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="nero_mount_plate_color">
+        <color rgba="0.46 0.48 0.5 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.075 0.075 0.015" rpy="3.14159265 0 0" />
+      <geometry>
+        <mesh filename="file:///home/operator/courses/%ED%83%9D%EB%B0%B0%20%EC%A0%81%EC%A0%9C/stl/TalkFile_nero_arm_plate.STL_5335.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="nero_mount_plate_joint" type="fixed">
+    <parent link="tabletop" />
+    <child link="nero_mount_plate" />
+    <origin xyz="-0.446 0.15 0" rpy="0 0 0" />
+  </joint>
+  <link name="panda_link0">
+    <visual>
+      <geometry>
+        <mesh filename="file:///home/operator/보관/협동로봇설계_UR5e_2026-11-14/04_ROS작업공간/cobot_ws/src/moveit_resources/panda_description/meshes/visual/link0.dae" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="file:///home/operator/보관/협동로봇설계_UR5e_2026-11-14/04_ROS작업공간/cobot_ws/src/moveit_resources/panda_description/meshes/collision/link0.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="panda_link1">
+    <visual>
+      <geometry>
+        <mesh filename="file:///home/operator/보관/협동로봇설계_UR5e_2026-11-14/04_ROS작업공간/cobot_ws/src/moveit_resources/panda_description/meshes/visual/link1.dae" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="file:///home/operator/보관/협동로봇설계_UR5e_2026-11-14/04_ROS작업공간/cobot_ws/src/moveit_resources/panda_description/meshes/collision/link1.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="panda_joint1" type="revolute">
+    <safety_controller k_position="100.0" k_velocity="40.0" soft_lower_limit="-2.8973" soft_upper_limit="2.8973" />
+    <origin rpy="0 0 0" xyz="0 0 0.333" />
+    <parent link="panda_link0" />
+    <child link="panda_link1" />
+    <axis xyz="0 0 1" />
+    <limit effort="87" lower="-2.9671" upper="2.9671" velocity="2.3925" />
+  </joint>
+  <link name="panda_link2">
+    <visual>
+      <geometry>
+        <mesh filename="file:///home/operator/보관/협동로봇설계_UR5e_2026-11-14/04_ROS작업공간/cobot_ws/src/moveit_resources/panda_description/meshes/visual/link2.dae" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="file:///home/operator/보관/협동로봇설계_UR5e_2026-11-14/04_ROS작업공간/cobot_ws/src/moveit_resources/panda_description/meshes/collision/link2.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="panda_joint2" type="revolute">
+    <safety_controller k_position="100.0" k_velocity="40.0" soft_lower_limit="-1.7628" soft_upper_limit="1.7628" />
+    <origin rpy="-1.57079632679 0 0" xyz="0 0 0" />
+    <parent link="panda_link1" />
+    <child link="panda_link2" />
+    <axis xyz="0 0 1" />
+    <limit effort="87" lower="-1.8326" upper="1.8326" velocity="2.3925" />
+  </joint>
+  <link name="panda_link3">
+    <visual>
+      <geometry>
+        <mesh filename="file:///home/operator/보관/협동로봇설계_UR5e_2026-11-14/04_ROS작업공간/cobot_ws/src/moveit_resources/panda_description/meshes/visual/link3.dae" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="file:///home/operator/보관/협동로봇설계_UR5e_2026-11-14/04_ROS작업공간/cobot_ws/src/moveit_resources/panda_description/meshes/collision/link3.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="panda_joint3" type="revolute">
+    <safety_controller k_position="100.0" k_velocity="40.0" soft_lower_limit="-2.8973" soft_upper_limit="2.8973" />
+    <origin rpy="1.57079632679 0 0" xyz="0 -0.316 0" />
+    <parent link="panda_link2" />
+    <child link="panda_link3" />
+    <axis xyz="0 0 1" />
+    <limit effort="87" lower="-2.9671" upper="2.9671" velocity="2.3925" />
+  </joint>
+  <link name="panda_link4">
+    <visual>
+      <geometry>
+        <mesh filename="file:///home/operator/보관/협동로봇설계_UR5e_2026-11-14/04_ROS작업공간/cobot_ws/src/moveit_resources/panda_description/meshes/visual/link4.dae" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="file:///home/operator/보관/협동로봇설계_UR5e_2026-11-14/04_ROS작업공간/cobot_ws/src/moveit_resources/panda_description/meshes/collision/link4.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="panda_joint4" type="revolute">
+    <safety_controller k_position="100.0" k_velocity="40.0" soft_lower_limit="-3.0718" soft_upper_limit="0.0175" />
+    <origin rpy="1.57079632679 0 0" xyz="0.0825 0 0" />
+    <parent link="panda_link3" />
+    <child link="panda_link4" />
+    <axis xyz="0 0 1" />
+    <limit effort="87" lower="-3.1416" upper="0.0873" velocity="2.3925" />
+  </joint>
+  <link name="panda_link5">
+    <visual>
+      <geometry>
+        <mesh filename="file:///home/operator/보관/협동로봇설계_UR5e_2026-11-14/04_ROS작업공간/cobot_ws/src/moveit_resources/panda_description/meshes/visual/link5.dae" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="file:///home/operator/보관/협동로봇설계_UR5e_2026-11-14/04_ROS작업공간/cobot_ws/src/moveit_resources/panda_description/meshes/collision/link5.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="panda_joint5" type="revolute">
+    <safety_controller k_position="100.0" k_velocity="40.0" soft_lower_limit="-2.8973" soft_upper_limit="2.8973" />
+    <origin rpy="-1.57079632679 0 0" xyz="-0.0825 0.384 0" />
+    <parent link="panda_link4" />
+    <child link="panda_link5" />
+    <axis xyz="0 0 1" />
+    <limit effort="12" lower="-2.9671" upper="2.9671" velocity="2.8710" />
+  </joint>
+  <link name="panda_link6">
+    <visual>
+      <geometry>
+        <mesh filename="file:///home/operator/보관/협동로봇설계_UR5e_2026-11-14/04_ROS작업공간/cobot_ws/src/moveit_resources/panda_description/meshes/visual/link6.dae" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="file:///home/operator/보관/협동로봇설계_UR5e_2026-11-14/04_ROS작업공간/cobot_ws/src/moveit_resources/panda_description/meshes/collision/link6.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="panda_joint6" type="revolute">
+    <safety_controller k_position="100.0" k_velocity="40.0" soft_lower_limit="-0.0175" soft_upper_limit="3.7525" />
+    <origin rpy="1.57079632679 0 0" xyz="0 0 0" />
+    <parent link="panda_link5" />
+    <child link="panda_link6" />
+    <axis xyz="0 0 1" />
+    <limit effort="12" lower="-0.0873" upper="3.8223" velocity="2.8710" />
+  </joint>
+  <link name="panda_link7">
+    <visual>
+      <geometry>
+        <mesh filename="file:///home/operator/보관/협동로봇설계_UR5e_2026-11-14/04_ROS작업공간/cobot_ws/src/moveit_resources/panda_description/meshes/visual/link7.dae" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="file:///home/operator/보관/협동로봇설계_UR5e_2026-11-14/04_ROS작업공간/cobot_ws/src/moveit_resources/panda_description/meshes/collision/link7.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="panda_joint7" type="revolute">
+    <safety_controller k_position="100.0" k_velocity="40.0" soft_lower_limit="-2.8973" soft_upper_limit="2.8973" />
+    <origin rpy="1.57079632679 0 0" xyz="0.088 0 0" />
+    <parent link="panda_link6" />
+    <child link="panda_link7" />
+    <axis xyz="0 0 1" />
+    <limit effort="12" lower="-2.9671" upper="2.9671" velocity="2.8710" />
+  </joint>
+  <link name="panda_link8" />
+  <joint name="panda_joint8" type="fixed">
+    <origin rpy="0 0 0" xyz="0 0 0.107" />
+    <parent link="panda_link7" />
+    <child link="panda_link8" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <joint name="panda_hand_joint" type="fixed">
+    <parent link="panda_link8" />
+    <child link="panda_hand" />
+    <origin rpy="0 0 -0.785398163397" xyz="0 0 0" />
+  </joint>
+  <link name="panda_hand">
+    <visual>
+      <geometry>
+        <mesh filename="file:///home/operator/보관/협동로봇설계_UR5e_2026-11-14/04_ROS작업공간/cobot_ws/src/moveit_resources/panda_description/meshes/visual/hand.dae" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="file:///home/operator/보관/협동로봇설계_UR5e_2026-11-14/04_ROS작업공간/cobot_ws/src/moveit_resources/panda_description/meshes/collision/hand.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="panda_leftfinger">
+    <visual>
+      <geometry>
+        <mesh filename="file:///home/operator/courses/%ED%83%9D%EB%B0%B0%20%EC%A0%81%EC%A0%9C/cell_model/panda_finger_mount.stl" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="file:///home/operator/courses/%ED%83%9D%EB%B0%B0%20%EC%A0%81%EC%A0%9C/cell_model/panda_finger_mount.stl" />
+      </geometry>
+    </collision>
+    <visual name="replacement_visual">
+      <origin xyz="0 0.002 0.066" rpy="0 0 0" />
+      <geometry>
+        <box size="0.012 0.004 0.06" />
+      </geometry>
+      <material name="panda_leftfinger_color">
+        <color rgba="0.2 0.53 0.57 1" />
+      </material>
+    </visual>
+    <collision name="replacement_collision">
+      <origin xyz="0 0.002 0.066" rpy="0 0 0" />
+      <geometry>
+        <box size="0.012 0.004 0.06" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="panda_rightfinger">
+    <visual>
+      <origin rpy="0 0 3.14159265359" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="file:///home/operator/courses/%ED%83%9D%EB%B0%B0%20%EC%A0%81%EC%A0%9C/cell_model/panda_finger_mount.stl" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="0 0 3.14159265359" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="file:///home/operator/courses/%ED%83%9D%EB%B0%B0%20%EC%A0%81%EC%A0%9C/cell_model/panda_finger_mount.stl" />
+      </geometry>
+    </collision>
+    <visual name="replacement_visual">
+      <origin xyz="0 -0.002 0.066" rpy="0 0 0" />
+      <geometry>
+        <box size="0.012 0.004 0.06" />
+      </geometry>
+      <material name="panda_rightfinger_color">
+        <color rgba="0.2 0.53 0.57 1" />
+      </material>
+    </visual>
+    <collision name="replacement_collision">
+      <origin xyz="0 -0.002 0.066" rpy="0 0 0" />
+      <geometry>
+        <box size="0.012 0.004 0.06" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="panda_finger_joint1" type="prismatic">
+    <parent link="panda_hand" />
+    <child link="panda_leftfinger" />
+    <origin rpy="0 0 0" xyz="0 0 0.0584" />
+    <axis xyz="0 1 0" />
+    <limit effort="20" lower="0.0" upper="0.04" velocity="0.2" />
+  </joint>
+  <joint name="panda_finger_joint2" type="prismatic">
+    <parent link="panda_hand" />
+    <child link="panda_rightfinger" />
+    <origin rpy="0 0 0" xyz="0 0 0.0584" />
+    <axis xyz="0 -1 0" />
+    <limit effort="20" lower="0.0" upper="0.04" velocity="0.2" />
+    <mimic joint="panda_finger_joint1" />
+  </joint>
+  <joint name="panda_link0_mount" type="fixed">
+    <parent link="tabletop" />
+    <child link="panda_link0" />
+    <origin xyz="0.4 0.22 0.016" rpy="0 0 3.14159265" />
+  </joint>
+  <link name="panda_grasp_tcp" />
+  <joint name="panda_grasp_tcp_joint" type="fixed">
+    <parent link="panda_hand" />
+    <child link="panda_grasp_tcp" />
+    <origin xyz="0 0 0.1514" rpy="0 0 0" />
+  </joint>
+  <link name="nero_base_link">
+    <inertial>
+      <origin xyz="-0.00319465997 -0.00005467608 0.04321758463" rpy="0 0 0" />
+      <mass value="1.06458435" />
+      <inertia ixx="0.00102659855152" ixy="0.00000186219753" ixz="-0.00000295298037" iyy="0.00114399299508" iyz="-0.00000078763492" izz="0.00090872933022" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file:///home/operator/environments/ros/ros2_jazzy_ws/src/agx_arm_ros/src/agx_arm_description/agx_arm_urdf/nero/meshes/dae/base_link.dae" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file:///home/operator/environments/ros/ros2_jazzy_ws/src/agx_arm_ros/src/agx_arm_description/agx_arm_urdf/nero/meshes/base_link.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="nero_link1">
+    <inertial>
+      <origin xyz="-0.00076810578 -0.00005718031 -0.00686372765" rpy="0 0 0" />
+      <mass value="0.76710504" />
+      <inertia ixx="0.00066689512233" ixy="0.00000273938306" ixz="0.00001463284987" iyy="0.00054501235592" iyz="0.00000183168344" izz="0.00051509465737" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file:///home/operator/environments/ros/ros2_jazzy_ws/src/agx_arm_ros/src/agx_arm_description/agx_arm_urdf/nero/meshes/dae/link1.dae" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file:///home/operator/environments/ros/ros2_jazzy_ws/src/agx_arm_ros/src/agx_arm_description/agx_arm_urdf/nero/meshes/link1.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="nero_joint1" type="revolute">
+    <origin xyz="0 0 0.138" rpy="0 0 0" />
+    <parent link="nero_base_link" />
+    <child link="nero_link1" />
+    <axis xyz="0 0 1" />
+    <limit lower="-2.70526" upper="2.70526" effort="100" velocity="5" />
+  </joint>
+  <link name="nero_link2">
+    <inertial>
+      <origin xyz="0.00079686657 -0.07890325930 0.00111849422" rpy="0 0 0" />
+      <mass value="0.69381908" />
+      <inertia ixx="0.00201093857656" ixy="-0.00002399426785" ixz="-0.00000072824714" iyy="0.00063544232555" iyz="0.00005831284343" izz="0.00181943989593" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file:///home/operator/environments/ros/ros2_jazzy_ws/src/agx_arm_ros/src/agx_arm_description/agx_arm_urdf/nero/meshes/dae/link2.dae" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file:///home/operator/environments/ros/ros2_jazzy_ws/src/agx_arm_ros/src/agx_arm_description/agx_arm_urdf/nero/meshes/link2.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="nero_joint2" type="revolute">
+    <origin xyz="0 0 0" rpy="1.5707963  3.1415926 0" />
+    <parent link="nero_link1" />
+    <child link="nero_link2" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.74" upper="1.74" effort="100" velocity="5" />
+  </joint>
+  <link name="nero_link3">
+    <inertial>
+      <origin xyz="0.00014513363 -0.00121378766 -0.04861136795" rpy="0 0 0" />
+      <mass value="0.67246544" />
+      <inertia ixx="0.00343229961910" ixy="-0.00000026976739" ixz="0.00000305078107" iyy="0.00338662526897" iyz="-0.00003550220027" izz="0.00028853579710" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file:///home/operator/environments/ros/ros2_jazzy_ws/src/agx_arm_ros/src/agx_arm_description/agx_arm_urdf/nero/meshes/dae/link3.dae" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file:///home/operator/environments/ros/ros2_jazzy_ws/src/agx_arm_ros/src/agx_arm_description/agx_arm_urdf/nero/meshes/link3.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="nero_joint3" type="revolute">
+    <origin xyz="0 -0.31 0" rpy="-1.5707963  0 3.1415926926" />
+    <parent link="nero_link2" />
+    <child link="nero_link3" />
+    <axis xyz="0 0 1" />
+    <limit lower="-2.75" upper="2.75" effort="100" velocity="5" />
+  </joint>
+  <link name="nero_link4">
+    <inertial>
+      <origin xyz="-0.00031334623 -0.05675192422 0.00076056133" rpy="0 0 0" />
+      <mass value="0.48451414" />
+      <inertia ixx="0.00050386693505" ixy="-0.00000529675237" ixz="0.00000006134740" iyy="0.00023502068202" iyz="0.00001815932566" izz="0.00040149523118" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file:///home/operator/environments/ros/ros2_jazzy_ws/src/agx_arm_ros/src/agx_arm_description/agx_arm_urdf/nero/meshes/dae/link4.dae" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file:///home/operator/environments/ros/ros2_jazzy_ws/src/agx_arm_ros/src/agx_arm_description/agx_arm_urdf/nero/meshes/link4.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="nero_joint4" type="revolute">
+    <origin xyz="0 0 0" rpy="-1.5707963  0 3.1415926926" />
+    <parent link="nero_link3" />
+    <child link="nero_link4" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.01" upper="2.14" effort="100" velocity="5" />
+  </joint>
+  <link name="nero_link5">
+    <inertial>
+      <origin xyz="0.00265591357 0.00201195753 -0.11620855434" rpy="0 0 0" />
+      <mass value="0.58368405" />
+      <inertia ixx="0.00089537686723" ixy="0.00000648218232" ixz="-0.00001463346849" iyy="0.00085866122972" iyz="-0.00004035185637" izz="0.00021774946532" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file:///home/operator/environments/ros/ros2_jazzy_ws/src/agx_arm_ros/src/agx_arm_description/agx_arm_urdf/nero/meshes/dae/link5.dae" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file:///home/operator/environments/ros/ros2_jazzy_ws/src/agx_arm_ros/src/agx_arm_description/agx_arm_urdf/nero/meshes/link5.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="nero_joint5" type="revolute">
+    <origin xyz="0 -0.27001 0" rpy="1.5707963  -1.5707963  0" />
+    <parent link="nero_link4" />
+    <child link="nero_link5" />
+    <axis xyz="0 0 1" />
+    <limit lower="-2.75" upper="2.75" effort="100" velocity="5" />
+  </joint>
+  <link name="nero_link6">
+    <inertial>
+      <origin xyz="0.00009501505 0.00107831174 -0.00019110990" rpy="0 0 0" />
+      <mass value="0.3140406" />
+      <inertia ixx="0.00006027211661" ixy="-0.00000024650903" ixz="0.00000015701294" iyy="0.00004699514792" iyz="0.00000004170875" izz="0.00005756771792" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file:///home/operator/environments/ros/ros2_jazzy_ws/src/agx_arm_ros/src/agx_arm_description/agx_arm_urdf/nero/meshes/dae/link6.dae" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file:///home/operator/environments/ros/ros2_jazzy_ws/src/agx_arm_ros/src/agx_arm_description/agx_arm_urdf/nero/meshes/link6.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="nero_joint6" type="revolute">
+    <origin xyz="0 0 0" rpy="1.5707963  -1.5707963  0" />
+    <parent link="nero_link5" />
+    <child link="nero_link6" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.7330383" upper="0.8726646" effort="100" velocity="5" />
+  </joint>
+  <link name="nero_link7">
+    <inertial>
+      <origin xyz="-0.00014000 -0.00010000 -0.00275000" rpy="0 0 0" />
+      <mass value="0.001" />
+      <inertia ixx="1.1000000000000001e-07" ixy="0" ixz="0" iyy="1.1000000000000001e-07" iyz="0" izz="1.9999999999999999e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file:///home/operator/environments/ros/ros2_jazzy_ws/src/agx_arm_ros/src/agx_arm_description/agx_arm_urdf/nero/meshes/dae/link7.dae" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file:///home/operator/environments/ros/ros2_jazzy_ws/src/agx_arm_ros/src/agx_arm_description/agx_arm_urdf/nero/meshes/link7.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="nero_joint7" type="revolute">
+    <origin xyz="0 -0.0235 0" rpy="1.5707963 0 0" />
+    <parent link="nero_link6" />
+    <child link="nero_link7" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.5707963" upper="1.5707963" effort="100" velocity="5" />
+  </joint>
+  <link name="nero_flange_link">
+    <inertial>
+      <origin xyz="0.000253201 -0.000322696 -0.010082901" rpy="0 0 0" />
+      <mass value="0.04771096" />
+      <inertia ixx="36.14107e-06" ixy="0" ixz="0" iyy="17.824164e-06" iyz="0" izz="26.95944e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file:///home/operator/environments/ros/ros2_jazzy_ws/src/agx_arm_ros/src/agx_arm_description/agx_arm_urdf/nero/meshes/dae/flange.dae" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file:///home/operator/environments/ros/ros2_jazzy_ws/src/agx_arm_ros/src/agx_arm_description/agx_arm_urdf/nero/meshes/flange.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="nero_flange_joint" type="fixed">
+    <origin xyz="0.031 0 -0.0235" rpy="-1.5708 0 -1.5708" />
+    <parent link="nero_link7" />
+    <child link="nero_flange_link" />
+  </joint>
+  <joint name="nero_base_link_mount" type="fixed">
+    <parent link="tabletop" />
+    <child link="nero_base_link" />
+    <origin xyz="-0.441 0.15 0.015" rpy="0 0 0" />
+  </joint>
+  <link name="nero_g2_body">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file:///home/operator/%EB%B3%B4%EA%B4%80/development_environments/docker/ros2_ws/rosbackup/airbot-20260921-164232/workspaces/airbot_ws/src/airbot_description/meshes/g2_base_link.STL" />
+      </geometry>
+      <material name="nero_g2_body_color">
+        <color rgba="0.69 0.74 0.79 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="nero_g2_body_joint" type="fixed">
+    <parent link="nero_flange_link" />
+    <child link="nero_g2_body" />
+    <origin xyz="0 0 0.013" rpy="0 0 -0.785398163" />
+  </joint>
+  <link name="nero_g2_finger_1">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file:///home/operator/development/projects/cobot_design/%ED%83%9D%EB%B0%B0%20%EC%A0%81%EC%A0%9C/cell_model/g2_checkerboard/g2_left_bare_jaw.stl" />
+      </geometry>
+      <material name="nero_g2_finger_1_color">
+        <color rgba="0.69 0.74 0.79 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="nero_g2_finger_1_joint" type="fixed">
+    <parent link="nero_g2_body" />
+    <child link="nero_g2_finger_1" />
+    <origin xyz="-0.01 0 0.0635" rpy="0 -1.57079633 0" />
+  </joint>
+  <link name="nero_g2_finger_2">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file:///home/operator/development/projects/cobot_design/%ED%83%9D%EB%B0%B0%20%EC%A0%81%EC%A0%9C/cell_model/g2_checkerboard/g2_right_bare_jaw.stl" />
+      </geometry>
+      <material name="nero_g2_finger_2_color">
+        <color rgba="0.69 0.74 0.79 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="nero_g2_finger_2_joint" type="fixed">
+    <parent link="nero_g2_body" />
+    <child link="nero_g2_finger_2" />
+    <origin xyz="0.01 0 0.0635" rpy="3.14159265 -1.57079633 0" />
+  </joint>
+  <link name="supply_board">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.38 0.5 0.0015" />
+      </geometry>
+      <material name="supply_board_color">
+        <color rgba="0.12 0.34 0.32 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.38 0.5 0.0015" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="supply_board_joint" type="fixed">
+    <parent link="tabletop" />
+    <child link="supply_board" />
+    <origin xyz="-0.331 -0.175 0.00075" rpy="0 0 0" />
+  </joint>
+  <link name="output_pallet">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file:///home/operator/courses/%ED%83%9D%EB%B0%B0%20%EC%A0%81%EC%A0%9C/stl/pallet/pallet_full_300x200.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="output_pallet_color">
+        <color rgba="0.89 0.9 0.87 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file:///home/operator/courses/%ED%83%9D%EB%B0%B0%20%EC%A0%81%EC%A0%9C/stl/pallet/pallet_full_300x200.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="output_pallet_joint" type="fixed">
+    <parent link="tabletop" />
+    <child link="output_pallet" />
+    <origin xyz="0.42 -0.177 0" rpy="0 0 0" />
+  </joint>
+  <link name="pallet_stacking_surface" />
+  <joint name="pallet_stacking_surface_joint" type="fixed">
+    <parent link="output_pallet" />
+    <child link="pallet_stacking_surface" />
+    <origin xyz="0 0 0.04" rpy="0 0 0" />
+  </joint>
+  <link name="d435_supply">
+    <visual>
+      <origin xyz="0.0043 -0.0175 0" rpy="1.57079633 0 1.57079633" />
+      <geometry>
+        <mesh filename="file:///opt/ros/jazzy/share/realsense2_description/meshes/d435.dae" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.0175 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.02505 0.09 0.025" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="d435_supply_joint" type="fixed">
+    <parent link="d435_supply_bracket" />
+    <child link="d435_supply" />
+    <origin xyz="-0.305 0 -0.107" rpy="0 1.54558099 3.14159265" />
+  </joint>
+  <link name="d435_supply_optical_frame" />
+  <joint name="d435_supply_optical_frame_joint" type="fixed">
+    <parent link="d435_supply" />
+    <child link="d435_supply_optical_frame" />
+    <origin xyz="0 0 0" rpy="-1.57079633 0 -1.57079633" />
+  </joint>
+  <link name="d435_supply_color_optical_frame" />
+  <joint name="d435_supply_color_optical_frame_joint" type="fixed">
+    <parent link="d435_supply" />
+    <child link="d435_supply_color_optical_frame" />
+    <origin xyz="0 0.015 0" rpy="-1.57079633 0 -1.57079633" />
+  </joint>
+  <link name="d435_side_label">
+    <visual>
+      <origin xyz="0.0043 -0.0175 0" rpy="1.57079633 0 1.57079633" />
+      <geometry>
+        <mesh filename="file:///opt/ros/jazzy/share/realsense2_description/meshes/d435.dae" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.0175 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.02505 0.09 0.025" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="d435_side_label_joint" type="fixed">
+    <parent link="d435_side_label_bracket" />
+    <child link="d435_side_label" />
+    <origin xyz="0 -0.035 0" rpy="0 0 -1.57079633" />
+  </joint>
+  <link name="d435_side_label_optical_frame" />
+  <joint name="d435_side_label_optical_frame_joint" type="fixed">
+    <parent link="d435_side_label" />
+    <child link="d435_side_label_optical_frame" />
+    <origin xyz="0 0 0" rpy="-1.57079633 0 -1.57079633" />
+  </joint>
+  <link name="d435_side_label_color_optical_frame" />
+  <joint name="d435_side_label_color_optical_frame_joint" type="fixed">
+    <parent link="d435_side_label" />
+    <child link="d435_side_label_color_optical_frame" />
+    <origin xyz="0 0.015 0" rpy="-1.57079633 0 -1.57079633" />
+  </joint>
+  <link name="d435_carousel_overview">
+    <visual>
+      <origin xyz="0.0043 -0.0175 0" rpy="1.57079633 0 1.57079633" />
+      <geometry>
+        <mesh filename="file:///opt/ros/jazzy/share/realsense2_description/meshes/d435.dae" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.0175 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.02505 0.09 0.025" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="d435_carousel_overview_joint" type="fixed">
+    <parent link="d435_top_bracket_cad" />
+    <child link="d435_carousel_overview" />
+    <origin xyz="0 0 -0.052" rpy="0 1.4378555 0" />
+  </joint>
+  <link name="d435_carousel_overview_optical_frame" />
+  <joint name="d435_carousel_overview_optical_frame_joint" type="fixed">
+    <parent link="d435_carousel_overview" />
+    <child link="d435_carousel_overview_optical_frame" />
+    <origin xyz="0 0 0" rpy="-1.57079633 0 -1.57079633" />
+  </joint>
+  <link name="d435_carousel_overview_color_optical_frame" />
+  <joint name="d435_carousel_overview_color_optical_frame_joint" type="fixed">
+    <parent link="d435_carousel_overview" />
+    <child link="d435_carousel_overview_color_optical_frame" />
+    <origin xyz="0 0.015 0" rpy="-1.57079633 0 -1.57079633" />
+  </joint>
+  <link name="d435_pallet">
+    <visual>
+      <origin xyz="0.0043 -0.0175 0" rpy="1.57079633 0 1.57079633" />
+      <geometry>
+        <mesh filename="file:///opt/ros/jazzy/share/realsense2_description/meshes/d435.dae" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.0175 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.02505 0.09 0.025" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="d435_pallet_joint" type="fixed">
+    <parent link="d435_pallet_bracket" />
+    <child link="d435_pallet" />
+    <origin xyz="0.305 0 -0.107" rpy="0 1.5044926 0" />
+  </joint>
+  <link name="d435_pallet_optical_frame" />
+  <joint name="d435_pallet_optical_frame_joint" type="fixed">
+    <parent link="d435_pallet" />
+    <child link="d435_pallet_optical_frame" />
+    <origin xyz="0 0 0" rpy="-1.57079633 0 -1.57079633" />
+  </joint>
+  <link name="d435_pallet_color_optical_frame" />
+  <joint name="d435_pallet_color_optical_frame_joint" type="fixed">
+    <parent link="d435_pallet" />
+    <child link="d435_pallet_color_optical_frame" />
+    <origin xyz="0 0.015 0" rpy="-1.57079633 0 -1.57079633" />
+  </joint>
+  <link name="turntable_base">
+    <visual>
+      <origin xyz="0 0 0.007" rpy="0 0 1.57079633" />
+      <geometry>
+        <mesh filename="file:///home/operator/development/projects/cobot_design/%ED%83%9D%EB%B0%B0%20%EC%A0%81%EC%A0%9C/stl/turntable/TalkFile_Y-type_Rotary_Inspection_Table_Base_ASM.stl_1314.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="turntable_base_color_1">
+        <color rgba="0.19 0.23 0.26 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.007" rpy="0 0 1.57079633" />
+      <geometry>
+        <mesh filename="file:///home/operator/development/projects/cobot_design/%ED%83%9D%EB%B0%B0%20%EC%A0%81%EC%A0%9C/stl/turntable/TalkFile_Y-type_Rotary_Inspection_Table_Base_ASM.stl_1314.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="turntable_base_joint" type="fixed">
+    <parent link="tabletop" />
+    <child link="turntable_base" />
+    <origin xyz="0 0.15 0" rpy="0 0 0" />
+  </joint>
+  <link name="inspection_base_corner" />
+  <joint name="inspection_base_corner_joint" type="fixed">
+    <parent link="turntable_base" />
+    <child link="inspection_base_corner" />
+    <origin xyz="0.125 0.125 0" rpy="0 0 0" />
+  </joint>
+  <link name="turntable_disk">
+    <visual>
+      <origin xyz="0 0 -0.058" rpy="0 0 1.57079633" />
+      <geometry>
+        <mesh filename="file:///home/operator/development/projects/cobot_design/%ED%83%9D%EB%B0%B0%20%EC%A0%81%EC%A0%9C/stl/turntable/TalkFile_Y-type_Rotary_Inspection_Table_Y-Structure_ASM.stl_1783.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="turntable_disk_color_1">
+        <color rgba="0.72 0.76 0.78 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.058" rpy="0 0 1.57079633" />
+      <geometry>
+        <mesh filename="file:///home/operator/development/projects/cobot_design/%ED%83%9D%EB%B0%B0%20%EC%A0%81%EC%A0%9C/stl/turntable/TalkFile_Y-type_Rotary_Inspection_Table_Y-Structure_ASM.stl_1783.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="turntable_index_joint" type="continuous">
+    <parent link="turntable_base" />
+    <child link="turntable_disk" />
+    <origin xyz="0 0 0.065" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+  </joint>
+  <link name="inspection_slot_1">
+    <visual>
+      <origin xyz="0 0 -0.018" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file:///home/operator/development/projects/cobot_design/%ED%83%9D%EB%B0%B0%20%EC%A0%81%EC%A0%9C/stl/turntable/TalkFile_Circular_Inspection_Plate.stl_7556.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="inspection_slot_1_color">
+        <color rgba="0.81 0.63 0.36 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.018" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file:///home/operator/development/projects/cobot_design/%ED%83%9D%EB%B0%B0%20%EC%A0%81%EC%A0%9C/stl/turntable/TalkFile_Circular_Inspection_Plate.stl_7556.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="inspection_slot_1_spin_joint" type="continuous">
+    <parent link="turntable_disk" />
+    <child link="inspection_slot_1" />
+    <origin xyz="-0.142894192 -0.0825 0.057" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+  </joint>
+  <link name="station_input" />
+  <joint name="station_input_joint" type="fixed">
+    <parent link="turntable_base" />
+    <child link="station_input" />
+    <origin xyz="-0.142894192 -0.0825 0.13" rpy="0 0 0" />
+  </joint>
+  <link name="inspection_slot_2">
+    <visual>
+      <origin xyz="0 0 -0.018" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file:///home/operator/development/projects/cobot_design/%ED%83%9D%EB%B0%B0%20%EC%A0%81%EC%A0%9C/stl/turntable/TalkFile_Circular_Inspection_Plate.stl_7556.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="inspection_slot_2_color">
+        <color rgba="0.81 0.63 0.36 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.018" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file:///home/operator/development/projects/cobot_design/%ED%83%9D%EB%B0%B0%20%EC%A0%81%EC%A0%9C/stl/turntable/TalkFile_Circular_Inspection_Plate.stl_7556.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="inspection_slot_2_spin_joint" type="continuous">
+    <parent link="turntable_disk" />
+    <child link="inspection_slot_2" />
+    <origin xyz="1.01033361e-17 0.165 0.057" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+  </joint>
+  <link name="station_scan" />
+  <joint name="station_scan_joint" type="fixed">
+    <parent link="turntable_base" />
+    <child link="station_scan" />
+    <origin xyz="1.01033361e-17 0.165 0.13" rpy="0 0 0" />
+  </joint>
+  <link name="inspection_slot_3">
+    <visual>
+      <origin xyz="0 0 -0.018" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file:///home/operator/development/projects/cobot_design/%ED%83%9D%EB%B0%B0%20%EC%A0%81%EC%A0%9C/stl/turntable/TalkFile_Circular_Inspection_Plate.stl_7556.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="inspection_slot_3_color">
+        <color rgba="0.81 0.63 0.36 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.018" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file:///home/operator/development/projects/cobot_design/%ED%83%9D%EB%B0%B0%20%EC%A0%81%EC%A0%9C/stl/turntable/TalkFile_Circular_Inspection_Plate.stl_7556.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="inspection_slot_3_spin_joint" type="continuous">
+    <parent link="turntable_disk" />
+    <child link="inspection_slot_3" />
+    <origin xyz="0.142894192 -0.0825 0.057" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+  </joint>
+  <link name="station_handoff" />
+  <joint name="station_handoff_joint" type="fixed">
+    <parent link="turntable_base" />
+    <child link="station_handoff" />
+    <origin xyz="0.142894192 -0.0825 0.13" rpy="0 0 0" />
+  </joint>
+  <link name="panda_table_corner" />
+  <joint name="panda_table_corner_joint" type="fixed">
+    <parent link="tabletop" />
+    <child link="panda_table_corner" />
+    <origin xyz="0.6 0.525 0" rpy="0 0 0" />
+  </joint>
+  <link name="overhead_profile" />
+  <joint name="overhead_profile_joint" type="fixed">
+    <parent link="tabletop" />
+    <child link="overhead_profile" />
+    <origin xyz="0 0 0.9" rpy="0 0 0" />
+  </joint>
+  <link name="nero_overhead_rail">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.02 1 0.02" />
+      </geometry>
+      <material name="nero_overhead_rail_color">
+        <color rgba="0.72 0.76 0.78 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.02 1 0.02" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="nero_overhead_rail_joint" type="fixed">
+    <parent link="overhead_profile" />
+    <child link="nero_overhead_rail" />
+    <origin xyz="-0.045 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="nero_front_post">
+    <visual>
+      <origin xyz="0 0 0.445" rpy="0 0 0" />
+      <geometry>
+        <box size="0.02 0.02 0.89" />
+      </geometry>
+      <material name="nero_front_post_color_1">
+        <color rgba="0.72 0.76 0.78 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.445" rpy="0 0 0" />
+      <geometry>
+        <box size="0.02 0.02 0.89" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0 0 0.035" rpy="0 0 0" />
+      <geometry>
+        <box size="0.052 0.048 0.07" />
+      </geometry>
+      <material name="nero_front_post_color_2">
+        <color rgba="0.19 0.23 0.26 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.035" rpy="0 0 0" />
+      <geometry>
+        <box size="0.052 0.048 0.07" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="nero_front_post_joint" type="fixed">
+    <parent link="tabletop" />
+    <child link="nero_front_post" />
+    <origin xyz="-0.045 -0.49 0" rpy="0 0 0" />
+  </joint>
+  <link name="nero_rear_post">
+    <visual>
+      <origin xyz="0 0 0.445" rpy="0 0 0" />
+      <geometry>
+        <box size="0.02 0.02 0.89" />
+      </geometry>
+      <material name="nero_rear_post_color_1">
+        <color rgba="0.72 0.76 0.78 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.445" rpy="0 0 0" />
+      <geometry>
+        <box size="0.02 0.02 0.89" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0 0 0.035" rpy="0 0 0" />
+      <geometry>
+        <box size="0.052 0.048 0.07" />
+      </geometry>
+      <material name="nero_rear_post_color_2">
+        <color rgba="0.19 0.23 0.26 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.035" rpy="0 0 0" />
+      <geometry>
+        <box size="0.052 0.048 0.07" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="nero_rear_post_joint" type="fixed">
+    <parent link="tabletop" />
+    <child link="nero_rear_post" />
+    <origin xyz="-0.045 0.49 0" rpy="0 0 0" />
+  </joint>
+  <link name="panda_overhead_rail">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.02 1 0.02" />
+      </geometry>
+      <material name="panda_overhead_rail_color">
+        <color rgba="0.72 0.76 0.78 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.02 1 0.02" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="panda_overhead_rail_joint" type="fixed">
+    <parent link="overhead_profile" />
+    <child link="panda_overhead_rail" />
+    <origin xyz="0.045 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="panda_front_post">
+    <visual>
+      <origin xyz="0 0 0.445" rpy="0 0 0" />
+      <geometry>
+        <box size="0.02 0.02 0.89" />
+      </geometry>
+      <material name="panda_front_post_color_1">
+        <color rgba="0.72 0.76 0.78 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.445" rpy="0 0 0" />
+      <geometry>
+        <box size="0.02 0.02 0.89" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0 0 0.035" rpy="0 0 0" />
+      <geometry>
+        <box size="0.052 0.048 0.07" />
+      </geometry>
+      <material name="panda_front_post_color_2">
+        <color rgba="0.19 0.23 0.26 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.035" rpy="0 0 0" />
+      <geometry>
+        <box size="0.052 0.048 0.07" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="panda_front_post_joint" type="fixed">
+    <parent link="tabletop" />
+    <child link="panda_front_post" />
+    <origin xyz="0.045 -0.49 0" rpy="0 0 0" />
+  </joint>
+  <link name="panda_rear_post">
+    <visual>
+      <origin xyz="0 0 0.445" rpy="0 0 0" />
+      <geometry>
+        <box size="0.02 0.02 0.89" />
+      </geometry>
+      <material name="panda_rear_post_color_1">
+        <color rgba="0.72 0.76 0.78 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.445" rpy="0 0 0" />
+      <geometry>
+        <box size="0.02 0.02 0.89" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0 0 0.035" rpy="0 0 0" />
+      <geometry>
+        <box size="0.052 0.048 0.07" />
+      </geometry>
+      <material name="panda_rear_post_color_2">
+        <color rgba="0.19 0.23 0.26 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.035" rpy="0 0 0" />
+      <geometry>
+        <box size="0.052 0.048 0.07" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="panda_rear_post_joint" type="fixed">
+    <parent link="tabletop" />
+    <child link="panda_rear_post" />
+    <origin xyz="0.045 0.49 0" rpy="0 0 0" />
+  </joint>
+  <link name="front_end_tie">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.11 0.02 0.02" />
+      </geometry>
+      <material name="front_end_tie_color">
+        <color rgba="0.72 0.76 0.78 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.11 0.02 0.02" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="front_end_tie_joint" type="fixed">
+    <parent link="overhead_profile" />
+    <child link="front_end_tie" />
+    <origin xyz="0 -0.49 -0.02" rpy="0 0 0" />
+  </joint>
+  <link name="rear_end_tie">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.11 0.02 0.02" />
+      </geometry>
+      <material name="rear_end_tie_color">
+        <color rgba="0.72 0.76 0.78 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.11 0.02 0.02" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="rear_end_tie_joint" type="fixed">
+    <parent link="overhead_profile" />
+    <child link="rear_end_tie" />
+    <origin xyz="0 0.49 -0.02" rpy="0 0 0" />
+  </joint>
+  <link name="d435_supply_bracket">
+    <visual>
+      <origin xyz="0 0 -0.0425" rpy="0 0 0" />
+      <geometry>
+        <box size="0.02 0.02 0.085" />
+      </geometry>
+      <material name="d435_supply_bracket_color_1">
+        <color rgba="0.72 0.76 0.78 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.0425" rpy="0 0 0" />
+      <geometry>
+        <box size="0.02 0.02 0.085" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.1525 0 -0.085" rpy="0 0 0" />
+      <geometry>
+        <box size="0.325 0.02 0.02" />
+      </geometry>
+      <material name="d435_supply_bracket_color_2">
+        <color rgba="0.72 0.76 0.78 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.1525 0 -0.085" rpy="0 0 0" />
+      <geometry>
+        <box size="0.325 0.02 0.02" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="d435_supply_bracket_joint" type="fixed">
+    <parent link="nero_overhead_rail" />
+    <child link="d435_supply_bracket" />
+    <origin xyz="0 -0.225 0" rpy="0 0 0" />
+  </joint>
+  <link name="d435_carousel_overview_bracket">
+    <visual>
+      <origin xyz="0 0 -0.0175" rpy="0 0 0" />
+      <geometry>
+        <box size="0.02 0.02 0.035" />
+      </geometry>
+      <material name="d435_carousel_overview_bracket_color_1">
+        <color rgba="0.72 0.76 0.78 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.0175" rpy="0 0 0" />
+      <geometry>
+        <box size="0.02 0.02 0.035" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.0225 0 -0.035" rpy="0 0 0" />
+      <geometry>
+        <box size="0.065 0.02 0.02" />
+      </geometry>
+      <material name="d435_carousel_overview_bracket_color_2">
+        <color rgba="0.72 0.76 0.78 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0225 0 -0.035" rpy="0 0 0" />
+      <geometry>
+        <box size="0.065 0.02 0.02" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="d435_carousel_overview_bracket_joint" type="fixed">
+    <parent link="nero_overhead_rail" />
+    <child link="d435_carousel_overview_bracket" />
+    <origin xyz="0 0.15 0" rpy="0 0 0" />
+  </joint>
+  <link name="d435_top_bracket_cad">
+    <visual>
+      <origin xyz="-0.03 0.03 0" rpy="3.14159265 0 0" />
+      <geometry>
+        <mesh filename="file:///home/operator/development/projects/cobot_design/%ED%83%9D%EB%B0%B0%20%EC%A0%81%EC%A0%9C/stl/camera/TalkFile_D435_TOP_BRK.STL_9663.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="d435_top_bracket_cad_color_1">
+        <color rgba="0.72 0.76 0.78 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.03 0.03 0" rpy="3.14159265 0 0" />
+      <geometry>
+        <mesh filename="file:///home/operator/development/projects/cobot_design/%ED%83%9D%EB%B0%B0%20%EC%A0%81%EC%A0%9C/stl/camera/TalkFile_D435_TOP_BRK.STL_9663.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="d435_top_bracket_cad_joint" type="fixed">
+    <parent link="d435_carousel_overview_bracket" />
+    <child link="d435_top_bracket_cad" />
+    <origin xyz="-0.045 0 -0.045" rpy="0 0 0" />
+  </joint>
+  <link name="d435_pallet_bracket">
+    <visual>
+      <origin xyz="0 0 -0.0425" rpy="0 0 0" />
+      <geometry>
+        <box size="0.02 0.02 0.085" />
+      </geometry>
+      <material name="d435_pallet_bracket_color_1">
+        <color rgba="0.72 0.76 0.78 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.0425" rpy="0 0 0" />
+      <geometry>
+        <box size="0.02 0.02 0.085" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.1525 0 -0.085" rpy="0 0 0" />
+      <geometry>
+        <box size="0.325 0.02 0.02" />
+      </geometry>
+      <material name="d435_pallet_bracket_color_2">
+        <color rgba="0.72 0.76 0.78 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.1525 0 -0.085" rpy="0 0 0" />
+      <geometry>
+        <box size="0.325 0.02 0.02" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="d435_pallet_bracket_joint" type="fixed">
+    <parent link="panda_overhead_rail" />
+    <child link="d435_pallet_bracket" />
+    <origin xyz="0 -0.16 0" rpy="0 0 0" />
+  </joint>
+  <link name="d435_side_label_bracket">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.026 0.05 0.02" />
+      </geometry>
+      <material name="d435_side_label_bracket_color">
+        <color rgba="0.19 0.23 0.26 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.026 0.05 0.02" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="d435_side_label_bracket_joint" type="fixed">
+    <parent link="nero_rear_post" />
+    <child link="d435_side_label_bracket" />
+    <origin xyz="0 -0.025 0.175" rpy="0 0 0" />
+  </joint>
+  <link name="g2_checkerboard_target" />
+  <joint name="g2_checkerboard_target_joint" type="fixed">
+    <parent link="nero_g2_body" />
+    <child link="g2_checkerboard_target" />
+    <origin xyz="0 0 0.0897" rpy="0 0 0" />
+  </joint>
+  <link name="g2_checkerboard_adapter">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file:///home/operator/development/projects/cobot_design/%ED%83%9D%EB%B0%B0%20%EC%A0%81%EC%A0%9C/cell_model/g2_checkerboard/g2_dual_jaw_bridge_54p44_cad_trial.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="g2_checkerboard_adapter_color">
+        <color rgba="0.87 0.52 0.16 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="g2_checkerboard_adapter_joint" type="fixed">
+    <parent link="g2_checkerboard_target" />
+    <child link="g2_checkerboard_adapter" />
+    <origin xyz="0 0 -0.0062" rpy="3.14159265 0 0" />
+  </joint>
+  <link name="g2_checkerboard_carrier">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file:///home/operator/development/projects/cobot_design/%ED%83%9D%EB%B0%B0%20%EC%A0%81%EC%A0%9C/cell_model/g2_checkerboard/checkerboard_carrier_220x170.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="g2_checkerboard_carrier_color">
+        <color rgba="0.2 0.34 0.43 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="g2_checkerboard_carrier_joint" type="fixed">
+    <parent link="g2_checkerboard_target" />
+    <child link="g2_checkerboard_carrier" />
+    <origin xyz="0 0 -0.0002" rpy="3.14159265 0 0" />
+  </joint>
+  <link name="g2_checkerboard_paper">
+    <visual>
+      <origin xyz="0 0 -0.0001" rpy="0 0 0" />
+      <geometry>
+        <box size="0.22 0.17 0.0002" />
+      </geometry>
+      <material name="g2_checkerboard_paper_color">
+        <color rgba="0.97 0.97 0.97 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="g2_checkerboard_paper_joint" type="fixed">
+    <parent link="g2_checkerboard_target" />
+    <child link="g2_checkerboard_paper" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="g2_checkerboard_ink">
+    <visual>
+      <origin xyz="-0.0875 0.0625 3e-05" rpy="0 0 0" />
+      <geometry>
+        <box size="0.025 0.025 6e-05" />
+      </geometry>
+      <material name="g2_checkerboard_ink_color">
+        <color rgba="0.026 0.029 0.033 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.0375 0.0625 3e-05" rpy="0 0 0" />
+      <geometry>
+        <box size="0.025 0.025 6e-05" />
+      </geometry>
+      <material name="g2_checkerboard_ink_color">
+        <color rgba="0.026 0.029 0.033 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.0125 0.0625 3e-05" rpy="0 0 0" />
+      <geometry>
+        <box size="0.025 0.025 6e-05" />
+      </geometry>
+      <material name="g2_checkerboard_ink_color">
+        <color rgba="0.026 0.029 0.033 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.0625 0.0625 3e-05" rpy="0 0 0" />
+      <geometry>
+        <box size="0.025 0.025 6e-05" />
+      </geometry>
+      <material name="g2_checkerboard_ink_color">
+        <color rgba="0.026 0.029 0.033 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.0625 0.0375 3e-05" rpy="0 0 0" />
+      <geometry>
+        <box size="0.025 0.025 6e-05" />
+      </geometry>
+      <material name="g2_checkerboard_ink_color">
+        <color rgba="0.026 0.029 0.033 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.0125 0.0375 3e-05" rpy="0 0 0" />
+      <geometry>
+        <box size="0.025 0.025 6e-05" />
+      </geometry>
+      <material name="g2_checkerboard_ink_color">
+        <color rgba="0.026 0.029 0.033 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.0375 0.0375 3e-05" rpy="0 0 0" />
+      <geometry>
+        <box size="0.025 0.025 6e-05" />
+      </geometry>
+      <material name="g2_checkerboard_ink_color">
+        <color rgba="0.026 0.029 0.033 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.0875 0.0375 3e-05" rpy="0 0 0" />
+      <geometry>
+        <box size="0.025 0.025 6e-05" />
+      </geometry>
+      <material name="g2_checkerboard_ink_color">
+        <color rgba="0.026 0.029 0.033 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.0875 0.0125 3e-05" rpy="0 0 0" />
+      <geometry>
+        <box size="0.025 0.025 6e-05" />
+      </geometry>
+      <material name="g2_checkerboard_ink_color">
+        <color rgba="0.026 0.029 0.033 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.0375 0.0125 3e-05" rpy="0 0 0" />
+      <geometry>
+        <box size="0.025 0.025 6e-05" />
+      </geometry>
+      <material name="g2_checkerboard_ink_color">
+        <color rgba="0.026 0.029 0.033 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.0125 0.0125 3e-05" rpy="0 0 0" />
+      <geometry>
+        <box size="0.025 0.025 6e-05" />
+      </geometry>
+      <material name="g2_checkerboard_ink_color">
+        <color rgba="0.026 0.029 0.033 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.0625 0.0125 3e-05" rpy="0 0 0" />
+      <geometry>
+        <box size="0.025 0.025 6e-05" />
+      </geometry>
+      <material name="g2_checkerboard_ink_color">
+        <color rgba="0.026 0.029 0.033 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.0625 -0.0125 3e-05" rpy="0 0 0" />
+      <geometry>
+        <box size="0.025 0.025 6e-05" />
+      </geometry>
+      <material name="g2_checkerboard_ink_color">
+        <color rgba="0.026 0.029 0.033 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.0125 -0.0125 3e-05" rpy="0 0 0" />
+      <geometry>
+        <box size="0.025 0.025 6e-05" />
+      </geometry>
+      <material name="g2_checkerboard_ink_color">
+        <color rgba="0.026 0.029 0.033 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.0375 -0.0125 3e-05" rpy="0 0 0" />
+      <geometry>
+        <box size="0.025 0.025 6e-05" />
+      </geometry>
+      <material name="g2_checkerboard_ink_color">
+        <color rgba="0.026 0.029 0.033 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.0875 -0.0125 3e-05" rpy="0 0 0" />
+      <geometry>
+        <box size="0.025 0.025 6e-05" />
+      </geometry>
+      <material name="g2_checkerboard_ink_color">
+        <color rgba="0.026 0.029 0.033 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.0875 -0.0375 3e-05" rpy="0 0 0" />
+      <geometry>
+        <box size="0.025 0.025 6e-05" />
+      </geometry>
+      <material name="g2_checkerboard_ink_color">
+        <color rgba="0.026 0.029 0.033 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.0375 -0.0375 3e-05" rpy="0 0 0" />
+      <geometry>
+        <box size="0.025 0.025 6e-05" />
+      </geometry>
+      <material name="g2_checkerboard_ink_color">
+        <color rgba="0.026 0.029 0.033 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.0125 -0.0375 3e-05" rpy="0 0 0" />
+      <geometry>
+        <box size="0.025 0.025 6e-05" />
+      </geometry>
+      <material name="g2_checkerboard_ink_color">
+        <color rgba="0.026 0.029 0.033 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.0625 -0.0375 3e-05" rpy="0 0 0" />
+      <geometry>
+        <box size="0.025 0.025 6e-05" />
+      </geometry>
+      <material name="g2_checkerboard_ink_color">
+        <color rgba="0.026 0.029 0.033 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.0625 -0.0625 3e-05" rpy="0 0 0" />
+      <geometry>
+        <box size="0.025 0.025 6e-05" />
+      </geometry>
+      <material name="g2_checkerboard_ink_color">
+        <color rgba="0.026 0.029 0.033 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.0125 -0.0625 3e-05" rpy="0 0 0" />
+      <geometry>
+        <box size="0.025 0.025 6e-05" />
+      </geometry>
+      <material name="g2_checkerboard_ink_color">
+        <color rgba="0.026 0.029 0.033 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.0375 -0.0625 3e-05" rpy="0 0 0" />
+      <geometry>
+        <box size="0.025 0.025 6e-05" />
+      </geometry>
+      <material name="g2_checkerboard_ink_color">
+        <color rgba="0.026 0.029 0.033 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.0875 -0.0625 3e-05" rpy="0 0 0" />
+      <geometry>
+        <box size="0.025 0.025 6e-05" />
+      </geometry>
+      <material name="g2_checkerboard_ink_color">
+        <color rgba="0.026 0.029 0.033 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="g2_checkerboard_ink_joint" type="fixed">
+    <parent link="g2_checkerboard_target" />
+    <child link="g2_checkerboard_ink" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+</robot>

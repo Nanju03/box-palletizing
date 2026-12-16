@@ -1,0 +1,20 @@
+# At least one of request_id and job_id must be nonzero. If both are set, they must match.
+unique_identifier_msgs/UUID run_id
+unique_identifier_msgs/UUID request_id
+unique_identifier_msgs/UUID job_id
+---
+uint8 OPERATION_UNSPECIFIED=0
+uint8 OPERATION_FEED=1
+uint8 OPERATION_PICK_PLACE=2
+uint8 OPERATION_RELOCATE=3
+
+bool found
+uint8 operation
+unique_identifier_msgs/UUID producer_session_id
+bool active
+bool has_result
+# Outcome and the valid result fields are selected by operation.
+uint8 outcome
+parcel_interfaces/FeedResult feed_result
+parcel_interfaces/PlacementResult placement_result
+parcel_interfaces/Fault fault

@@ -1,0 +1,6 @@
+---
+bool success
+string message
+geometry_msgs/PoseStamped top
+geometry_msgs/Vector3 size
+float32 confidence

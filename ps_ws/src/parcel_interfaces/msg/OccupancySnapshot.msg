@@ -1,0 +1,4 @@
+unique_identifier_msgs/UUID producer_session_id
+builtin_interfaces/Time stamp
+uint64 occupancy_revision
+parcel_interfaces/DestinationState[<=64] entries

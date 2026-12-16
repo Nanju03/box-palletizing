@@ -1,0 +1,8851 @@
+{
+  "units": "mm",
+  "model": "placement_geometry",
+  "random_seed_range": [
+    0,
+    255
+  ],
+  "orders_per_case": 11,
+  "deck": [
+    300,
+    200,
+    150
+  ],
+  "buffer_layout": "compact10",
+  "buffer_capacity": 10,
+  "min_gap": 2,
+  "min_support_fraction": 0.75,
+  "summary": {
+    "base": {
+      "random_cases": 256,
+      "single_pallet_complete": 256,
+      "single_pallet_unresolved_seeds": [],
+      "random_arrival_replays": 2816,
+      "two_pallet_complete": 256,
+      "peak_buffer_on_single_pallet": 9,
+      "stage_peak": 5
+    },
+    "challenge": {
+      "random_cases": 256,
+      "single_pallet_complete": 252,
+      "single_pallet_unresolved_seeds": [
+        69,
+        75,
+        160,
+        229
+      ],
+      "random_arrival_replays": 2816,
+      "two_pallet_complete": 256,
+      "peak_buffer_on_single_pallet": 10,
+      "stage_peak": 7
+    }
+  },
+  "cases": [
+    {
+      "mission": "base",
+      "labels": "practice",
+      "seed": 7,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 53,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "heavy",
+      "seed": 7,
+      "status": "floor_area_exceeded",
+      "count": 18,
+      "on_pallet": 13,
+      "transfer_count_first_order": 21,
+      "orders": 11,
+      "peak_buffer": 5,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "fragile",
+      "seed": 7,
+      "status": "floor_area_exceeded",
+      "count": 18,
+      "on_pallet": 13,
+      "transfer_count_first_order": 21,
+      "orders": 11,
+      "peak_buffer": 5,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "practice",
+      "seed": 7,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 65,
+      "orders": 11,
+      "peak_buffer": 10,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "heavy",
+      "seed": 7,
+      "status": "floor_area_exceeded",
+      "count": 22,
+      "on_pallet": 15,
+      "transfer_count_first_order": 27,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "fragile",
+      "seed": 7,
+      "status": "floor_area_exceeded",
+      "count": 22,
+      "on_pallet": 15,
+      "transfer_count_first_order": 27,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 0,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 48,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 0,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 66,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 1,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 48,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 1,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 61,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 2,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 50,
+      "orders": 11,
+      "peak_buffer": 5,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 2,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 62,
+      "orders": 11,
+      "peak_buffer": 10,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 3,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 49,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 3,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 65,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 4,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 47,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 4,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 67,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 5,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 51,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 5,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 66,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 6,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 54,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 6,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 63,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 7,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 47,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 7,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 61,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 8,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 55,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 8,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 65,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 9,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 53,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 9,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 65,
+      "orders": 11,
+      "peak_buffer": 10,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 10,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 51,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 10,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 66,
+      "orders": 11,
+      "peak_buffer": 10,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 11,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 52,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 11,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 62,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 12,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 52,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 12,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 65,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 13,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 53,
+      "orders": 11,
+      "peak_buffer": 5,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 13,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 64,
+      "orders": 11,
+      "peak_buffer": 10,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 14,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 50,
+      "orders": 11,
+      "peak_buffer": 5,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 14,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 62,
+      "orders": 11,
+      "peak_buffer": 10,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 15,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 51,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 15,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 63,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 16,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 51,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 16,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 62,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 17,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 53,
+      "orders": 11,
+      "peak_buffer": 5,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 17,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 64,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 18,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 51,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 18,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 67,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 19,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 51,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 19,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 64,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 20,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 51,
+      "orders": 11,
+      "peak_buffer": 5,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 20,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 65,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 21,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 54,
+      "orders": 11,
+      "peak_buffer": 5,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 21,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 67,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 22,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 50,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 22,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 58,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 23,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 51,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 23,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 63,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 24,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 50,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 24,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 65,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 25,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 54,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 25,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 62,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 26,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 51,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 26,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 66,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 27,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 54,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 27,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 66,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 28,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 48,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 28,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 60,
+      "orders": 11,
+      "peak_buffer": 10,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 29,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 52,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 29,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 66,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 30,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 49,
+      "orders": 11,
+      "peak_buffer": 5,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 30,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 68,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 31,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 53,
+      "orders": 11,
+      "peak_buffer": 5,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 31,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 62,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 32,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 55,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 32,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 64,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 33,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 52,
+      "orders": 11,
+      "peak_buffer": 5,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 33,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 61,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 34,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 52,
+      "orders": 11,
+      "peak_buffer": 5,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 34,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 66,
+      "orders": 11,
+      "peak_buffer": 10,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 35,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 54,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 35,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 62,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 36,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 47,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 36,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 64,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 37,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 53,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 37,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 64,
+      "orders": 11,
+      "peak_buffer": 10,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 38,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 50,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 38,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 65,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 39,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 52,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 39,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 66,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 40,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 49,
+      "orders": 11,
+      "peak_buffer": 5,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 40,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 64,
+      "orders": 11,
+      "peak_buffer": 10,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 41,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 51,
+      "orders": 11,
+      "peak_buffer": 5,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 41,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 65,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 42,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 52,
+      "orders": 11,
+      "peak_buffer": 5,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 42,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 62,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 43,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 51,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 43,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 63,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 44,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 51,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 44,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 68,
+      "orders": 11,
+      "peak_buffer": 10,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 45,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 56,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 45,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 61,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 46,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 54,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 46,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 59,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 47,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 50,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 47,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 65,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 48,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 53,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 48,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 63,
+      "orders": 11,
+      "peak_buffer": 10,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 49,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 45,
+      "orders": 11,
+      "peak_buffer": 5,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 49,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 65,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 50,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 51,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 50,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 66,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 51,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 51,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 51,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 67,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 52,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 53,
+      "orders": 11,
+      "peak_buffer": 5,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 52,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 61,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 53,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 55,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 53,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 63,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 54,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 50,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 54,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 61,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 55,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 50,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 55,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 66,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 56,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 49,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 56,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 63,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 57,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 53,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 57,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 65,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 58,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 54,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 58,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 62,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 59,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 50,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 59,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 63,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 60,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 50,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 60,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 66,
+      "orders": 11,
+      "peak_buffer": 10,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 61,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 54,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 61,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 65,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 62,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 52,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 62,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 65,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 63,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 52,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 63,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 63,
+      "orders": 11,
+      "peak_buffer": 10,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 64,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 57,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 64,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 64,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 65,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 56,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 65,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 62,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 66,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 53,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 66,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 67,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 67,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 53,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 67,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 62,
+      "orders": 11,
+      "peak_buffer": 10,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 68,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 49,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 68,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 61,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 69,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 50,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 69,
+      "status": "no_checked_layout",
+      "count": 22,
+      "on_pallet": 15,
+      "transfer_count_first_order": 26,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 70,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 50,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 70,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 65,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 71,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 51,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 71,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 60,
+      "orders": 11,
+      "peak_buffer": 10,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 72,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 55,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 72,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 63,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 73,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 52,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 73,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 63,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 74,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 54,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 74,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 63,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 75,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 53,
+      "orders": 11,
+      "peak_buffer": 5,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 75,
+      "status": "no_checked_layout",
+      "count": 22,
+      "on_pallet": 15,
+      "transfer_count_first_order": 26,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 76,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 52,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 76,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 63,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 77,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 51,
+      "orders": 11,
+      "peak_buffer": 5,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 77,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 61,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 78,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 52,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 78,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 63,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 79,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 50,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 79,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 62,
+      "orders": 11,
+      "peak_buffer": 10,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 80,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 55,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 80,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 64,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 81,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 47,
+      "orders": 11,
+      "peak_buffer": 5,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 81,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 67,
+      "orders": 11,
+      "peak_buffer": 10,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 82,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 53,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 82,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 62,
+      "orders": 11,
+      "peak_buffer": 10,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 83,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 50,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 83,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 66,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 84,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 49,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 84,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 65,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 85,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 50,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 85,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 64,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 86,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 51,
+      "orders": 11,
+      "peak_buffer": 5,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 86,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 61,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 87,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 50,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 87,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 64,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 88,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 48,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 88,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 62,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 89,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 52,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 89,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 59,
+      "orders": 11,
+      "peak_buffer": 10,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 90,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 49,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 90,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 60,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 91,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 51,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 91,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 64,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 92,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 49,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 92,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 59,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 93,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 47,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 93,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 65,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 94,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 51,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 94,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 62,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 95,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 52,
+      "orders": 11,
+      "peak_buffer": 5,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 95,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 66,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 96,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 53,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 96,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 58,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 97,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 53,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 97,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 62,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 98,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 51,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 98,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 63,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 99,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 54,
+      "orders": 11,
+      "peak_buffer": 5,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 99,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 63,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 100,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 55,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 100,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 65,
+      "orders": 11,
+      "peak_buffer": 10,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 101,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 50,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 101,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 62,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 102,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 51,
+      "orders": 11,
+      "peak_buffer": 5,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 102,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 69,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 103,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 52,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 103,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 64,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 104,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 51,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 104,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 61,
+      "orders": 11,
+      "peak_buffer": 10,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 105,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 53,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 105,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 60,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 106,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 50,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 106,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 62,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 107,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 54,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 107,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 63,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 108,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 54,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 108,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 67,
+      "orders": 11,
+      "peak_buffer": 10,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 109,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 55,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 109,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 62,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 110,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 51,
+      "orders": 11,
+      "peak_buffer": 5,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 110,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 63,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 111,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 48,
+      "orders": 11,
+      "peak_buffer": 5,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 111,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 65,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 112,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 50,
+      "orders": 11,
+      "peak_buffer": 5,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 112,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 64,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 113,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 51,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 113,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 62,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 114,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 53,
+      "orders": 11,
+      "peak_buffer": 5,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 114,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 64,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 115,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 49,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 115,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 61,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 116,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 51,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 116,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 67,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 117,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 52,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 117,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 67,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 118,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 52,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 118,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 66,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 119,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 52,
+      "orders": 11,
+      "peak_buffer": 5,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 119,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 65,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 120,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 50,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 120,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 63,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 121,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 53,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 121,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 62,
+      "orders": 11,
+      "peak_buffer": 10,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 122,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 54,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 122,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 59,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 123,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 56,
+      "orders": 11,
+      "peak_buffer": 5,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 123,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 67,
+      "orders": 11,
+      "peak_buffer": 10,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 124,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 54,
+      "orders": 11,
+      "peak_buffer": 5,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 124,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 62,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 125,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 49,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 125,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 62,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 126,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 47,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 126,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 65,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 127,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 53,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 127,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 64,
+      "orders": 11,
+      "peak_buffer": 10,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 128,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 53,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 128,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 66,
+      "orders": 11,
+      "peak_buffer": 10,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 129,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 50,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 129,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 64,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 130,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 50,
+      "orders": 11,
+      "peak_buffer": 5,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 130,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 66,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 131,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 50,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 131,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 63,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 132,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 50,
+      "orders": 11,
+      "peak_buffer": 5,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 132,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 67,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 133,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 50,
+      "orders": 11,
+      "peak_buffer": 5,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 133,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 59,
+      "orders": 11,
+      "peak_buffer": 10,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 134,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 48,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 134,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 68,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 135,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 53,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 135,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 64,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 136,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 52,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 136,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 68,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 137,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 51,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 137,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 63,
+      "orders": 11,
+      "peak_buffer": 10,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 138,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 53,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 138,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 65,
+      "orders": 11,
+      "peak_buffer": 10,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 139,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 56,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 139,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 65,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 140,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 46,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 140,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 63,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 141,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 48,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 141,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 64,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 142,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 51,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 142,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 58,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 143,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 49,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 143,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 60,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 144,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 58,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 144,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 62,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 145,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 56,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 145,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 66,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 146,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 56,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 146,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 64,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 147,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 48,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 147,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 64,
+      "orders": 11,
+      "peak_buffer": 10,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 148,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 46,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 148,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 65,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 149,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 52,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 149,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 62,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 150,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 49,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 150,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 64,
+      "orders": 11,
+      "peak_buffer": 10,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 151,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 49,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 151,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 64,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 152,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 50,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 152,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 67,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 153,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 50,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 153,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 60,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 154,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 54,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 154,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 64,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 155,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 56,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 155,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 66,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 156,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 54,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 156,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 61,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 157,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 51,
+      "orders": 11,
+      "peak_buffer": 5,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 157,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 61,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 158,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 51,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 158,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 61,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 159,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 55,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 159,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 63,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 160,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 54,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 160,
+      "status": "no_checked_layout",
+      "count": 22,
+      "on_pallet": 15,
+      "transfer_count_first_order": 25,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 161,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 52,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 161,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 61,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 162,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 50,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 162,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 62,
+      "orders": 11,
+      "peak_buffer": 10,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 163,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 54,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 163,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 69,
+      "orders": 11,
+      "peak_buffer": 10,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 164,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 48,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 164,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 64,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 165,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 48,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 165,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 63,
+      "orders": 11,
+      "peak_buffer": 10,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 166,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 48,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 166,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 65,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 167,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 53,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 167,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 62,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 168,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 50,
+      "orders": 11,
+      "peak_buffer": 5,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 168,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 66,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 169,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 56,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 169,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 67,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 170,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 51,
+      "orders": 11,
+      "peak_buffer": 5,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 170,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 67,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 171,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 48,
+      "orders": 11,
+      "peak_buffer": 5,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 171,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 59,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 172,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 54,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 172,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 64,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 173,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 51,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 173,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 63,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 174,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 50,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 174,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 67,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 175,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 56,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 175,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 64,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 176,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 51,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 176,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 60,
+      "orders": 11,
+      "peak_buffer": 10,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 177,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 47,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 177,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 66,
+      "orders": 11,
+      "peak_buffer": 10,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 178,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 50,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 178,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 64,
+      "orders": 11,
+      "peak_buffer": 10,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 179,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 51,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 179,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 63,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 180,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 52,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 180,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 60,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 181,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 50,
+      "orders": 11,
+      "peak_buffer": 5,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 181,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 62,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 182,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 53,
+      "orders": 11,
+      "peak_buffer": 5,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 182,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 63,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 183,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 54,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 183,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 61,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 184,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 50,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 184,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 66,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 185,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 50,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 185,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 65,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 186,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 53,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 186,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 63,
+      "orders": 11,
+      "peak_buffer": 10,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 187,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 49,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 187,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 62,
+      "orders": 11,
+      "peak_buffer": 10,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 188,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 47,
+      "orders": 11,
+      "peak_buffer": 5,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 188,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 65,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 189,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 51,
+      "orders": 11,
+      "peak_buffer": 5,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 189,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 65,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 190,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 58,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 190,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 64,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 191,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 55,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 191,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 65,
+      "orders": 11,
+      "peak_buffer": 10,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 192,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 54,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 192,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 61,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 193,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 51,
+      "orders": 11,
+      "peak_buffer": 5,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 193,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 61,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 194,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 53,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 194,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 64,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 195,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 50,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 195,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 61,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 196,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 50,
+      "orders": 11,
+      "peak_buffer": 5,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 196,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 65,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 197,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 48,
+      "orders": 11,
+      "peak_buffer": 5,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 197,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 63,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 198,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 50,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 198,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 59,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 199,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 50,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 199,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 63,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 200,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 48,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 200,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 64,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 201,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 48,
+      "orders": 11,
+      "peak_buffer": 5,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 201,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 63,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 202,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 47,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 202,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 67,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 203,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 54,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 203,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 62,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 204,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 51,
+      "orders": 11,
+      "peak_buffer": 5,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 204,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 64,
+      "orders": 11,
+      "peak_buffer": 10,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 205,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 52,
+      "orders": 11,
+      "peak_buffer": 5,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 205,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 64,
+      "orders": 11,
+      "peak_buffer": 10,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 206,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 48,
+      "orders": 11,
+      "peak_buffer": 5,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 206,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 66,
+      "orders": 11,
+      "peak_buffer": 10,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 207,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 53,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 207,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 67,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 208,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 46,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 208,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 65,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 209,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 51,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 209,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 62,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 210,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 51,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 210,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 60,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 211,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 48,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 211,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 67,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 212,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 52,
+      "orders": 11,
+      "peak_buffer": 5,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 212,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 61,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 213,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 49,
+      "orders": 11,
+      "peak_buffer": 5,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 213,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 64,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 214,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 52,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 214,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 64,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 215,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 49,
+      "orders": 11,
+      "peak_buffer": 5,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 215,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 62,
+      "orders": 11,
+      "peak_buffer": 10,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 216,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 51,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 216,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 64,
+      "orders": 11,
+      "peak_buffer": 10,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 217,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 51,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 217,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 65,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 218,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 56,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 218,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 66,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 219,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 50,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 219,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 59,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 220,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 56,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 220,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 64,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 221,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 54,
+      "orders": 11,
+      "peak_buffer": 5,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 221,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 66,
+      "orders": 11,
+      "peak_buffer": 10,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 222,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 56,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 222,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 61,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 223,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 52,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 223,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 64,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 224,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 51,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 224,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 61,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 225,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 53,
+      "orders": 11,
+      "peak_buffer": 5,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 225,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 67,
+      "orders": 11,
+      "peak_buffer": 10,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 226,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 52,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 226,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 64,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 227,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 53,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 227,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 62,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 228,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 52,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 228,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 65,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 229,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 56,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 229,
+      "status": "no_checked_layout",
+      "count": 22,
+      "on_pallet": 15,
+      "transfer_count_first_order": 24,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 230,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 55,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 230,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 67,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 231,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 54,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 231,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 67,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 232,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 48,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 232,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 64,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 233,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 47,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 233,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 61,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 234,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 54,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 234,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 62,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 235,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 53,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 235,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 66,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 236,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 50,
+      "orders": 11,
+      "peak_buffer": 5,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 236,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 67,
+      "orders": 11,
+      "peak_buffer": 10,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 237,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 52,
+      "orders": 11,
+      "peak_buffer": 5,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 237,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 66,
+      "orders": 11,
+      "peak_buffer": 10,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 238,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 53,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 238,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 66,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 239,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 50,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 239,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 65,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 240,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 55,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 240,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 67,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 241,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 52,
+      "orders": 11,
+      "peak_buffer": 5,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 241,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 67,
+      "orders": 11,
+      "peak_buffer": 10,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 242,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 49,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 242,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 64,
+      "orders": 11,
+      "peak_buffer": 10,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 243,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 50,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 243,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 63,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 244,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 51,
+      "orders": 11,
+      "peak_buffer": 5,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 244,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 65,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 245,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 50,
+      "orders": 11,
+      "peak_buffer": 5,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 245,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 61,
+      "orders": 11,
+      "peak_buffer": 10,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 246,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 50,
+      "orders": 11,
+      "peak_buffer": 5,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 246,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 61,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 247,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 50,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 247,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 64,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 248,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 51,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 248,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 57,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 249,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 50,
+      "orders": 11,
+      "peak_buffer": 5,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 249,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 62,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 250,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 51,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 250,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 63,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 251,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 53,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 251,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 63,
+      "orders": 11,
+      "peak_buffer": 10,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 252,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 54,
+      "orders": 11,
+      "peak_buffer": 8,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 252,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 62,
+      "orders": 11,
+      "peak_buffer": 10,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 253,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 54,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 253,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 65,
+      "orders": 11,
+      "peak_buffer": 10,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 254,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 49,
+      "orders": 11,
+      "peak_buffer": 6,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 254,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 65,
+      "orders": 11,
+      "peak_buffer": 9,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "mission": "base",
+      "labels": "random",
+      "seed": 255,
+      "status": "complete",
+      "count": 18,
+      "on_pallet": 18,
+      "transfer_count_first_order": 57,
+      "orders": 11,
+      "peak_buffer": 7,
+      "stage_peak": 5,
+      "two_pallet_peak": 5,
+      "two_pallet_counts": [
+        13,
+        5
+      ]
+    },
+    {
+      "mission": "challenge",
+      "labels": "random",
+      "seed": 255,
+      "status": "complete",
+      "count": 22,
+      "on_pallet": 22,
+      "transfer_count_first_order": 59,
+      "orders": 11,
+      "peak_buffer": 10,
+      "stage_peak": 7,
+      "two_pallet_peak": 7,
+      "two_pallet_counts": [
+        15,
+        7
+      ]
+    }
+  ]
+}

@@ -1,0 +1,287 @@
+{
+  "mission": "base",
+  "seed": 1,
+  "shuffle_labels": false,
+  "batches": [
+    [
+      {
+        "id": "item_01_c2_n",
+        "kind": "C2",
+        "label": "N",
+        "batch": 1
+      },
+      {
+        "id": "item_02_b4_h",
+        "kind": "B4",
+        "label": "H",
+        "batch": 1
+      },
+      {
+        "id": "item_03_h2_f",
+        "kind": "H2",
+        "label": "F",
+        "batch": 1
+      },
+      {
+        "id": "item_04_h3_h",
+        "kind": "H3",
+        "label": "H",
+        "batch": 1
+      },
+      {
+        "id": "item_05_c1_n",
+        "kind": "C1",
+        "label": "N",
+        "batch": 1
+      },
+      {
+        "id": "item_06_b1_n",
+        "kind": "B1",
+        "label": "N",
+        "batch": 1
+      }
+    ],
+    [
+      {
+        "id": "item_07_h1_n",
+        "kind": "H1",
+        "label": "N",
+        "batch": 2
+      },
+      {
+        "id": "item_08_h1_n",
+        "kind": "H1",
+        "label": "N",
+        "batch": 2
+      },
+      {
+        "id": "item_09_b2_n",
+        "kind": "B2",
+        "label": "N",
+        "batch": 2
+      },
+      {
+        "id": "item_10_b5_h",
+        "kind": "B5",
+        "label": "H",
+        "batch": 2
+      },
+      {
+        "id": "item_11_c3_n",
+        "kind": "C3",
+        "label": "N",
+        "batch": 2
+      },
+      {
+        "id": "item_12_c4_f",
+        "kind": "C4",
+        "label": "F",
+        "batch": 2
+      }
+    ],
+    [
+      {
+        "id": "item_13_c4_h",
+        "kind": "C4",
+        "label": "H",
+        "batch": 3
+      },
+      {
+        "id": "item_14_b6_n",
+        "kind": "B6",
+        "label": "N",
+        "batch": 3
+      },
+      {
+        "id": "item_15_b1_n",
+        "kind": "B1",
+        "label": "N",
+        "batch": 3
+      },
+      {
+        "id": "item_16_c1_f",
+        "kind": "C1",
+        "label": "F",
+        "batch": 3
+      },
+      {
+        "id": "item_17_b2_f",
+        "kind": "B2",
+        "label": "F",
+        "batch": 3
+      },
+      {
+        "id": "item_18_b3_n",
+        "kind": "B3",
+        "label": "N",
+        "batch": 3
+      }
+    ]
+  ],
+  "placements": [
+    {
+      "item": {
+        "id": "item_02_b4_h",
+        "kind": "B4",
+        "label": "H",
+        "batch": 1
+      },
+      "batch": 1,
+      "x": 2,
+      "y": 2,
+      "z": 0,
+      "width": 95,
+      "depth": 160,
+      "height": 70,
+      "yaw": 1.5707963267948966,
+      "support": []
+    }
+  ],
+  "buffer_transfers": [],
+  "unplaced": [],
+  "supplied": 18,
+  "planned": 18,
+  "executed_transfers": 1,
+  "transfer_limit": 1,
+  "execution_error": null,
+  "settled_before_slide": 1,
+  "stable_after_slide": 1,
+  "tray_travel_mm": 99.718,
+  "packed_volume_pct": 5.91,
+  "batch_replay_sim_seconds": [
+    11.1
+  ],
+  "before_slide": {
+    "item_02_b4_h": {
+      "site": {
+        "x": 0.18949702975394705,
+        "y": 0.23700226487643178,
+        "z": 0.23499999999730126,
+        "yaw": 1.5708037698997952
+      },
+      "error_mm": [
+        -0.003,
+        0.002,
+        -0.0
+      ],
+      "tilt_deg": 0.0,
+      "yaw_error_deg": 0.0,
+      "inside": true,
+      "bottom_mm": 200.0,
+      "settled": true
+    }
+  },
+  "after_slide": {
+    "item_02_b4_h": {
+      "site": {
+        "x": 0.2873877017713487,
+        "y": 0.23700031156342857,
+        "z": 0.23500000011868863,
+        "yaw": 1.570860799202102
+      },
+      "error_mm": [
+        -1.831,
+        0.0,
+        0.0
+      ],
+      "tilt_deg": 0.0,
+      "yaw_error_deg": 0.004,
+      "inside": true,
+      "bottom_mm": 200.0,
+      "settled": true,
+      "tray_relative_motion_mm": 1.828
+    }
+  },
+  "measured_rule_violations_before_slide": {},
+  "measured_rule_violations_after_slide": {},
+  "success": true,
+  "robot": "Panda",
+  "planner": "MoveIt 2",
+  "executed_ros_trajectories": 7,
+  "moveit_trajectories": [
+    {
+      "kind": "ompl",
+      "controller": "/panda_arm_controller/follow_joint_trajectory",
+      "trajectory_points": 22,
+      "trajectory_seconds": 2.050118913
+    },
+    {
+      "kind": "cartesian",
+      "controller": "/panda_arm_controller/follow_joint_trajectory",
+      "trajectory_points": 12,
+      "trajectory_seconds": 1.027712145
+    },
+    {
+      "kind": "cartesian",
+      "controller": "/panda_arm_controller/follow_joint_trajectory",
+      "trajectory_points": 12,
+      "trajectory_seconds": 1.027611899
+    },
+    {
+      "kind": "cartesian",
+      "controller": "/panda_arm_controller/follow_joint_trajectory",
+      "trajectory_points": 27,
+      "trajectory_seconds": 2.562146073
+    },
+    {
+      "kind": "cartesian",
+      "controller": "/panda_arm_controller/follow_joint_trajectory",
+      "trajectory_points": 12,
+      "trajectory_seconds": 1.066650581
+    },
+    {
+      "kind": "cartesian",
+      "controller": "/panda_arm_controller/follow_joint_trajectory",
+      "trajectory_points": 12,
+      "trajectory_seconds": 1.066615551
+    },
+    {
+      "kind": "ompl",
+      "controller": "/panda_arm_controller/follow_joint_trajectory",
+      "trajectory_points": 21,
+      "trajectory_seconds": 1.924636239
+    }
+  ],
+  "gazebo_flange_errors": [
+    {
+      "phase": "approach_pick",
+      "position_error_mm": 1.085,
+      "yaw_error_deg": 0.145
+    },
+    {
+      "phase": "descend_pick",
+      "position_error_mm": 0.001,
+      "yaw_error_deg": 0.0
+    },
+    {
+      "phase": "lift_with_payload",
+      "position_error_mm": 0.001,
+      "yaw_error_deg": 0.0
+    },
+    {
+      "phase": "carry_above_destination",
+      "position_error_mm": 0.004,
+      "yaw_error_deg": 0.0
+    },
+    {
+      "phase": "descend_place",
+      "position_error_mm": 0.004,
+      "yaw_error_deg": 0.0
+    },
+    {
+      "phase": "retreat_after_release",
+      "position_error_mm": 0.004,
+      "yaw_error_deg": 0.0
+    }
+  ],
+  "gazebo_suction_grasps": [
+    {
+      "item": "item_02_b4_h",
+      "lift_mm": 166.03,
+      "release_gap_mm": 3.0,
+      "release_xy_error_mm": 0.0,
+      "release_z_error_mm": 0.0
+    }
+  ],
+  "tool_tip_offset_m": 0.145
+}

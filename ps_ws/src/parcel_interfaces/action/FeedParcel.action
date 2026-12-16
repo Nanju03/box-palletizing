@@ -1,0 +1,32 @@
+parcel_interfaces/RequestKey key
+parcel_interfaces/SlotRef slot
+parcel_interfaces/MotionPermit permit
+string<=32 supply_region_id
+---
+uint8 OUTCOME_UNKNOWN=0
+uint8 OUTCOME_PLACED=1
+uint8 OUTCOME_NO_SUPPLY=2
+uint8 OUTCOME_FAILED=3
+uint8 OUTCOME_CANCELED=4
+
+string<=32 object_id
+parcel_interfaces/SlotRef slot
+bool has_bottom
+parcel_interfaces/Observation bottom
+parcel_interfaces/BottomScan bottom_scan
+bool placed
+bool arm_clear
+uint8 outcome
+parcel_interfaces/Fault fault
+---
+uint8 PHASE_PICKED=1
+# Phase 2 is reserved (formerly TILT_STABLE).
+uint8 PHASE_BOTTOM_READ=3
+uint8 PHASE_PLACED=4
+uint8 PHASE_ARM_CLEAR=5
+uint8 PHASE_TRANSIT_SCAN=6
+
+string<=32 object_id
+uint8 phase
+uint32 window_seq
+builtin_interfaces/Time stamp

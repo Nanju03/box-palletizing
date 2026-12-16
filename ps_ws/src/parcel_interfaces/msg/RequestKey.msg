@@ -1,0 +1,5 @@
+uint16 schema_version 1
+unique_identifier_msgs/UUID run_id
+unique_identifier_msgs/UUID request_id
+unique_identifier_msgs/UUID producer_session_id
+builtin_interfaces/Time issued_at

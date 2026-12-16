@@ -1,0 +1,13 @@
+{
+  "id": "OBJ_001",
+  "type": "B1",
+  "height": 70,
+  "pose": {
+    "x": -142.9,
+    "y": 82.5,
+    "z": 85,
+    "yaw": 60
+  },
+  "location": "PLATE_1",
+  "label": "NORMAL"
+}
