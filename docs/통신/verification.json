@@ -1,8 +1,11 @@
 {
   "local_date": "2026-12-16",
-  "environment": "2 ROS 2 Humble containers, isolated Docker bridge",
+  "environment": "3 Ubuntu 22.04.5 / ROS 2 Humble processes on separate IPs on one laptop via isolated Docker bridge",
   "hardware": false,
   "command": "IMAGE=cobot-humble:local bash pc_link/test_lan.sh",
+  "native_peer_command": "python3 -B pc_link/test_humble.py",
+  "native_peer_docker_required": false,
+  "unit_tests_passed": 15,
   "forward": {
     "attempts": 1,
     "batch": "test-4",
@@ -45,6 +48,75 @@
     "sha256": "a7096b31d4c211c95c52d438bf7419fe472036bb9c0fdff9cd642f5f6b1ec4e4",
     "status": "stored"
   },
+  "panda_receipts": [
+    {
+      "attempts": 1,
+      "batch": "locked",
+      "count": 1,
+      "id": "OBJ_004",
+      "kind": "inspection",
+      "peer": "172.19.0.4",
+      "revision": 1,
+      "sha256": "6232e5ffad108f0f9e89cfbd747b49ac6ca5d517d60aeb0a91c99f22e3d671f2",
+      "status": "stored"
+    },
+    {
+      "attempts": 1,
+      "batch": "locked",
+      "count": 1,
+      "id": "OBJ_002",
+      "kind": "inspection",
+      "peer": "172.19.0.4",
+      "revision": 1,
+      "sha256": "a8f44ba4a217f9c2724c789a4cc1a7476ad30ed512937cc6d1e9e5536d7dcde0",
+      "status": "stored"
+    },
+    {
+      "attempts": 1,
+      "batch": "locked",
+      "count": 1,
+      "id": "OBJ_001",
+      "kind": "inspection",
+      "peer": "172.19.0.4",
+      "revision": 1,
+      "sha256": "15333bac0b0099f222f644172507ed1bddf8cc9181b7ad34edd2aef80630efeb",
+      "status": "stored"
+    },
+    {
+      "attempts": 1,
+      "batch": "locked",
+      "count": 1,
+      "id": "OBJ_003",
+      "kind": "inspection",
+      "peer": "172.19.0.4",
+      "revision": 1,
+      "sha256": "108dc6af45c6561e101b4a454971867c93c4b8f5e97e651655b0423cc3abdb77",
+      "status": "stored"
+    }
+  ],
+  "panda_restart": {
+    "attempts": 1,
+    "batch": "locked",
+    "count": 1,
+    "id": "OBJ_004",
+    "kind": "inspection",
+    "peer": "172.19.0.4",
+    "revision": 1,
+    "sha256": "6232e5ffad108f0f9e89cfbd747b49ac6ca5d517d60aeb0a91c99f22e3d671f2",
+    "status": "duplicate"
+  },
+  "panda_conflict": "FAIL: no commit confirmation: conflict",
+  "panda_correction": {
+    "attempts": 1,
+    "batch": "locked",
+    "count": 1,
+    "id": "OBJ_003",
+    "kind": "inspection",
+    "peer": "172.19.0.4",
+    "revision": 2,
+    "sha256": "6a312509848ba011c6fce418a95396779c2e95c24c34479ca65354a351a6c3fd",
+    "status": "stored"
+  },
   "supply": {
     "integrity_check": "ok",
     "deliveries": 1,
@@ -54,5 +126,10 @@
     "integrity_check": "ok",
     "deliveries": 2,
     "objects": 8
+  },
+  "panda": {
+    "integrity_check": "ok",
+    "inspection_results": 5,
+    "latest_results": 4
   }
 }

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Independent ROS 2 Humble processes on two isolated IPs, without any robot devices.
+# Developer-only test. Three isolated Ubuntu 22.04/Humble hosts, no robot devices.
 set -euo pipefail
 dir=$(cd -- "$(dirname -- "$0")" && pwd -P)
 image=${IMAGE:-cobot-humble:local}
@@ -10,7 +10,7 @@ if (( $# )); then
 else
     out=$(mktemp -d /tmp/parcel-lan.XXXXXXXX)
 fi
-mkdir "$out/supply" "$out/inspection"
+mkdir "$out/supply" "$out/inspection" "$out/panda"
 echo "Test storage: $out"
 net=$(docker network create --internal "parcel-link-$UID-$$")
 peers=()
@@ -19,7 +19,7 @@ cleanup_link_test() {
     docker network rm "$net" >/dev/null || true
 }
 trap cleanup_link_test EXIT
-for role in supply inspection; do
+for role in supply inspection panda; do
     ctr=$(docker run --detach --init --network "$net" --user "$(id -u):$(id -g)" \
         --env ROS_LOG_DIR=/tmp/roslogs --env HOME=/tmp --workdir /app \
         --mount "type=bind,source=$dir,target=/app,readonly" \
@@ -29,19 +29,25 @@ for role in supply inspection; do
 done
 a=${peers[0]}
 b=${peers[1]}
+c=${peers[2]}
 ip_a=$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' "$a")
 ip_b=$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' "$b")
-[[ -n $ip_a && -n $ip_b && $ip_a != "$ip_b" ]]
-echo "supply=$ip_a  inspection=$ip_b  image=$image"
+ip_c=$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' "$c")
+[[ -n $ip_a && -n $ip_b && -n $ip_c && $ip_a != "$ip_b" && $ip_b != "$ip_c" && $ip_a != "$ip_c" ]]
+echo "supply=$ip_a  inspection=$ip_b  panda=$ip_c  image=$image"
+docker exec "$c" bash -c 'source /etc/os-release && source /opt/ros/humble/setup.bash &&
+    echo "$PRETTY_NAME / ROS 2 $ROS_DISTRO" && [[ $VERSION_ID == 22.04 && $ROS_DISTRO == humble ]]'
 start_receiver() {
     local name=$1 local_ip=$2 other=$3 role=$4
     : >"$out/$role/receiver.log"
     docker exec -d "$name" bash -c '
         source /opt/ros/humble/setup.bash
         echo $$ >/tmp/receiver.pid
-        exec python3 -B parcel_link.py receive --db /data/inbox.sqlite3 \
+        opts=(--db /data/inbox.sqlite3)
+        if [[ $3 == panda ]]; then opts=(--panda --db /data/panda.sqlite3); fi
+        exec python3 -B parcel_link.py receive "${opts[@]}" \
             --local-ip "$1" --peer-ip "$2" >/data/receiver.log 2>&1
-    ' link "$local_ip" "$other"
+    ' link "$local_ip" "$other" "$role"
     for _ in {1..60}; do
         if grep -q '^READY ' "$out/$role/receiver.log"; then return; fi
         sleep .1
@@ -57,17 +63,23 @@ invoke_link() {
         exec python3 -B parcel_link.py "$@"
     ' link "$@"
 }
+stop_receiver() {
+    docker exec "$1" bash -c 'kill -INT "$(cat /tmp/receiver.pid)"'
+    for _ in {1..40}; do
+        if ! docker exec "$1" bash -c 'kill -0 "$(cat /tmp/receiver.pid)"' 2>/dev/null; then return; fi
+        sleep .1
+    done
+    echo "Receiver did not stop" >&2
+    exit 1
+}
 start_receiver "$a" "$ip_a" "$ip_b" supply
 start_receiver "$b" "$ip_b" "$ip_a" inspection
+start_receiver "$c" "$ip_c" "$ip_b" panda
 forward=(send --local-ip "$ip_a" --peer-ip "$ip_b" --batch test-4 --timeout 10)
 invoke_link "$a" "${forward[@]}" --replay supply_four.json | tee "$out/forward.json"
 grep -q '"status":"stored"' "$out/forward.json"
 # Remove the receiver process, make sure no success is reported, then reopen the same DB.
-docker exec "$b" bash -c 'kill -INT "$(cat /tmp/receiver.pid)"'
-for _ in {1..40}; do
-    if ! docker exec "$b" bash -c 'kill -0 "$(cat /tmp/receiver.pid)"' 2>/dev/null; then break; fi
-    sleep .1
-done
+stop_receiver "$b"
 if invoke_link "$a" send --local-ip "$ip_a" --peer-ip "$ip_b" --batch offline \
       --timeout 1 --replay supply_four.json >"$out/offline.log" 2>&1; then exit 1; fi
 grep -q 'no matching receipt' "$out/offline.log"
@@ -96,6 +108,18 @@ for _ in range(2):
     print(json.dumps(grid))
 PY
 invoke_link "$b" show --db /data/inbox.sqlite3 --batch test-4 >"$out/received.jsonl"
+panda_route=(forward --local-ip "$ip_b" --peer-ip "$ip_c" --db /data/inbox.sqlite3 --batch locked)
+invoke_link "$b" "${panda_route[@]}" --decision inspection_results.json | tee "$out/forward_panda.jsonl"
+stop_receiver "$c"
+start_receiver "$c" "$ip_c" "$ip_b" panda
+invoke_link "$b" "${panda_route[@]}" --id OBJ_004 --label F --plate 1 >"$out/panda_duplicate.json"
+if invoke_link "$b" "${panda_route[@]}" --id OBJ_004 --label H --plate 1 >"$out/panda_conflict.log" 2>&1; then exit 1; fi
+grep -q conflict "$out/panda_conflict.log"
+printf '%s\n' '{"id":"OBJ_003","status":"hold","label":null}' \
+    '{"id":"OBJ_003","status":"confirmed","label":"HEAVY","plate":1}' | \
+    invoke_link "$b" "${panda_route[@]}" --revision 2 --decision - >"$out/panda_corrected.json"
+invoke_link "$c" show --panda --db /data/panda.sqlite3 --batch locked >"$out/panda_latest.jsonl"
+for peer in "$a" "$b" "$c"; do stop_receiver "$peer"; done
 python3 -B - "$out" "$dir" <<'PY'
 import json, sqlite3, sys
 from pathlib import Path
@@ -121,5 +145,25 @@ for o,z in zip(forward['objects'],read(src/'supply_four.json')['zones']):
         assert o['observation'][key]==expected[key]
 assert json.loads(a.execute('SELECT data FROM objects').fetchone()[0])==read(src/'inspection_reply.json')
 assert b.execute('SELECT count(*) FROM deliveries').fetchone()==(2,)
-print('PASS four objects, replay, restart, timeout, duplicate, conflict, reverse, locked stream, SQLite')
+c = sqlite3.connect((out / 'panda/panda.sqlite3').as_uri()+'?mode=ro&immutable=1',uri=True)
+assert c.execute('PRAGMA integrity_check').fetchone()==('ok',)
+assert c.execute("SELECT count(*) FROM inspection_results").fetchone()==(5,)
+assert c.execute("SELECT count(*) FROM latest_results").fetchone()==(4,)
+assert read(out/'panda_duplicate.json')['status']=='duplicate'
+assert read(out/'panda_corrected.json')['status']=='stored'
+receipts = [json.loads(line) for line in (out/'forward_panda.jsonl').read_text().splitlines()]
+assert len(receipts)==4 and all(r['status']=='stored' for r in receipts)
+source = {o['id']:o for o in forward['objects']}
+expected = {row['id']:row['label'] for row in read(src/'inspection_results.json')}
+expected['OBJ_003'] = 'H'
+latest = [json.loads(line) for line in (out/'panda_latest.jsonl').read_text().splitlines()]
+assert len(latest)==4 and {msg['objects'][0]['id'] for msg in latest}==source.keys()
+for msg in latest:
+    obj, = msg['objects']
+    original = source[obj['id']]
+    assert msg['revision']==(2 if obj['id']=='OBJ_003' else 1)
+    assert obj['type']==original['type'] and obj['size_mm']==original['observation']['dims_mm']
+    assert obj['label_code']==expected[obj['id']] and obj['source']['kind']=='grid'
+    assert obj['source']['sha256']==read(out/'watch.jsonl')['sha256']
+print('PASS 3 IPs, four IDs with dimensions and labels, restart, timeout, duplicate, conflict, correction, SQLite')
 PY

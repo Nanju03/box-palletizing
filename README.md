@@ -3,19 +3,26 @@
 투입구 네 칸에서 물체를 구분하고, 검사와 적재 과정에서 같은 물체 ID를 추적하는 협동로봇설계 프로젝트입니다.
 이 저장소는 개발 폴더에서 선별한 공개 배포본입니다.
 
-**[README.md](pc_link/README.md)에서 양쪽 PC 설정과 시험 순서를 확인하세요.** 통신만 필요한 PC에서는 [parcel_link.zip](docs/통신/parcel_link.zip)을 내려받아 풀면 됩니다. 첫 시험은 기록된 물체 네 개와 가상 검사 결과 한 개를 사용합니다.
+**검사 PC와 Panda PC는 Ubuntu 22.04의 ROS 2 Humble에서 직접 실행합니다.** [parcel_link.zip](docs/통신/parcel_link.zip)을 풀고 [README.md](pc_link/README.md)에서 각 PC의 주소와 명령을 확인하세요. 팀원용 파일에는 Docker 실행기가 들어 있지 않습니다.
 
-## 지금 되는 일
+## 통신만 먼저 확인하기
 
-- ROS 2에서 두 IP 사이에 ID, 규격, 높이, 위치, 라벨과 관측값을 주고받습니다. 수신 PC는 한 배치 전체를 SQLite에 저장한 뒤 확인을 돌려줍니다.
-- 수신기를 재시작한 뒤 같은 정보를 다시 받아도 중복 저장하지 않습니다. 같은 배치·버전에 내용이 다르면 거절합니다.
-- 인식 화면에서 네 칸이 모두 확정될 때 상태를 전송할 수 있습니다. 데이터 통신은 장비 제어와 분리했습니다.
+`pc_link`가 보이는 폴더에서 실행합니다. 로컬 주소와 임시 DB를 사용하므로 다른 PC나 로봇이 필요 없습니다.
 
-2026-12-16 노트북에서 ROS 2 Humble 두 IP로 재생·모의 입력·회신·중복·충돌·응답 유실·복구를 검증했습니다. 현장 검사 PC의 유선 통신과 촬영, 실물 이송·적재 검증은 남아 있습니다. 신뢰하는 실습망에서 사용하세요.
+```bash
+source /opt/ros/humble/setup.bash
+python3 -B pc_link/test_humble.py
+```
 
-## 통신 시험 재현
+| 단계 | 동작 |
+|---|---|
+| NERO → 검사 PC | 공급 네 칸의 확정 ID와 규격·실측 치수를 한 묶음으로 저장 |
+| 검사 PC → Panda PC | 확정 라벨 N·H·F를 ID로 연결하고, 검사 완료 순서로 크기·라벨·판 번호를 한 건씩 전달 |
+| Panda PC | SQLite에 저장 후 확인 응답. `show --panda`로 ID별 최신 결과를 조회하고 정정 이력도 보존 |
 
-저장소 최상위에서 실행합니다. 첫 시험은 Python 3.10 이상만 필요합니다. 두 번째는 OpenCV, NumPy, SciPy, 세 번째는 Linux Docker 및 로컬 ROS 2 Humble 이미지가 필요합니다.
+2026-12-16 한 노트북에서 세 IP를 분리해 검사 순서 변경, 중복 재전송, 충돌, 수신기 재시작, 보류 건 제외와 정정 이력을 검증했습니다. [verification.json](docs/통신/verification.json)에 세 DB의 행 수와 무결성 결과가 있습니다. 실제 세 PC의 유선 통신, 카메라 판정과 로봇 동작은 현장 확인이 남았습니다. 인증과 암호화를 별도로 구현하지 않아 신뢰하는 실습망 전용입니다.
+
+## 개발자용 추가 검증
 
 ```bash
 python3 -B pc_link/test_parcel_link.py
@@ -23,9 +30,7 @@ python3 -B pc_link/test_grid_link.py
 IMAGE=cobot-humble:local bash pc_link/test_lan.sh
 ```
 
-`IMAGE`에는 `rclpy`, `std_msgs`, `rmw_fastrtps_cpp`가 설치된 Humble 이미지를 지정하세요. 격리 시험은 로봇·카메라를 연결하지 않고 임시 네트워크와 별도 수신 DB 두 개를 만듭니다.
-
-[verification.json](docs/통신/verification.json)에 실제 시험 응답, 두 수신 DB의 행 수와 무결성 검사 결과가 있습니다.
+첫 명령은 Python 3.10 이상의 단위 시험 15개입니다. 두 번째는 전체 저장소와 OpenCV·NumPy·SciPy를 사용하는 인식 연동 시험입니다. 마지막 명령만 개발 노트북에서 Docker로 세 PC를 모의합니다. 이때 `IMAGE`에는 `rclpy`, `std_msgs`, `rmw_fastrtps_cpp`가 있는 Ubuntu 22.04 / Humble 이미지를 지정합니다.
 
 ## 폴더와 자료
 

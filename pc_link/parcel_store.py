@@ -70,7 +70,7 @@ def observation(o):
         check(number(h) and h > 0, "invalid measured height")
 
 
-def validate(packet):
+def envelope(packet, kinds, limit=6):
     check(isinstance(packet, dict) and packet.keys() ==
           {"v", "from_ip", "to_ip", "batch", "revision", "kind", "objects"}, "invalid envelope")
     check(type(packet["v"]) is int and packet["v"] == 1, "incompatible protocol")
@@ -79,9 +79,14 @@ def validate(packet):
         check(isinstance(value, str) and ip(value) == value, "invalid IP")
     check(isinstance(packet["batch"], str) and ID.fullmatch(packet["batch"]), "invalid batch")
     check(type(packet["revision"]) is int and 1 <= packet["revision"] < 2**63, "invalid revision")
-    check(packet["kind"] in ("grid", "replay", "manual"), "invalid kind")
+    check(packet["kind"] in kinds, "invalid kind")
     rows = packet["objects"]
-    check(isinstance(rows, list) and 1 <= len(rows) <= 6, "expected 1 to 6 objects")
+    check(isinstance(rows, list) and 1 <= len(rows) <= limit, "invalid object count")
+    return rows
+
+
+def validate(packet):
+    rows = envelope(packet, ("grid", "replay", "manual"))
     ids, zones = set(), set()
     for row in rows:
         fields = {"id", "type", "height", "pose", "location", "label"}
@@ -129,13 +134,18 @@ def sha(text):
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
-def open_store(path):
+def connect_writable(path):
     path = Path(path).expanduser()
     path.parent.mkdir(parents=True, exist_ok=True)
     db = sqlite3.connect(path, timeout=2)
     db.execute("PRAGMA foreign_keys=ON")
     db.execute("PRAGMA journal_mode=WAL")
     db.execute("PRAGMA synchronous=FULL")
+    return db
+
+
+def open_store(path):
+    db = connect_writable(path)
     db.executescript("""
         CREATE TABLE IF NOT EXISTS deliveries(
             seq INTEGER PRIMARY KEY, from_ip TEXT NOT NULL, to_ip TEXT NOT NULL,
