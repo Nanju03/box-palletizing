@@ -40,6 +40,8 @@ install(PROGRAMS
   DESTINATION lib/${PROJECT_NAME}
 )
 install(DIRECTORY launch DESTINATION share/${PROJECT_NAME})
+install(FILES scripts/bench_tracker.py scripts/object_data.py scripts/inspection_flow.py
+  DESTINATION lib/${PROJECT_NAME})
 
 ament_export_dependencies(rosidl_default_runtime)
 ament_package()

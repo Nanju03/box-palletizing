@@ -20,6 +20,8 @@ DEFAULT_DB = Path.home() / "palletizing_data" / "inbox.sqlite3"
 
 def configure(local, peer, domain, profile):
     check(0 <= domain <= 101, "domain must be between 0 and 101")
+    peers = (peer,) if isinstance(peer, str) else tuple(peer)
+    check(peers and all(ip(p) == p for p in peers), "invalid peer addresses")
     with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as udp:
         udp.bind((local, 0))
     for key in ("ROS_DISCOVERY_SERVER", "ROS_STATIC_PEERS", "ROS_LOCALHOST_ONLY",
@@ -41,7 +43,7 @@ def configure(local, peer, domain, profile):
       <defaultUnicastLocatorList>{locator(local)}</defaultUnicastLocatorList>
       <builtin>
         <metatrafficUnicastLocatorList>{locator(local)}</metatrafficUnicastLocatorList>
-        <initialPeersList>{locator(peer)}</initialPeersList>
+        <initialPeersList>{''.join(locator(p) for p in peers)}</initialPeersList>
       </builtin>
       <userTransports><transport_id>parcel_udp</transport_id></userTransports>
       <useBuiltinTransports>false</useBuiltinTransports>
@@ -97,10 +99,10 @@ def receive(args, node, msg_type, qos, ros):
 
 
 class Sender:
-    def __init__(self, args, node, msg_type, qos, ros):
+    def __init__(self, args, node, msg_type, qos, ros, prefix=None):
         self.args, self.node, self.ros, self.msg_type = args, node, ros, msg_type
         self.digest = self.status = None
-        prefix = topic(args.local_ip, args.peer_ip, args.mode == "forward")
+        prefix = prefix or topic(args.local_ip, args.peer_ip, args.mode == "forward")
         self.pub = node.create_publisher(msg_type, prefix + "/snapshot", qos)
         node.create_subscription(msg_type, prefix + "/receipt", self.on_receipt, qos)
 
@@ -120,6 +122,16 @@ class Sender:
         packet = dict(v=1, from_ip=args.local_ip, to_ip=args.peer_ip, batch=args.batch,
                       revision=revision, kind=kind, objects=objects)
         text = validate_result(packet) if kind == "inspection" else validate(packet)
+        attempts = self.exchange(text)
+        receipt = dict(status=self.status, sha256=self.digest, batch=args.batch,
+                       revision=revision, kind=kind, count=len(objects), attempts=attempts,
+                       peer=args.peer_ip)
+        if kind == "inspection":
+            receipt["id"] = objects[0]["id"]
+        print(encode(receipt), flush=True)
+
+    def exchange(self, text):
+        args = self.args
         self.digest, self.status = sha(text), None
         message = self.msg_type(data=text)
         started = time.monotonic()
@@ -129,19 +141,14 @@ class Sender:
         while self.ros.ok() and not self.status:
             now = time.monotonic()
             if now >= deadline:
-                raise TimeoutError(f"no matching receipt for {args.batch}/{revision} (delivery unknown)")
+                raise TimeoutError(f"no matching receipt for {args.batch} (delivery unknown)")
             if now >= next_try:
                 self.pub.publish(message)
                 next_try = now + 0.5
                 attempts += 1
             self.ros.spin_once(self.node, timeout_sec=min(0.1, deadline-now))
         check(self.status in ("stored", "duplicate"), f"no commit confirmation: {self.status}")
-        receipt = dict(status=self.status, sha256=self.digest, batch=args.batch,
-                       revision=revision, kind=kind, count=len(objects), attempts=attempts,
-                       peer=args.peer_ip)
-        if kind == "inspection":
-            receipt["id"] = objects[0]["id"]
-        print(encode(receipt), flush=True)
+        return attempts
 
 
 def decisions(args):
@@ -200,7 +207,7 @@ def publish(args, sender):
         sender.send("replay" if replay else "grid", snapshot(data, replay), args.revision)
 
 
-def parse():
+def parse(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="mode", required=True)
     for name in ("receive", "send", "watch", "forward", "show"):
@@ -234,7 +241,7 @@ def parse():
             group.add_argument("--file", help="one ObjectData JSON object or list, '-' for stdin")
             group.add_argument("--grid", help="one frozen supply_grid JSON")
             group.add_argument("--replay", help="recorded four-zone JSON, marked replay")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if hasattr(args, "db") and args.db is None:
         args.db = DEFAULT_DB.with_name("panda.sqlite3") if getattr(args, "panda", False) else DEFAULT_DB
     if args.mode == "show" and args.all_revisions and not args.panda:
@@ -249,8 +256,8 @@ def parse():
     return args
 
 
-def main():
-    args = parse()
+def main(argv=None):
+    args = parse(argv)
     if args.mode == "show":
         rows = (read_results(args.db, args.batch, args.all_revisions) if args.panda
                 else history(args.db, args.batch))

@@ -1,9 +1,26 @@
 # 상자 적재 · NERO, 회전 검사대, Panda
 
-투입구 네 칸에서 물체를 구분하고, 검사와 적재 과정에서 같은 물체 ID를 추적하는 협동로봇설계 프로젝트입니다.
-이 저장소는 개발 폴더에서 선별한 공개 배포본입니다.
+세 PC가 같은 물체 ID로 공급·검사·반출 결과를 주고받습니다. **각자 아래 표에서 자기 PC의 안내를 여세요.**
 
-**검사 PC와 Panda PC는 Ubuntu 22.04의 ROS 2 Humble에서 직접 실행합니다.** [parcel_link.zip](docs/통신/parcel_link.zip)을 풀고 [README.md](pc_link/README.md)에서 각 PC의 주소와 명령을 확인하세요. 팀원용 파일에는 Docker 실행기가 들어 있지 않습니다.
+| 담당 | 예시 유선 주소 | 설정·실행 안내 | 전달하는 데이터 |
+|---|---|---|---|
+| NERO 노트북 | 192.168.10.11 | [nero_pc.md](docs/통신/nero_pc.md) | 검사 PC에 네 물체의 ID·치수와 놓기 보고를 전달하고 두 PC의 결과를 받습니다. |
+| 검사 PC | 192.168.10.12 | [inspection_pc.md](docs/통신/inspection_pc.md) | NERO에 인수·회전 완료를, Panda에 ID·치수·라벨과 회전 결과를 보냅니다. |
+| Panda PC | 192.168.10.13 | [panda_pc.md](docs/통신/panda_pc.md) | NERO와 검사 PC에 집기·퇴피·목적지 놓기 결과를 보냅니다. |
+
+## 팀 실습 시작
+
+1. **세 PC 공통**으로 [parcel_link.zip](https://github.com/gamsaon/box-palletizing/raw/refs/heads/main/docs/통신/parcel_link.zip)을 풉니다. Ubuntu 22.04와 ROS 2 Humble에서는 Docker나 빌드 없이 실행합니다. [stations.json](pc_link/stations.json)의 IP를 실제 유선망에 맞춰 세 PC에 똑같이 설정합니다.
+2. 각자 `check`를 실행하고 `listen`이 `READY`를 표시하면 창을 유지합니다. 첫 시험은 배치 `demo-101`로 NERO의 `replay` → 검사의 `forward` → Panda의 `show` 순서입니다. 검사와 Panda가 `report`를 보내면 NERO의 `history`에 도착합니다.
+3. **검사 PC에서 USB까지 연결할 때** [turntable_bridge.zip](https://github.com/gamsaon/box-palletizing/raw/refs/heads/main/docs/통신/turntable_bridge.zip)을 한 번 빌드합니다. [turntable.md](docs/통신/turntable.md)에서 읽기 전용 조회부터 진행합니다. 제공된 펌웨어 소스의 기본 모드는 BENCH입니다. 실제 업로드 모드는 보드에서 확인합니다.
+
+| 도메인 | 역할 |
+|---|---|
+| 49 | PC 간 물체·판정과 완료 보고. [station.py](pc_link/station.py)에서 저장과 응답을 처리합니다. |
+| 32 | 검사 PC 내부 pySerial과 ROS 2. [inspection_flow.py](ps_ws/src/parcel_interfaces/scripts/inspection_flow.py)에서 입력에 따라 조건을 검사합니다. 검사의 `relay`가 완료 보고만 49로 보냅니다. |
+| 97 | [process_signals.md](docs/통신/process_signals.md)의 74단계 모의시험입니다. 실제 장치를 사용하지 않습니다. |
+
+2026-12-16에 격리된 세 IP에서 물체 4건의 송수신과 보고 재전송을 확인했습니다. 가상 펌웨어 시험에서는 도메인 32의 결과 7건이 NERO에, 3건이 Panda에 저장됐습니다. `stored`는 수신 PC의 저장 확인입니다. 네트워크 보고가 모터를 구동하지 않습니다. 실제 세 PC의 유선망, 현장 카메라·로봇 연동과 마지막 빈 투입판 회전은 확인이 남았습니다.
 
 ## 통신만 먼저 확인하기
 
@@ -26,11 +43,13 @@ python3 -B pc_link/test_humble.py
 
 ```bash
 python3 -B pc_link/test_parcel_link.py
+python3 -B pc_link/test_station.py
+python3 -B pc_link/test_process_signals.py
 python3 -B pc_link/test_grid_link.py
 IMAGE=cobot-humble:local bash pc_link/test_lan.sh
 ```
 
-첫 명령은 Python 3.10 이상의 단위 시험 15개입니다. 두 번째는 전체 저장소와 OpenCV·NumPy·SciPy를 사용하는 인식 연동 시험입니다. 마지막 명령만 개발 노트북에서 Docker로 세 PC를 모의합니다. 이때 `IMAGE`에는 `rclpy`, `std_msgs`, `rmw_fastrtps_cpp`가 있는 Ubuntu 22.04 / Humble 이미지를 지정합니다.
+앞의 두 명령은 물체와 완료 보고 단위 시험입니다. 공정 순서와 인식 연동 시험은 전체 저장소와 OpenCV·NumPy·SciPy를 사용합니다. 마지막 명령만 개발 노트북에서 Docker로 세 PC를 모의합니다. 이때 `IMAGE`에는 `rclpy`, `std_msgs`, `rmw_fastrtps_cpp`가 있는 Ubuntu 22.04 / Humble 이미지를 지정합니다.
 
 ## 폴더와 자료
 

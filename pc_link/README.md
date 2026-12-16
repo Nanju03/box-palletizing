@@ -1,12 +1,28 @@
-# NERO → 검사 PC → Panda PC
+# 세 PC 통신 · NERO, 검사, Panda
 
-**Ubuntu 22.04에 ROS 2 Humble이 설치된 검사 PC와 Panda PC에서는 Docker, 빌드, 추가 ROS 패키지 생성이 필요 없습니다.** 두 PC 모두 같은 버전의 [parcel_link.zip](https://github.com/gamsaon/box-palletizing/raw/refs/heads/main/docs/통신/parcel_link.zip)을 풉니다. 카메라나 로봇을 켜지 않고 시험할 수 있습니다.
+처음 연결할 때는 담당 PC의 안내서 한 장만 열면 됩니다. **[parcel_link.zip](https://github.com/gamsaon/box-palletizing/raw/refs/heads/main/docs/통신/parcel_link.zip)** 안에는 `pc_link`와 `docs/통신`이 있습니다. 기존 시험에 사용한 ZIP은 세 PC에서 모두 새 버전으로 맞춥니다.
 
-| PC | 예시 유선 IPv4 | 하는 일 |
-|---|---|---|
-| NERO 노트북 | 192.168.10.11 | 공급한 물체의 ID·규격·측정값 전송 |
-| 검사 PC | 192.168.10.12 | 네 물체를 저장하고, 검사가 끝난 순서로 ID별 치수와 확정 라벨 전송 |
-| Panda PC | 192.168.10.13 | 한 건씩 수신·저장하고 검사 PC에 저장 확인 응답 |
+| PC | 예시 유선 IPv4 | 실행 안내 | 주고받는 내용 |
+|---|---|---|---|
+| NERO | 192.168.10.11 | [nero_pc.md](https://github.com/gamsaon/box-palletizing/blob/main/docs/통신/nero_pc.md) | 공급 네 칸 송신, 검사·반출 결과 수신 |
+| 검사 | 192.168.10.12 | [inspection_pc.md](https://github.com/gamsaon/box-palletizing/blob/main/docs/통신/inspection_pc.md) | NERO 물체 수신, Panda에 치수와 라벨 전달, 검사대 완료 보고 |
+| Panda | 192.168.10.13 | [panda_pc.md](https://github.com/gamsaon/box-palletizing/blob/main/docs/통신/panda_pc.md) | 분류 결과 수신, 양쪽에 반출·적재 결과 송신 |
+
+**처음 시험하는 순서**는 세 PC의 `check`와 `listen` → NERO의 `replay` → 검사의 `forward` → Panda의 `show`입니다. NERO에서 회전과 적재를 확인하려면 검사·Panda가 `report`를 보내고 NERO에서 `history`를 조회합니다. 세 PC 모두 같은 배치명을 사용합니다. Ubuntu 22.04·ROS 2 Humble 통신은 Python으로 직접 실행합니다. 검사 PC에서 USB를 사용할 때만 별도 [turntable_bridge.zip](https://github.com/gamsaon/box-palletizing/raw/refs/heads/main/docs/통신/turntable_bridge.zip)을 빌드합니다.
+
+### PC 간 보고 규격
+
+`station.py`는 `stations.json`에서 3개 IP와 도메인을 읽습니다. `listen` 한 개가 자기 PC의 물체 채널과 완료 보고를 받습니다. 수신 창을 켜 둔 채 두 번째 창에서 송신합니다.
+
+- `report --batch demo-101`은 한 줄에 JSON 하나를 읽습니다. 기본값은 시험입니다. 실제 확인이 끝난 신호에만 `--live`를 사용합니다. `--to nero`는 허용된 수신처 중 NERO에만 보냅니다.
+- 모든 보고는 `event`, `session`, `index_seq`를 가집니다. 회전은 `station`과 `request_id`를 더합니다. 물체 보고에는 `object_id`와 `plate`를 더합니다. `LABEL_CONFIRMED`에는 `label`을, `PANDA_PLACED`에는 `destination`을 더합니다. 각 PC 안내서에 복사할 수 있는 예제가 있습니다.
+- IP 사이의 토픽은 예를 들어 `/parcel/report_v1/from_192_168_10_12/to_192_168_10_11/snapshot`과 같은 경로의 `receipt`입니다. 메시지 형식은 `std_msgs/msg/String` 안의 JSON이며 도메인은 49입니다. 수신기는 `$HOME/palletizing_data/reports.sqlite3`에 저장한 후 해시를 포함한 응답을 보냅니다.
+- 동일 경로·시험 구분·배치·보드 세션·회차·신호에서 동일 내용은 중복, 다른 내용은 충돌입니다. 작은 받침의 자전은 같은 회차에 여러 번 가능하므로 요청 번호로도 구분합니다. 이력은 수신 순으로 보관합니다. 수신 자체가 실물 순서 검증이나 동작 허가를 의미하지 않습니다.
+- 검사 PC의 `relay`는 보드의 확인된 이벤트를 PC 간 보고로 전달합니다. Panda에 ID·치수·라벨을 저장할 때에는 별도로 `forward`를 실행합니다.
+
+### 기존 개별 IP 명령을 쓰는 경우
+
+아래 1~7절은 `parcel_link.py`로 물체와 판정 데이터만 다루는 방법입니다. `station.py listen`을 실행했다면 같은 주소의 `receive`를 추가로 띄우지 않습니다. 기존 명령은 `--local-ip` 및 `--peer-ip`를 직접 받습니다.
 
 `stored`는 수신 PC의 SQLite 저장이 끝났다는 뜻입니다. 실제 촬영, 판 인수, 팔 퇴피와 로봇 동작은 별도입니다. 이 프로그램은 제어 명령을 보내지 않습니다.
 
@@ -73,7 +89,7 @@ python3 -B pc_link/parcel_link.py forward \
 python3 -B pc_link/parcel_link.py show --panda --batch demo-001
 ```
 
-첫 시험에서 예상하는 값입니다. 분류 결과와 판 번호는 시험을 위해 지정했습니다. 검사판 세 개가 순서대로 재사용되는 예시입니다.
+첫 시험에서 예상하는 값입니다. 분류 결과와 판 번호는 시험을 위해 지정했습니다. 홈 기준으로 물리 판은 1 → 3 → 2 → 1 순으로 투입에 사용합니다.
 
 | ID | 규격 | 공급 실측 치수 (mm) | 라벨 |
 |---|---|---|---|
@@ -202,4 +218,4 @@ python3 -B pc_link/parcel_link.py send --local-ip 192.168.10.12 --peer-ip 192.16
 
 실제 검사 PC·Panda PC 사이의 유선망, 실시간 카메라 판정과 실물 동작은 현장 확인이 남았습니다. 예제 파일은 실제 라벨 인식 결과와 구분하세요.
 
-개발자용 전체 저장소에는 한 노트북에서 세 IP를 가상으로 구성하는 `test_lan.sh`와 NERO 노트북의 Humble 환경을 위한 `run_humble.sh`도 있습니다. NERO 노트북에서만 필요할 경우 위 명령의 `python3 -B pc_link/parcel_link.py` 부분을 `bash pc_link/run_humble.sh`로 바꿉니다. 검사 PC·Panda PC에는 ZIP만 전달하세요.
+개발자용 전체 저장소에는 한 노트북에서 세 IP를 가상으로 구성하는 `test_lan.sh`와 NERO 노트북의 Humble 환경을 위한 `run_humble.sh`도 있습니다. NERO 노트북에서만 필요할 경우 위 명령의 `python3 -B pc_link/parcel_link.py` 부분을 `bash pc_link/run_humble.sh`로 바꿉니다. 검사 PC·Panda PC의 일반 통신은 네트워크 ZIP에서 직접 실행합니다.

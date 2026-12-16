@@ -1,5 +1,6 @@
-# Query STATUS first. Use the returned session and next_id for one HOME or INDEX.
-# HOME needs arm_clear. INDEX needs arm_clear and parcel_placed.
+# STATUS and WHERE are queries. STOP invalidates the current position.
+# For HOME, INDEX or SPIN use session + next_id from STATUS. Confirm both arms clear.
+# INDEX also requires parcel_placed. SPIN confirms pulses only, not optical inspection.
 string command
 string session
 uint32 request_id

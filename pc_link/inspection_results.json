@@ -1,6 +1,6 @@
 [
   {"id":"OBJ_004","status":"confirmed","label":"F","plate":1},
-  {"id":"OBJ_002","status":"confirmed","label":"H","plate":2},
-  {"id":"OBJ_001","status":"confirmed","label":"N","plate":3},
+  {"id":"OBJ_002","status":"confirmed","label":"H","plate":3},
+  {"id":"OBJ_001","status":"confirmed","label":"N","plate":2},
   {"id":"OBJ_003","status":"confirmed","label":"N","plate":1}
 ]

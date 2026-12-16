@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """ROS 2 Humble bridge for the RexBOT inspection bench's ASCII USB protocol."""
 
+import json
 import time
 import uuid
 from dataclasses import dataclass
@@ -12,6 +13,10 @@ from rclpy.callback_groups import ReentrantCallbackGroup
 from rclpy.clock import Clock, ClockType
 from rclpy.node import Node
 from rclpy.task import Future
+from std_msgs.msg import String
+
+from bench_tracker import INSPECTION_ORDER
+from inspection_flow import InspectionFlow
 
 
 MAX_ID = 2**32 - 1
@@ -57,7 +62,9 @@ class Motion:
     sequence: int
     future: Future
     deadline: float
+    ack: bool = False
     done: bool = False
+    checking_at: bool = False
 
 
 class Turntable(Node):
@@ -69,6 +76,16 @@ class Turntable(Node):
         self.timeout = float(self.declare_parameter('motion_timeout', 35.0).value)
         if not 0.5 <= self.timeout <= 180.0:
             raise ValueError('motion_timeout must be between 0.5 and 180 seconds')
+        self.read_only = self.declare_parameter('read_only', False).value
+        self.flow = InspectionFlow()
+        self.state_pub = self.create_publisher(String, '/inspection/state', 10)
+        self.event_pub = self.create_publisher(String, '/inspection/events', 32)
+        for source, topic in [('nero', '/nero/object_data'), ('vision', '/inspection/observation'),
+                              ('panda', '/inspection/pick_confirmed')]:
+            self.create_subscription(String, topic,
+                                     self.receiver(source), 10)
+        self.where_waiter = None
+        self.where_deadline = 0.0
         self.port = None
         self.buffer = bytearray()
         self.retry_at = 0.0
@@ -83,24 +100,97 @@ class Turntable(Node):
         self.create_timer(0.02, self.tick, clock=Clock(clock_type=ClockType.STEADY_TIME))
         self.get_logger().info(f'Opening {self.path} at 115200 8N1; waiting for STATUS')
 
+    def fresh(self):
+        return self.status is not None and time.monotonic() - self.seen < 1.5
+
+    def confirmed(self):
+        s = self.status
+        return (self.fresh() and self.homed and self.motion is None and self.stop_waiter is None
+                and s.state == 'READY' and s.detected and not s.repeat and s.fault == '-'
+                and s.station in (0, 1, 2)
+                and (s.mode == 'BENCH' or self.flow.tracker.stopped))
+
+    def publish(self, event=None, **detail):
+        s = self.status
+        valid = self.confirmed()
+        data = self.flow.tracker.snapshot()
+        if not valid:
+            data.update(stopped=False, station=None, index_seq=None, plate_at_entry=None,
+                        plate_at_inspection=None, plate_at_exit=None, can_plan=False,
+                        handoff_issues=['UNVERIFIED_STOP'])
+        elif s.mode == 'BENCH':
+            # Display the mechanical map only. BENCH has no numbered transactions.
+            data.update(stopped=True, station=s.station, index_seq=s.sequence,
+                        plate_at_entry=INSPECTION_ORDER[(s.station + 1) % 3],
+                        plate_at_inspection=INSPECTION_ORDER[s.station],
+                        plate_at_exit=INSPECTION_ORDER[(s.station - 1) % 3],
+                        last_id=None, can_plan=False, handoff_issues=['BENCH_MODE'])
+        data.update(session=self.session, mode=s.mode if s else None,
+                    board_station=s.station if s else None,
+                    board_index_seq=s.sequence if s else None,
+                    state=s.state if s else 'UNKNOWN', fresh=self.fresh(),
+                    detected=s.detected if s else None, fault=s.fault if s else None,
+                    repeat=s.repeat if s else None, read_only=self.read_only,
+                    next_id=self.last_id + 1 if self.last_id < MAX_ID else 0,
+                    pending=self.motion.command if self.motion else None,
+                    load_accepted=valid and self.flow.loaded,
+                    label_confirmed=valid and self.flow.scanned)
+        self.state_pub.publish(String(data=json.dumps(data, allow_nan=False)))
+        if event:
+            data.update(event=event, **detail)
+            self.event_pub.publish(String(data=json.dumps(data, allow_nan=False)))
+
+    def receiver(self, source):
+        # Data callbacks have no path to the serial writer.
+        def on_data(msg):
+            try:
+                if not self.confirmed() or self.status.mode != 'ROBOT':
+                    raise ValueError('A verified ROBOT stop is required')
+                event, object_id = self.flow.accept(source, msg.data, self.session)
+                self.publish(event, source=source, object_id=object_id)
+            except (ValueError, TypeError, RecursionError) as err:
+                self.publish('REJECT', source=source, reason=str(err))
+        return on_data
+
+    def invalidate(self):
+        self.homed = False
+        self.cached = None
+        self.flow.invalidate()
+
     def reset_session(self, reason):
         self.session = uuid.uuid4().hex
         self.status = None
         self.seen = 0.0
         self.last_id = 0
-        self.homed = False
+        self.invalidate()
+        self.flow.tracker.last_id = 0
+        self.flow.tracker.robot_mode = False
         self.complete(False, reason)
         self.finish_stop(False, reason)
+        self.finish_where(False, reason)
         self.cached = None
+        self.publish('SESSION_RESET', reason=reason)
 
     def complete(self, ok, message):
         motion, self.motion = self.motion, None
         if motion is None:
             return
-        self.homed = ok
+        if ok:
+            self.homed = True
+            event = ('SPIN_PULSES_DONE' if motion.command == 'SPIN'
+                     else motion.command + '_DONE')
+        else:
+            self.invalidate()
+            event = 'HOLD'
         result = self.response(ok, message)
         self.cached = (motion.number, motion.command, result)
+        self.publish(event, request_id=motion.number, command=motion.command, reason=message)
         motion.future.set_result(result)
+
+    def finish_where(self, ok, message):
+        future, self.where_waiter = self.where_waiter, None
+        if future is not None:
+            future.set_result(self.response(ok, message))
 
     def finish_stop(self, ok, message):
         future, self.stop_waiter = self.stop_waiter, None
@@ -116,7 +206,9 @@ class Turntable(Node):
             next_id=self.last_id + 1 if self.last_id < MAX_ID else 0)
 
     def send(self, line):
-        self.port.write((line + '\n').encode('ascii'))
+        frame = (line + '\n').encode('ascii')
+        if self.port.write(frame) != len(frame):
+            raise serial.SerialException('Partial write')
 
     def disconnected(self, reason):
         if self.port is not None:
@@ -139,9 +231,15 @@ class Turntable(Node):
             self.buffer.extend(self.port.read(min(self.port.in_waiting, 2048)))
             while b'\n' in self.buffer:
                 line, _, self.buffer = self.buffer.partition(b'\n')
+                if len(line) > 256:
+                    raise ValueError('oversized serial frame')
                 self.receive(line.rstrip(b'\r').decode('ascii').split(','), now)
             if len(self.buffer) > 256:
                 raise ValueError('oversized serial frame')
+            if self.status is not None and not self.fresh():
+                self.reset_session('STATUS expired; inspect board and re-home')
+            if self.where_waiter is not None and now >= self.where_deadline:
+                self.finish_where(False, 'WHERE response timed out')
             if self.motion and now >= self.motion.deadline:
                 self.complete(False, 'Motion timed out; inspect STATUS and re-home')
             if self.stop_waiter is not None and now >= self.stop_deadline:
@@ -152,6 +250,52 @@ class Turntable(Node):
         except (OSError, ValueError, serial.SerialException) as error:
             self.disconnected(f'Serial link reset: {error}')
 
+    def receive_status(self, fields, now):
+        s = Status.parse(fields)
+        prev = self.status
+        if prev and (s.mode != prev.mode or s.mode == 'ROBOT' and s.last_id < prev.last_id):
+            self.reset_session('Board session changed; re-home')
+        self.status, self.seen = s, now
+        if s.mode == 'ROBOT':
+            self.last_id = max(self.last_id, s.last_id)
+            self.flow.tracker.on_board(','.join(fields))
+        m = self.motion
+        if m and m.done:
+            good = (s.state == 'READY' and s.detected and s.fault == '-' and
+                    not s.repeat and (s.station, s.sequence) == (m.station, m.sequence) and
+                    (s.mode == 'BENCH' or s.last_id == m.number and self.flow.tracker.stopped))
+            if not good:
+                self.complete(False, 'DONE and STATUS disagree; inspect and re-home')
+            elif not m.checking_at:
+                m.checking_at = True
+                self.send('WHERE')
+        elif m and (s.repeat or s.state == 'FAULT' and (m.ack or m.command != 'HOME')):
+            self.complete(False, 'Fault or repeat operation')
+        elif not m and self.homed and (not self.confirmed() or
+                (prev.station, prev.sequence) != (s.station, s.sequence)):
+            self.invalidate()
+            self.publish('HOLD', reason='Unexpected board state or CH1')
+        self.publish()
+
+    def receive_at(self, fields):
+        if len(fields) != 2 or fields[1] not in ('1', '2', '3', 'UNKNOWN'):
+            raise ValueError('Bad AT reply')
+        m = self.motion
+        if m and m.checking_at:
+            if fields[1] != INSPECTION_ORDER[m.station][-1] or not self.fresh():
+                self.complete(False, 'WHERE mismatch; inspect physical tray order')
+            else:
+                note = ('Pulse output complete; verify tray separately' if m.command == 'SPIN'
+                        else 'DONE, STATUS, CH1 and WHERE verified')
+                self.complete(True, note)
+        elif self.where_waiter is not None:
+            if self.confirmed() and fields[1] != INSPECTION_ORDER[self.status.station][-1]:
+                self.invalidate()
+                self.finish_where(False, 'Plate mismatch; re-home')
+                self.publish('HOLD', reason='WHERE mismatch')
+            else:
+                self.finish_where(True, ','.join(fields))
+
     def receive(self, fields, now):
         kind = fields[0]
         if kind == 'BOOT':
@@ -159,95 +303,114 @@ class Turntable(Node):
             self.probe_at = 0.0
             return
         if kind == 'STATUS':
-            status = Status.parse(fields)
-            if self.status and (status.mode != self.status.mode or
-                    status.mode == 'ROBOT' and status.last_id < self.status.last_id):
-                self.reset_session('Board session changed; re-home')
-            self.status, self.seen = status, now
-            if status.mode == 'ROBOT':
-                self.last_id = max(self.last_id, status.last_id)
-            if status.state in ('FAULT', 'UNHOMED') or status.repeat:
-                self.homed = False
-            if self.motion and self.motion.done:
-                m = self.motion
-                good = (status.state == 'READY' and status.detected and status.fault == '-' and
-                        not status.repeat and (status.station, status.sequence) ==
-                        (m.station, m.sequence) and
-                        (status.mode == 'BENCH' or status.last_id == m.number))
-                self.complete(good, 'DONE and sensor position verified' if good
-                              else 'DONE and STATUS disagree; inspect and re-home')
+            self.receive_status(fields, now)
+            return
+        if kind == 'AT':
+            self.receive_at(fields)
             return
         if kind == 'STOPPED' and len(fields) == 4 and fields[1:3] == ['REHOME', '-1']:
             self.complete(False, 'Motion stopped; re-home')
-            self.homed = False
+            self.invalidate()
             self.status = None
-            self.cached = None
             self.probe_at = 0.0
-            self.finish_stop(True, 'STOPPED; re-home before INDEX')
+            self.finish_stop(True, 'STOPPED; re-home before motion')
+            self.publish('STOPPED')
             return
         m = self.motion
+        if kind == 'FAULT' and not m:
+            self.invalidate()
+            self.publish('HOLD', reason=','.join(fields))
+            return
         if m is None or kind not in ('ACK', 'DONE', 'ERR', 'FAULT'):
             return
-        fields = fields[1:]
-        if self.status and self.status.mode == 'ROBOT':
-            if not fields or fields[0] != str(m.number):
-                return
-            fields = fields[1:]
-        if kind in ('ERR', 'FAULT') and fields:
-            self.complete(False, ','.join([kind, *fields]))
+        robot = self.status.mode == 'ROBOT'
+        args = fields[1:]
+        if robot:
+            if not args or (args[0] != str(m.number)
+                            and not (kind in ('ERR', 'FAULT') and args[0] == '0')):
+                return  # Unrelated or delayed request.
+            args = args[1:]
+        if kind in ('ERR', 'FAULT'):
+            self.complete(False, ','.join(fields))
             self.probe_at = 0.0
-        elif kind == 'DONE' and len(fields) == 3 and fields[0] == m.command:
-            if (int(fields[1]), int(fields[2])) != (m.station, m.sequence):
-                self.complete(False, 'Unexpected DONE position; inspect and re-home')
-            else:
+        elif kind == 'ACK' and robot:
+            if args != [m.command]:
+                self.complete(False, 'Wrong ACK command')
+            elif not m.ack:
+                self.flow.tracker.on_board(','.join(fields))
+                m.ack = True
+                self.publish(m.command + '_ACK', request_id=m.number, command=m.command)
+        elif kind == 'DONE':
+            detail = (f'SPIN{INSPECTION_ORDER[m.station][-1]}_PULSES'
+                      if m.command == 'SPIN' else m.command)
+            if robot and not m.ack:
+                self.complete(False, 'Missing matching ACK; re-home')
+            elif args != [detail, str(m.station), str(m.sequence)]:
+                self.complete(False, 'Unexpected DONE command or position; re-home')
+            elif not m.done:
+                if robot:
+                    self.flow.tracker.on_board(','.join(fields))
                 m.done = True
-                self.probe_at = 0.0
+                self.probe_at = 0.0  # Require a new STATUS and then a WHERE after DONE.
 
     async def command(self, req, _response):
         verb = req.command.strip().upper()
         now = time.monotonic()
-        fresh = self.status is not None and now - self.seen < 1.5
         if verb == 'STATUS':
+            fresh = self.fresh()
             return self.response(fresh, 'STATUS' if fresh else 'Waiting for fresh STATUS')
         if self.port is None:
             return self.response(False, 'Serial port unavailable')
-        if verb not in ('HOME', 'INDEX', 'STOP'):
-            return self.response(False, 'Expected STATUS, HOME, INDEX or STOP')
+        if verb not in ('HOME', 'INDEX', 'SPIN', 'STOP', 'WHERE'):
+            return self.response(False, 'Expected STATUS, WHERE, HOME, INDEX, SPIN or STOP')
         if self.stop_waiter is not None:
             return self.response(False, 'STOP pending')
+        if self.read_only and verb != 'WHERE':
+            return self.response(False, 'Read-only connection')
         if verb == 'STOP':
             future = self.stop_waiter = Future()
             self.stop_deadline = now + 2.0
             self.complete(False, 'STOP requested; re-home')
-            self.homed = False
-            self.cached = None
+            self.finish_where(False, 'STOP requested')
+            self.invalidate()
             wire = 'STOP'
+        elif self.motion is not None or self.where_waiter is not None:
+            return self.response(False, 'Motion or WHERE pending')
+        elif verb == 'WHERE':
+            future = self.where_waiter = Future()
+            self.where_deadline = now + 2.0
+            wire = 'WHERE'
         else:
-            if not fresh or req.session != self.session:
+            if not self.fresh() or req.session != self.session:
                 return self.response(False, 'Read STATUS for the current session')
-            if self.motion is not None:
-                return self.response(False, 'Motion pending')
             if self.cached and (req.request_id, verb) == self.cached[:2]:
                 return self.cached[2]
             if not req.request_id or req.request_id != self.last_id + 1:
                 return self.response(False, 'Use next_id from STATUS')
             if not req.arm_clear or (verb == 'INDEX' and not req.parcel_placed):
-                return self.response(False, 'Confirm arm clearance and, for INDEX, parcel release')
+                return self.response(False, 'Confirm both arm clearances and parcel release for INDEX')
             status = self.status
             if status.repeat or status.state not in ('READY', 'UNHOMED', 'FAULT'):
                 return self.response(False, 'Board is busy')
             station, sequence = 0, 0
-            if verb == 'INDEX':
-                if (not self.homed or status.state != 'READY' or status.station < 0 or
-                        not status.detected or status.fault != '-'):
+            if verb != 'HOME':
+                if not self.confirmed():
                     return self.response(False, 'Confirmed HOME and stable CH1 required')
-                station, sequence = (status.station + 1) % 3, (status.sequence + 1) & MAX_ID
+                station, sequence = status.station, status.sequence
+                if verb == 'INDEX':
+                    station, sequence = (station + 1) % 3, (sequence + 1) & MAX_ID
+            wire = f'{verb},{req.request_id}' if status.mode == 'ROBOT' else verb
+            if status.mode == 'ROBOT':
+                try:
+                    self.flow.before_motion(wire)
+                except ValueError as err:
+                    return self.response(False, str(err))
             self.last_id = req.request_id
             future = Future()
             self.motion = Motion(verb, req.request_id, station, sequence, future, now + self.timeout)
-            wire = f'{verb},{req.request_id}' if status.mode == 'ROBOT' else verb
         try:
             self.send(wire)
+            self.publish()
         except (OSError, serial.SerialException) as error:
             self.disconnected(f'Write failed: {error}')
         return await future

@@ -6,6 +6,10 @@ root=$(dirname -- "$dir")
 image=${IMAGE:-cobot-humble:local}
 data=${PARCEL_DATA_DIR:-"$HOME/palletizing_data"}
 database=inbox.sqlite3
+script=parcel_link.py
+case "${1:-}" in
+    nero|inspection|panda) script=station.py ;;
+esac
 for arg in "$@"; do
     if [[ $arg == --panda ]]; then database=panda.sqlite3; fi
 done
@@ -17,7 +21,11 @@ docker image inspect "$image" >/dev/null 2>&1 || {
     exit 1
 }
 storage=()
-if [[ ${1:-} == receive || ${1:-} == forward ]]; then
+if [[ $script == station.py ]]; then
+    mkdir -p -- "$data"
+    data=$(cd -- "$data" && pwd -P)
+    storage+=(--mount "type=bind,source=$data,target=/data" --env PARCEL_DATA_DIR=/data)
+elif [[ ${1:-} == receive || ${1:-} == forward ]]; then
     mkdir -p -- "$data"
     data=$(cd -- "$data" && pwd -P)
     storage+=(--mount "type=bind,source=$data,target=/data")
@@ -30,4 +38,4 @@ exec docker run --rm -i --init --network host --user "$(id -u):$(id -g)" \
     --entrypoint /bin/bash "$image" -c '
         source /opt/ros/humble/setup.bash
         exec python3 -B "$@"
-    ' link "$dir/parcel_link.py" "$@"
+    ' link "$dir/$script" "$@"

@@ -27,7 +27,7 @@
     "status": "duplicate"
   },
   "conflict": "FAIL: no commit confirmation: conflict",
-  "offline": "FAIL: no matching receipt for offline/1 (delivery unknown)",
+  "offline": "FAIL: no matching receipt for offline (delivery unknown)",
   "reverse": {
     "attempts": 1,
     "batch": "test-4",
@@ -68,7 +68,7 @@
       "kind": "inspection",
       "peer": "172.19.0.4",
       "revision": 1,
-      "sha256": "a8f44ba4a217f9c2724c789a4cc1a7476ad30ed512937cc6d1e9e5536d7dcde0",
+      "sha256": "ab8d822ca94cb060b02dc06ced6b566927ea49ed2f1bf20b1e688e9bf4467040",
       "status": "stored"
     },
     {
@@ -79,7 +79,7 @@
       "kind": "inspection",
       "peer": "172.19.0.4",
       "revision": 1,
-      "sha256": "15333bac0b0099f222f644172507ed1bddf8cc9181b7ad34edd2aef80630efeb",
+      "sha256": "0580e33cd5d5e60418321cea5876dfc4ec490a6420eaa379dfb9ce991e908ea0",
       "status": "stored"
     },
     {
@@ -131,5 +131,70 @@
     "integrity_check": "ok",
     "inspection_results": 5,
     "latest_results": 4
+  },
+  "stations": {
+    "network": "internal test only",
+    "settings": {
+      "nero": "192.168.10.11",
+      "inspection": "192.168.10.12",
+      "panda": "192.168.10.13",
+      "domain": 49
+    },
+    "test_station_passed": 6,
+    "test_process_signals_passed": 8,
+    "replay_load_order": [
+      1,
+      3,
+      2,
+      1
+    ],
+    "received": {
+      "nero": [
+        "LOAD_ACCEPTED",
+        "INDEX_DONE",
+        "INDEX_DONE",
+        "PANDA_PLACED"
+      ],
+      "inspection": [
+        "NERO_PLACED",
+        "PANDA_PLACED"
+      ],
+      "panda": [
+        "INDEX_DONE",
+        "INDEX_DONE"
+      ]
+    },
+    "duplicate_replies": [
+      "duplicate",
+      "duplicate"
+    ],
+    "firmware_simulation": {
+      "source": "simulated ROBOT firmware, PTY and sensor",
+      "domain_path": [
+        32,
+        49
+      ],
+      "received": {
+        "nero": [
+          "LOAD_ACCEPTED",
+          "INDEX_DONE",
+          "SPIN_PULSES_DONE",
+          "LABEL_CONFIRMED",
+          "LOAD_ACCEPTED",
+          "INDEX_DONE",
+          "SPIN_PULSES_DONE"
+        ],
+        "panda": [
+          "INDEX_DONE",
+          "LABEL_CONFIRMED",
+          "INDEX_DONE"
+        ]
+      },
+      "stop_halts_relay": true
+    }
+  },
+  "archives_sha256": {
+    "parcel_link.zip": "b9f51fdeee1794a01e08b8dae8c23af7344679eb1b0d5664bebe2e4ef8ed6676",
+    "turntable_bridge.zip": "18417a276baf8326dd38a8cca4fa081d103c0ad497721a9a24575748e60edaf0"
   }
 }
