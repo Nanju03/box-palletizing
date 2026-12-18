@@ -15,10 +15,11 @@ class Step:
 
 
 class Trial:
-    """A conservative serial rehearsal, in Panda -> inspection -> NERO stop order.
+    """Rehearse external NERO preparation alongside handoff and inspection.
 
-    The event log is a record of observations. Each accepted observation advances
-    the rehearsal once. A process restart requires a new inventory and run ID.
+    The synthetic fixture already knows the supply order. PREPARE_NEXT reserves
+    only a stop and plate. INPUT_READY binds the actual pick to that slot once
+    both branches have finished. A restart requires a fresh run ID.
     """
 
     def __init__(self, objects, *, run, batch, board, sessions, plates, station=0, index=0):
@@ -36,13 +37,26 @@ class Trial:
         self.occupied = {p: None for p in plates}
         self.labels, self.finished, self.seen = {}, {}, {}
         self.hold = None
+        self.preparation = None
+        self.feed_count = 0
+        self.feed_closed = False
         self._steps = self._schedule()
         self.step = next(self._steps)
+
+    @property
+    def slot_key(self):
+        return f"s{self.index}-p{self.plates[0]}"
 
     def _schedule(self):
         yield Step(INSPECTION, "CELL_READY")
         for stop in range(len(self.objects) + 2):
             feed, scan, handoff = self.plates
+            if not self.feed_closed:
+                obj = self.objects[stop]
+                check(self.occupied[feed] is None, "cannot reuse occupied plate")
+                yield Step(INSPECTION, "PREPARE_NEXT", feed)
+                self.preparation = Step(NERO, "NERO_PICKED", feed, obj)
+
             outgoing = self.occupied[handoff]
             if outgoing:
                 yield Step(INSPECTION, "HANDOFF_READY", handoff, outgoing)
@@ -56,12 +70,15 @@ class Trial:
 
             current = self.occupied[scan]
             if current:
+                yield Step(INSPECTION, "SPIN_START", scan, current)
+                yield Step(INSPECTION, "SPIN_VERIFIED", scan, current)
                 yield Step(INSPECTION, "LABEL_CONFIRMED", scan, current)
                 yield Step(PANDA, "RESULT_STORED", scan, current)
 
-            if stop < len(self.objects):
-                obj = self.objects[stop]
-                check(self.occupied[feed] is None, "cannot reuse occupied plate")
+            if not self.feed_closed:
+                # A pick may have arrived at any point since PREPARE_NEXT.
+                if self.preparation:
+                    yield self.preparation
                 yield Step(INSPECTION, "INPUT_READY", feed, obj)
                 yield Step(NERO, "FACE_READY", feed, obj)
                 yield Step(INSPECTION, "FACE_CAPTURED", feed, obj)
@@ -69,10 +86,11 @@ class Trial:
                 yield Step(NERO, "NERO_CLEAR", feed, obj)
                 yield Step(INSPECTION, "LOAD_ACCEPTED", feed, obj)
                 self.occupied[feed] = obj
-                if stop == len(self.objects) - 1:
+                self.feed_count += 1
+                if self.feed_count == len(self.objects):
                     yield Step(NERO, "FEED_COMPLETE")
-            else:
-                yield Step(NERO, "NERO_CLEAR")
+                    yield Step(INSPECTION, "FEED_CLOSED")
+                    self.feed_closed = True
 
             if any(self.occupied.values()):
                 yield Step(INSPECTION, "INDEX_REQUEST")
@@ -85,10 +103,11 @@ class Trial:
               "batch has unfinished transfers")
         yield Step(INSPECTION, "TABLE_DRAINED")
 
-    def expected(self):
-        if self.hold or not self.step:
+    def expected(self, *, preparation=False):
+        """Return the main event, or the concurrent pick if one is outstanding."""
+        s = self.preparation if preparation else self.step
+        if self.hold or not s:
             return None
-        s = self.step
         req = ("index" if s.event.startswith("INDEX_") else
                "cell" if s.object_id is None else "item/" + s.object_id)
         return dict(run_id=self.run, batch=self.batch, board_session=self.board,
@@ -96,22 +115,32 @@ class Trial:
                     request_id=f"{self.index}/{req}", index_seq=self.index,
                     plate=s.plate, object_id=s.object_id, event=s.event)
 
-    def _verify(self, evidence):
-        event, obj = self.step.event, self.step.object_id
+    def _verify(self, step, evidence):
+        event, obj = step.event, step.object_id
+        remaining = len(self.objects) - self.feed_count
         required = {
-            "CELL_READY": {"stopped": True, "empty": True, "plates": list(self.plates),
+            "CELL_READY": {"stopped": True, "plates": list(self.plates),
                            "station": self.station},
+            "PREPARE_NEXT": {"stopped": True, "slot_key": self.slot_key,
+                             "remaining": remaining, "entry_allowed": False},
+            "NERO_PICKED": {"slot_key": self.slot_key, "picked": True,
+                            "path_checked": True, "arm_clear": True},
             "HANDOFF_READY": {"stopped": True, "occupied": True, "fresh_pose": True},
             "PANDA_PICKED": {"picked": True},
             "PANDA_CLEAR": {"arm_clear": True},
             "PLATE_EMPTY": {"empty": True},
-            "INPUT_READY": {"empty": True, "stopped": True},
-            "FACE_READY": {"presented": True},
+            "SPIN_START": {"target_deg": 360, "cameras_ready": True,
+                           "nero_clear": True, "panda_clear": True},
+            "SPIN_VERIFIED": {"turn_verified": True, "tray_stopped": True, "capture_complete": True},
+            "INPUT_READY": {"empty": True, "stopped": True, "tray_stopped": True,
+                            "remaining": remaining, "slot_key": self.slot_key, "entry_allowed": True},
+            "FACE_READY": {"slot_key": self.slot_key, "presented": True},
             "FACE_CAPTURED": {"fresh": True, "usable": True},
-            "NERO_PLACED": {"released": True},
-            "NERO_CLEAR": {"arm_clear": True},
-            "LOAD_ACCEPTED": {"occupied": True},
-            "FEED_COMPLETE": {"count": len(self.objects)},
+            "NERO_PLACED": {"slot_key": self.slot_key, "released": True},
+            "NERO_CLEAR": {"arm_clear": True, "parked": obj == self.objects[-1]},
+            "LOAD_ACCEPTED": {"slot_key": self.slot_key, "occupied": True, "count": self.feed_count + 1},
+            "FEED_COMPLETE": {"count": len(self.objects), "last_object_id": self.objects[-1], "parked": True},
+            "FEED_CLOSED": {"count": len(self.objects), "last_object_id": self.objects[-1], "closed": True},
             "INDEX_REQUEST": {"nero_clear": True, "panda_clear": True, "trays_stopped": True},
             "INDEX_ACK": {"accepted": True},
             "INDEX_DONE": {"done": True, "state": "READY", "detected": True, "fault": "-",
@@ -150,11 +179,17 @@ class Trial:
             check(not self.hold and self.step is not None, "trial is stopped")
             packet = dict(message)
             evidence = packet.pop("evidence")
-            check(encode(packet) == encode(self.expected()), "unexpected event, ID, session or stop")
+            picking = packet["event"] == "NERO_PICKED"
+            check(encode(packet) == encode(self.expected(preparation=picking)),
+                  "unexpected event, ID, session or stop")
             check(isinstance(evidence, dict), "missing evidence")
-            self._verify(evidence)
+            step = self.preparation if picking else self.step
+            self._verify(step, evidence)
             self.seen[key] = raw
-            self.step = next(self._steps, None)
+            if picking:
+                self.preparation = None
+            if step is self.step:
+                self.step = next(self._steps, None)
             return "accepted"
         except (KeyError, TypeError, ValueError) as exc:
             self.hold = self.hold or str(exc)
@@ -163,6 +198,7 @@ class Trial:
     def summary(self):
         return dict(index_seq=self.index, station=self.station, plates=list(self.plates),
                     slots=[self.occupied[p] for p in self.plates],
+                    preparation=self.expected(preparation=True), feed_closed=self.feed_closed,
                     table_drained=self.step is None and not self.hold,
                     pallet_count=sum(d=="PALLET" for d in self.finished.values()),
                     buffer_count=sum(d=="BUFFER" for d in self.finished.values()),

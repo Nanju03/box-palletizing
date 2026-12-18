@@ -1,5 +1,22 @@
 # 상자 적재 · NERO, 회전 검사대, Panda
 
+## 검사대와 Panda 두 PC로 22개 LAN 모의시험하기
+
+[2대용 배포 ZIP 다운로드](https://github.com/Nanju03/box-palletizing/releases/download/two-pc-lan-20261218/box-palletizing_2pc_lan_20261218.zip) · [실행 안내와 화면](docs/통신/two_pc_lan/README.md)
+
+검사대 PC에서 NERO 응답을 자동으로 생성합니다. Panda PC의 응답은 유선 LAN으로 받습니다. 도메인 97에서 모의 신호만 교환하며 로봇과 검사대는 구동하지 않습니다.
+
+두 PC에서 같은 ZIP을 풀고 `two_pc_lan` 폴더를 엽니다. 소스를 복제했다면 프로젝트 루트에서 실행합니다.
+
+| 순서 | PC | 명령 |
+|---|---|---|
+| 1 | Panda · 192.168.10.13 | `bash pc_link/run_two_pc.sh panda --trial duo01` |
+| 2 | 검사대 · 192.168.10.12 | `bash pc_link/run_two_pc.sh inspection --trial duo01` |
+
+양쪽 준비가 끝나면 검사대 화면에서 **전체 시작**을 누릅니다. 정상 완료 시 두 PC 모두 `CYCLE OK 449 events`를 표시합니다.
+
+## 세 PC 통신 실습
+
 세 PC가 같은 물체 ID로 공급·검사·반출 결과를 주고받습니다. **각자 아래 표에서 자기 PC의 안내를 여세요.**
 
 | 담당 | 예시 유선 주소 | 설정·실행 안내 | 전달하는 데이터 |
@@ -18,7 +35,7 @@
 |---|---|
 | 49 | PC 간 물체·판정과 완료 보고. [station.py](pc_link/station.py)에서 저장과 응답을 처리합니다. |
 | 32 | 검사 PC 내부 pySerial과 ROS 2. [inspection_flow.py](ps_ws/src/parcel_interfaces/scripts/inspection_flow.py)에서 입력에 따라 조건을 검사합니다. 검사의 `relay`가 완료 보고만 49로 보냅니다. |
-| 97 | [process_signals.md](docs/통신/process_signals.md)의 74단계 모의시험입니다. 실제 장치를 사용하지 않습니다. |
+| 97 | [process_signals.md](docs/통신/process_signals.md)의 네 물체 89단계 또는 22개 449단계 모의시험입니다. 실제 장치를 사용하지 않습니다. |
 
 2026-12-16에 격리된 세 IP에서 물체 4건의 송수신과 보고 재전송을 확인했습니다. 가상 펌웨어 시험에서는 도메인 32의 결과 7건이 NERO에, 3건이 Panda에 저장됐습니다. `stored`는 수신 PC의 저장 확인입니다. 네트워크 보고가 모터를 구동하지 않습니다. 실제 세 PC의 유선망, 현장 카메라·로봇 연동과 마지막 빈 투입판 회전은 확인이 남았습니다.
 
